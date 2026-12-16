@@ -14,7 +14,7 @@ Send this line to your agent:
 Install this skill: https://zaffre001.github.io/pixel-fx/en/
 ```
 
-It reads the guide, installs the skill and checks that it works. By hand:
+It reads the guide and installs the skill. It may ask before running the check. By hand:
 
 ```bash
 git clone https://github.com/zaffre001/pixel-fx.git

@@ -14,7 +14,7 @@
 https://zaffre001.github.io/pixel-fx/ 이 스킬 설치해줘
 ```
 
-에이전트가 안내를 읽고 설치와 확인까지 합니다. 직접 하려면:
+에이전트가 안내를 읽고 설치합니다. 동작 확인 전에 실행해도 되는지 물을 수 있습니다. 직접 하려면:
 
 ```bash
 git clone https://github.com/zaffre001/pixel-fx.git
