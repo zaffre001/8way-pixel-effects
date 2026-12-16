@@ -1,0 +1,44 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>도트 파티클 미리보기</title>
+<style>
+:root{--bg:#1d1f2a;--panel:#272a38;--line:#3b3f52;--ink:#eceaf2;--dim:#a4a8bd;--on:#f2b84b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
+main{max-width:1068px;margin:0 auto;padding:20px 16px 32px}h1{font-size:20px;margin:0 0 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-height:40px;cursor:pointer}
+button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#20180a;font-weight:600}button:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0}figcaption{color:var(--dim);font-size:13px;margin-top:6px}
+canvas{display:block;width:100%;max-width:512px;border-radius:6px;image-rendering:pixelated}
+.dirs{display:grid;grid-template-columns:repeat(3,48px);gap:6px}.dirs button{padding:0;min-height:44px;font-size:18px}
+.ctl{display:flex;gap:28px;flex-wrap:wrap;margin-top:16px;align-items:center}.sheet{margin-top:20px;background:var(--panel);border-radius:6px;padding:12px}.sheet img{width:100%;image-rendering:pixelated;display:block}.sheet p{margin:0 0 10px;color:var(--dim);font-size:13px}
+@media(max-width:640px){.views{grid-template-columns:1fr}}
+</style>
+<main><h1>도트 파티클 미리보기</h1>
+<div class="row" id="fx"></div>
+<div class="views"><figure><canvas id="dot" width="256" height="208"></canvas><figcaption>도트 시트</figcaption></figure><figure><canvas id="src" width="512" height="416" style="image-rendering:auto"></canvas><figcaption>같은 순간의 3D 원본</figcaption></figure></div>
+<div class="ctl"><div class="dirs" id="dirs"></div><div><div class="row" id="opt"></div><div class="row" id="bg"></div></div></div>
+<div class="sheet"><p id="info"></p><img id="sheet" alt="도트 시트 전체"></div></main>
+<script>
+const D = /*DATA*/null, $ = s => document.querySelector(s), Q = new URLSearchParams(location.search);
+const DIR = ['S', 'SE', 'E', 'NE', 'N', 'NW', 'W', 'SW'], ARROW = { S: '↓', SE: '↘', E: '→', NE: '↗', N: '↑', NW: '↖', W: '←', SW: '↙' }, KO = { S: '아래', SE: '오른쪽 아래', E: '오른쪽', NE: '오른쪽 위', N: '위', NW: '왼쪽 위', W: '왼쪽', SW: '왼쪽 아래' };
+const BG = { 밤: ['#262a3b', '#2c3145'], 풀밭: ['#6f9a52', '#78a35a'], 돌바닥: ['#8d8f9c', '#979aa7'] };
+const st = { fx: Q.get('fx') || Object.keys(D.fx)[0], dir: Q.has('dir') ? +Q.get('dir') : 2, spin: !Q.has('dir'), slow: 1, bg: Q.get('bg') || '밤', tour: Q.has('tour') };
+const load = s => { const i = new Image(); i.src = s; return i; }, A = {}; for (const n in D.fx) A[n] = { m: D.fx[n], dot: load(D.fx[n].png), src: load(D.fx[n].source), ...(D.fx[n].split ? { front: load(D.fx[n].front), back: load(D.fx[n].back) } : {}) }; const knight = load(D.knight), slime = load(D.slime);
+const btn = (p, t, f, on, label) => { const b = document.createElement('button'); b.textContent = t; if (label) b.setAttribute('aria-label', label); b.onclick = () => { f(); sync(); }; b.on = on; $(p).append(b); return b; }, all = [];
+for (const n in D.fx) all.push(btn('#fx', D.fx[n].title, () => { st.fx = n; T = 0; st.tour = false; }, () => st.fx === n));
+for (const d of ['NW', 'N', 'NE', 'W', 0, 'E', 'SW', 'S', 'SE']) d ? all.push(btn('#dirs', ARROW[d], () => { st.dir = DIR.indexOf(d); st.spin = false; T = 0; }, () => DIR[st.dir] === d, KO[d])) : all.push(btn('#dirs', '↻', () => { st.spin = !st.spin; }, () => st.spin, '방향 돌려 보기'));
+all.push(btn('#opt', '느리게 보기', () => { st.slow = st.slow === 1 ? 4 : 1; }, () => st.slow > 1)); for (const b in BG) all.push(btn('#bg', b, () => { st.bg = b; }, () => st.bg === b));
+function sync() { for (const b of all) b.setAttribute('aria-pressed', b.on()); const m = A[st.fx].m; $('#info').textContent = `${st.fx}.png · ${m.sheet[0]}×${m.sheet[1]} · 한 칸 ${m.cell}×${m.cell} · 가로 ${m.frames}프레임(초당 ${m.fps}), 세로 8방향`; $('#sheet').src = m.png; }
+let T = 0, last = performance.now(), loops = 0;
+function draw(cv, k, a, smooth) { const x = cv.getContext('2d'), W = cv.width, H = cv.height, m = a.m, d = st.dir, ph = d * Math.PI / 4, fx = Math.sin(ph), fy = Math.cos(ph) * Math.sin(m.pitch * Math.PI / 180);
+  x.imageSmoothingEnabled = smooth; const [c1, c2] = BG[st.bg]; for (let v = 0; v < 208 / 16; v++) for (let u = 0; u < 16; u++) { x.fillStyle = (u + v) % 2 ? c1 : c2; x.fillRect(u * 16 * k, v * 16 * k, 16 * k, 16 * k); }
+  const f = m.loop ? Math.floor(T * m.fps) % m.frames : Math.floor(T * m.fps), cx = 128, cy = 130, far = 62, tx = Math.round(cx + fx * far), ty = Math.round(cy + fy * far), back = fy < -.1;
+  const sprite = (im, px, py, ox, oy) => { x.imageSmoothingEnabled = false; x.drawImage(im, (px - ox) * k, (py - oy) * k, im.width * k, im.height * k); x.imageSmoothingEnabled = smooth; };
+  const eff = part => { if (f >= m.frames) return; const C = m.cell, s = smooth ? a.src : part || a.dot, q = s.naturalWidth / m.sheet[0], [px, py] = m.pivot[d]; let ex = cx, ey = cy; if (m.place === 'target') { ex = tx; ey = ty; } if (m.place === 'projectile') { const r = 14 + T * 95; ex = Math.round(cx + fx * r); ey = Math.round(cy - 22 + fy * r); }
+    x.drawImage(s, f * C * q, d * C * q, C * q, C * q, (ex - px) * k, (ey - py) * k, C * k, C * k); };
+  const enemy = () => { if (m.place === 'target') sprite(slime, tx, ty, slime.width / 2, slime.height - 3); };
+  if (a.front && !smooth) { eff(a.back); sprite(knight, cx, cy, 32, 59); eff(a.front); } else if (back) { enemy(); if (m.place !== 'caster') eff(); sprite(knight, cx, cy, 32, 59); if (m.place === 'caster') eff(); } else { sprite(knight, cx, cy, 32, 59); enemy(); eff(); } }
+function frame(now) { const dt = Math.min(.1, (now - last) / 1000) / st.slow; last = now; T += dt; const a = A[st.fx], m = a.m, len = m.loop ? 1.05 : m.frames / m.fps + .35;
+  if (T > len) { T = 0; if (st.spin) st.dir = (st.dir + 1) % 8; if (st.tour && ++loops % 8 === 0) { const k = Object.keys(D.fx); st.fx = k[(k.indexOf(st.fx) + 1) % k.length]; } sync(); }
+  draw($('#dot'), 1, a, false); draw($('#src'), 2, a, true); requestAnimationFrame(frame); }
+sync(); Promise.all([...Object.values(A).flatMap(a => [a.dot, a.src, a.front, a.back].filter(Boolean)), knight, slime].map(i => i.decode())).then(() => { last = performance.now(); requestAnimationFrame(frame); });
+</script></html>

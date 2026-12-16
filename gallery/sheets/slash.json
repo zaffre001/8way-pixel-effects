@@ -1,0 +1,63 @@
+{
+ "name": "slash",
+ "title": "대검 슬래시",
+ "place": "caster",
+ "split": true,
+ "sheet": [
+  1024,
+  1024
+ ],
+ "cell": 128,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 20,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   84
+  ],
+  [
+   64,
+   84
+  ],
+  [
+   64,
+   84
+  ],
+  [
+   64,
+   84
+  ],
+  [
+   64,
+   84
+  ],
+  [
+   64,
+   84
+  ],
+  [
+   64,
+   84
+  ],
+  [
+   64,
+   84
+  ]
+ ],
+ "filter": "nearest"
+}

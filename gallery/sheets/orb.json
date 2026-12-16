@@ -1,0 +1,63 @@
+{
+ "name": "orb",
+ "title": "마력탄",
+ "place": "projectile",
+ "split": false,
+ "sheet": [
+  512,
+  512
+ ],
+ "cell": 64,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 14,
+ "loop": true,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   32,
+   39
+  ],
+  [
+   40,
+   37
+  ],
+  [
+   43,
+   32
+  ],
+  [
+   40,
+   27
+  ],
+  [
+   32,
+   25
+  ],
+  [
+   24,
+   27
+  ],
+  [
+   21,
+   32
+  ],
+  [
+   24,
+   37
+  ]
+ ],
+ "filter": "nearest"
+}

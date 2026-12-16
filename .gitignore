@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+*.skill
+/effects/
+/sheets/
+/review/
+/source/
+/preview.html

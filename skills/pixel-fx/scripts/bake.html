@@ -1,0 +1,65 @@
+<!doctype html><meta charset="utf-8"><title>pixel-fx 굽기</title>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","pixel-fx":"./common.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { DOTS_PER_UNIT, PITCH, DIRS, yawOf } from 'pixel-fx';
+import { sampleCell, mergeColors, cleanCell, outlineCell, lintCell, toRgb } from './dotize.js';
+const pot = n => 2 ** Math.ceil(Math.log2(n));
+const canvasOf = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+
+window.bake = async (name, opt = {}) => {
+  const { info, create } = await import(`./work/effects/${name}.js`);
+  for (const k of ['cell', 'frames', 'fps', 'center', 'time']) if (info?.[k] === undefined) throw new Error(`effects/${name}.js 의 info 에 ${k} 가 없습니다.`);
+  for (const k of ['cell', 'frames']) if (Math.log2(info[k]) % 1) throw new Error(`info.${k} 는 2의 거듭제곱이어야 합니다(지금 ${info[k]}).`);
+  const detail = opt.detail || 1, cell = info.cell * detail, dpu = DOTS_PER_UNIT * detail, frames = opt.frames || info.frames, skip = info.frames / frames, S = opt.samples || 4, size = cell * S, view = opt.source || 2;
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1); renderer.setSize(size, size, false); renderer.setClearColor(0, 0); renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+  const half = cell / dpu / 2, cam = new THREE.OrthographicCamera(-half, half, half, -half, 1, 200), p = PITCH * Math.PI / 180;
+  const gl = renderer.getContext(), raw = [], W = pot(frames) * cell, H = pot(DIRS.length) * cell;
+  const src = canvasOf(W * view, H * view), sc = src.getContext('2d'), pivots = [], isFront = [], real = Math.random;
+  for (let d = 0; d < DIRS.length; d++) {
+    let s = 1234567; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };   // 방향마다 같은 모양
+    const scene = new THREE.Scene(), root = new THREE.Group(), yaw = yawOf(d); root.rotation.y = yaw; scene.add(root);
+    const fwd = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw), c = new THREE.Vector3(...info.center).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+    // 원점이 도트 격자에 정확히 놓이게 카메라를 맞춘다. 방향을 바꿔도 발밑이 반 도트씩 흔들리지 않는다.
+    cam.position.set(c.x, c.y + Math.sin(p) * 60, c.z + Math.cos(p) * 60); cam.lookAt(c); cam.updateMatrixWorld();
+    const o = new THREE.Vector3().applyMatrix4(cam.matrixWorldInverse), snap = v => Math.round(v * dpu) / dpu - v;
+    cam.translateX(-snap(o.x)); cam.translateY(-snap(o.y)); cam.updateMatrixWorld(); o.set(0, 0, 0).applyMatrix4(cam.matrixWorldInverse);
+    pivots.push([Math.round(cell / 2 + o.x * dpu), Math.round(cell / 2 - o.y * dpu)]);
+    const update = create(root, fwd), mid = info.split === undefined ? 0 : -new THREE.Vector3(0, info.split, 0).applyMatrix4(cam.matrixWorldInverse).z;
+    for (let f = 0; f < frames; f++) {
+      const shot = (near, far) => { cam.near = near; cam.far = far; cam.updateProjectionMatrix(); renderer.render(scene, cam);
+        const px = new Uint8Array(size * size * 4), row = size * 4, fl = new Uint8Array(px.length); gl.readPixels(0, 0, size, size, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        for (let y = 0; y < size; y++) fl.set(px.subarray((size - 1 - y) * row, (size - y) * row), y * row); return fl; };
+      update(info.time(f * skip));
+      if (mid) { const a = shot(1, mid), b = shot(mid, 200), m = new Uint8Array(cell * cell), cov = (p, i) => { let s = 0; for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const k = ((((i / cell) | 0) * S + y) * size + (i % cell) * S + x) * 4; s += Math.max(p[k], p[k + 1], p[k + 2], p[k + 3]); } return s; };
+        for (let i = 0; i < m.length; i++) m[i] = cov(a, i) >= cov(b, i) ? 1 : 0; isFront.push(m); }
+      const fl = shot(1, 200); raw.push(sampleCell(fl, cell, S, opt.cut ?? info.cut ?? .5));
+      sc.drawImage(renderer.domElement, f * cell * view, d * cell * view, cell * view, cell * view);
+    }
+    scene.traverse(o => { o.geometry?.dispose(); o.material?.dispose?.(); });
+  }
+  Math.random = real;
+  const { colors, labs, cells } = mergeColors(raw, opt.tone ?? info.tone ?? .06);
+  const stats = { dropped: 0, merged: 0, stuck: 0 };
+  for (const g of cells) { const s = cleanCell(g, cell, opt); for (const k in s) stats[k] += s[k]; }
+  if (opt.outline ?? info.outline) { const dark = labs.map(l => { colors.push(toRgb([l[0] * .38, l[1] * .45, l[2] * .45 - .02])); return colors.length - 1; }); for (const g of cells) outlineCell(g, cell, dark); }
+  const used = new Set(); let stray = 0, crumbs = 0, edge = 0, empty = 0; const size_ = [];
+  cells.forEach((g, i) => { const [a, b, c, n] = lintCell(g, cell, opt.minBlob ?? 3); stray += a; crumbs += b; edge += c; if (!n) empty++; size_[i] = n; for (const v of g) if (v >= 0) used.add(colors[v].join()); });
+  const paint = keep => { const sheet = canvasOf(W, H), x = sheet.getContext('2d'), im = x.createImageData(W, H);
+    cells.forEach((g, i) => { const cx = (i % frames) * cell, cy = ((i / frames) | 0) * cell;
+      for (let q = 0; q < g.length; q++) { if (g[q] < 0 || !keep(i, q)) continue; const k = ((cy + ((q / cell) | 0)) * W + cx + q % cell) * 4, c = colors[g[q]]; im.data[k] = c[0]; im.data[k + 1] = c[1]; im.data[k + 2] = c[2]; im.data[k + 3] = 255; } });
+    x.putImageData(im, 0, 0); return sheet; };
+  const sheet = paint(() => true), b64 = c => c.toDataURL('image/png').split(',')[1];
+  // 눈으로 볼 확인용 그림: 어두운 바탕과 밝은 바탕에 네 방향씩 섞어 확대하고, 맨 아래에 같은 줄의 3D 원본을 둔다
+  const N = Math.min(8, frames), z = 256, rev = canvasOf(N * z, 5 * z), rx = rev.getContext('2d');
+  [[0, '#262a3b'], [2, '#262a3b'], [3, '#7ea35f'], [6, '#7ea35f'], [2, '#262a3b']].forEach(([d, bg], r) => { rx.fillStyle = bg; rx.fillRect(0, r * z, N * z, z); rx.imageSmoothingEnabled = r === 4;
+    for (let i = 0; i < N; i++) { const f = Math.floor(i * frames / N), q = r === 4 ? view : 1; rx.drawImage(r === 4 ? src : sheet, f * cell * q, d * cell * q, cell * q, cell * q, i * z, r * z, z, z); }
+    rx.fillStyle = r === 4 ? '#ffd166' : '#fff'; rx.font = '16px sans-serif'; rx.fillText(DIRS[d] + (r === 4 ? ' 3D' : ''), 6, r * z + 20); });
+  const mid_ = isFront.length > 0, lose = renderer.getContext().getExtension('WEBGL_lose_context'); renderer.dispose(); lose?.loseContext();
+  return { png: b64(sheet), front: mid_ ? b64(paint((i, q) => isFront[i][q])) : null, back: mid_ ? b64(paint((i, q) => !isFront[i][q])) : null, review: b64(rev), source: src.toDataURL('image/webp', .88).split(',')[1],
+    meta: { name, title: info.title || name, place: info.place || 'caster', split: mid_, sheet: [W, H], cell, columns: pot(frames), rows: pot(DIRS.length), frames, fps: info.fps / skip, loop: !!info.loop, directions: DIRS, dots_per_unit: dpu, pitch: PITCH, pivot: pivots, filter: 'nearest' },
+    stats: { colors: used.size, stray, crumbs, edge, empty, size: size_, ...stats } };
+};
+window.ready = true;
+</script>

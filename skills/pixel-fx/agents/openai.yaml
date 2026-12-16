@@ -1,0 +1,8 @@
+# Codex UI metadata (optional). Claude Code ignores this folder.
+interface:
+  display_name: "Pixel FX"
+  short_description: "방향이 적용된 3D 파티클을 구워 8방향 도트 이펙트 스프라이트 시트를 만듭니다"
+  brand_color: "#7a5cff"
+  default_prompt: "망치로 땅을 내려치면 앞으로 땅이 갈라지며 바위가 솟는 도트 이펙트를 8방향 시트로 만들어줘."
+policy:
+  allow_implicit_invocation: true
