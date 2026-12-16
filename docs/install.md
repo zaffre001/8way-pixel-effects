@@ -1,28 +1,28 @@
-# pixel-fx 설치 안내 (에이전트용)
+# Installing pixel-fx (for agents)
 
-사용자가 이 링크를 주며 설치를 부탁했다면 아래 순서로 진행한다. 하는 일은 저장소를 받아 스킬 폴더 하나를 복사하는 것뿐이다. 관리자 권한이나 추가 패키지는 필요 없다.
+If the user gave you this link and asked you to install the skill, follow these steps. All it does is download the repository and copy one skill folder. No admin rights or extra packages are needed.
 
-저장소: https://github.com/zaffre001/pixel-fx (MIT)
+Repository: https://github.com/zaffre001/pixel-fx (MIT)
 
-## 1. 설치할 위치를 고른다
+## 1. Pick the location
 
-| 에이전트 | 개인 설치(기본) | 이 프로젝트에만 |
+| Agent | Personal (default) | This project only |
 |---|---|---|
 | Claude Code | `~/.claude/skills/pixel-fx` | `.claude/skills/pixel-fx` |
 | OpenAI Codex | `~/.agents/skills/pixel-fx` | `.agents/skills/pixel-fx` |
 
-그 폴더가 이미 있으면 덮어쓰지 말고, 새 판으로 바꿀지 사용자에게 먼저 묻는다.
+If that folder already exists, do not overwrite it. Ask the user whether to replace it.
 
-## 2. 받아서 복사한다
+## 2. Download and copy
 
-macOS, Linux (Claude Code 기준. Codex 는 `DEST` 를 `~/.agents/skills` 로 바꾼다):
+macOS, Linux (for Claude Code; for Codex set `DEST` to `~/.agents/skills`):
 
 ```bash
 DEST=~/.claude/skills
 TMP=$(mktemp -d)
 git clone --depth 1 https://github.com/zaffre001/pixel-fx.git "$TMP/pixel-fx"
 mkdir -p "$DEST"
-[ -e "$DEST/pixel-fx" ] && echo "이미 있습니다" || cp -R "$TMP/pixel-fx/skills/pixel-fx" "$DEST/"
+[ -e "$DEST/pixel-fx" ] && echo "already installed" || cp -R "$TMP/pixel-fx/skills/pixel-fx" "$DEST/"
 ```
 
 Windows PowerShell:
@@ -32,12 +32,12 @@ $dest = "$HOME\.claude\skills"
 $tmp = Join-Path $env:TEMP "pixel-fx-src"
 git clone --depth 1 https://github.com/zaffre001/pixel-fx.git $tmp
 New-Item -ItemType Directory -Force $dest | Out-Null
-if (Test-Path "$dest\pixel-fx") { "이미 있습니다" } else { Copy-Item -Recurse "$tmp\skills\pixel-fx" $dest }
+if (Test-Path "$dest\pixel-fx") { "already installed" } else { Copy-Item -Recurse "$tmp\skills\pixel-fx" $dest }
 ```
 
-## 3. 동작을 확인한다
+## 3. Check that it works
 
-Node.js 22 이상과 Chrome(또는 Edge)이 필요하다. 예제 하나를 구워 본다.
+It needs Node.js 22+ and Chrome (or Edge). Bake one example:
 
 ```bash
 SKILL=~/.claude/skills/pixel-fx
@@ -46,12 +46,12 @@ mkdir "$WORK/effects" && cp "$SKILL/examples/orb.js" "$WORK/effects/"
 node "$SKILL/scripts/bake.mjs" --dir "$WORK" orb
 ```
 
-`검사 통과` 가 나오면 끝이다. Node 나 Chrome 이 없으면 마음대로 설치하지 말고 사용자에게 알린다. Chrome 이 다른 곳에 있으면 `CHROME_PATH` 로 지정한다.
+`check passed` means it works. If Node or Chrome is missing, tell the user instead of installing it on your own. Set `CHROME_PATH` if Chrome lives elsewhere.
 
-## 4. 사용자에게 알린다
+## 4. Tell the user
 
-- 설치한 위치와 확인 결과.
-- 스킬이 목록에 안 보이면 새 세션을 연다.
-- 이렇게 요청하면 된다: "망치로 땅을 내려치면 앞으로 땅이 갈라지며 바위가 솟는 도트 이펙트를 8방향 시트로 만들어줘."
+- Where it was installed and the result of the check.
+- If the skill does not show up, open a new session.
+- What to ask for: "Make a pixel-art effect where a hammer slam splits the ground forward and rocks burst up, as an 8-direction sheet."
 
-지울 때는 설치한 `pixel-fx` 폴더를 지운다.
+To uninstall, delete the installed `pixel-fx` folder.

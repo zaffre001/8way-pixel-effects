@@ -1,10 +1,10 @@
 import { THREE, Bits, layer, rgb, clamp, rng } from 'pixel-fx';
-// 마력탄: 앞으로 날아가는 몸통과 뒤로 흩어지는 꼬리. 끊김 없이 반복된다. 이동은 게임이 맡는다.
-export const info = { title: '마력탄', place: 'projectile', cell: 64, frames: 8, fps: 14, loop: true, center: [-.36, .0, 0], time: i => i / 8 };
+// Magic orb: a body flying forward and a tail breaking up behind it. Loops seamlessly. The game moves it.
+export const info = { title: 'Magic orb', place: 'projectile', cell: 64, frames: 8, fps: 14, loop: true, center: [-.36, .0, 0], time: i => i / 8 };
 export function create(root) {
   const U = { A: rgb(.13, .09, .36), B: rgb(.22, .30, .86), C: rgb(.36, .80, .98), D: rgb(.95, 1., .98) };
   const R = rng(5), N = 46, V = (...a) => new THREE.Vector3(...a);
-  // 공 여러 개를 '더 뜨거운 쪽이 이긴다(MAX)'로 겹쳐 하나의 불꽃 덩어리로 만든다.
+  // Overlap several balls with 'the hotter one wins' (MAX) so they read as one flame.
   const geo = new THREE.IcosahedronGeometry(1, 3), heat = new THREE.InstancedBufferAttribute(new Float32Array(N + 1), 1); geo.setAttribute('iHeat', heat);
   const mesh = new THREE.InstancedMesh(geo, layer(U, `attribute float iHeat; varying float h, e; void main(){ h = iHeat; e = normalize((modelViewMatrix * instanceMatrix * vec4(normal, 0.)).xyz).z; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.); }`,
     `uniform vec3 A, B, C, D; varying float h, e; void main(){ if (e < 0.) discard; gl_FragColor = vec4(ramp(A, B, C, D, clamp(h * (.02 + 1.02 * pow(e, .8)), 0., 1.)), 1.); }`,

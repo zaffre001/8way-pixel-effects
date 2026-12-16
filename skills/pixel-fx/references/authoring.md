@@ -1,43 +1,43 @@
-# effects/이름.js 쓰는 법
+# Writing effects/name.js
 
 ```js
 import { THREE, Bits, layer, rgb, clamp, lerp, easeOut, rng } from 'pixel-fx';
 export const info = {
-  title: '대지 강타',      // 미리보기에 보일 이름
-  place: 'caster',         // 원점을 맞출 곳: caster 캐릭터 발밑(앞으로 뻗는 것도), target 맞는 대상의 발밑, projectile 날아가는 탄
-  cell: 128, frames: 8, fps: 20, loop: false,   // cell 과 frames 는 2의 거듭제곱
-  center: [.4, .5, 0],     // 칸 한가운데에 올 점(로컬). 앞으로 뻗는 이펙트는 앞으로 옮겨 칸을 넓게 쓴다
-  time: i => .02 + i / 20, // i 번째 프레임의 시각. loop 면 i / 프레임 수 로 0~1
-  // split: .9,            // 캐릭터를 감싸는 이펙트만. 이 높이의 축을 기준으로 앞뒤 시트를 따로 저장한다
+  title: 'Earth slam',     // name shown in the preview; use the user's language
+  place: 'caster',         // what the origin sits on: caster = the character's feet (also for effects that reach forward), target = the feet of whoever is hit, projectile = the flying shot
+  cell: 128, frames: 8, fps: 20, loop: false,   // cell and frames must be powers of two
+  center: [.4, .5, 0],     // the local point at the middle of the cell. Move it forward for effects that reach forward, to use the whole cell
+  time: i => .02 + i / 20, // time of frame i. For a loop, i / frame count, so 0 to 1
+  // split: .9,            // only for effects that wrap around the character: saves separate front and back sheets, divided at an axis of this height
 };
-export function create(root, forward) {   // 방향마다 한 번 불린다
-  /* root 에 메시를 더한다 */
-  return t => { /* 시각 t 의 모습으로 맞춘다 */ };
+export function create(root, forward) {   // called once per direction
+  /* add meshes to root */
+  return t => { /* set everything to how it looks at time t */ };
 }
 ```
 
-**좌표:** 로컬 +X 앞, +Y 위, +Z 오른쪽. 원점은 캐릭터 발밑이다. `root` 가 알아서 회전하니 방향을 따로 계산하지 않는다.
-**카메라:** 직교, 40도 내려다봄. 1 유닛 = 30도트. 칸 128은 약 4.2 유닛, 64는 2.1 유닛이다. 높이는 0.77배, 화면 안쪽 거리는 0.64배로 보인다.
-**시각:** `t` 만으로 모습이 정해지게 쓴다. 난수는 `create` 안에서 `rng(씨앗)` 으로 만들고 프레임마다 새로 뽑지 않는다.
+**Coordinates:** local +X forward, +Y up, +Z right. The origin is at the character's feet. `root` is already rotated, so do not work out the direction yourself.
+**Camera:** orthographic, looking down 40 degrees. 1 unit = 30 dots. A 128 cell is about 4.2 units, a 64 cell 2.1 units. Height appears at 0.77×, distance into the screen at 0.64×.
+**Time:** the look must depend on `t` alone. Make random numbers with `rng(seed)` inside `create`, and never draw new ones per frame.
 
-## 도구
-- `rgb(r, g, b)` 유니폼 색. 0~1, 화면에 보일 sRGB 값 그대로(톤매핑과 블룸은 없다).
-- `layer(uniforms, vertexShader, fragmentShader, 옵션)` 재질. 출력은 `vec4(색 * a, a)`. 조각 셰이더에서 `ramp(A, B, C, D, h)`(어두움→심지, h 0~1), `fbm(vec2)`, `vn(vec2, 주기)`, `h21(vec2)` 를 쓸 수 있다.
-- `new Bits(부모, 목록, {A, B, C, D})` 불티와 파편. 목록은 `t => null 또는 { p, v, s, len, heat }`(위치, 속도, 굵기, 길이, 열). `update(t)` 를 부른다.
+## Tools
+- `rgb(r, g, b)`: a color uniform. 0 to 1, the exact sRGB value seen on screen (no tone mapping, no bloom).
+- `layer(uniforms, vertexShader, fragmentShader, options)`: a material. Output `vec4(color * a, a)`. The fragment shader can use `ramp(A, B, C, D, h)` (dark to core, h 0 to 1), `fbm(vec2)`, `vn(vec2, period)` and `h21(vec2)`.
+- `new Bits(parent, list, {A, B, C, D})`: sparks and debris. Each item in the list is `t => null or { p, v, s, len, heat }` (position, velocity, thickness, length, heat). Call its `update(t)`.
 
-## 도트에서 잘 보이게
-- **1도트는 0.033 유닛이다.** 조각 굵기 `s` 는 0.04 이상. 그보다 작으면 정리되어 사라진다. 이건 흩날리는 조각의 최소치이고, **주요 형태와 가지는 3도트(0.1 유닛) 이상**으로 한다. 1~2도트 선은 실제 크기에서 묻힌다. 잔 조각 30개보다 굵은 조각 10개가 낫다.
-- **덩어리로 만든다.** 반투명 겹침, 옅은 후광, 부드러운 연기는 얼룩이 된다. `discard` 로 끊고 안쪽은 불투명하게 칠한다. 절반 이상 덮인 칸만 도트가 된다.
-- **색은 네 단계로 뚜렷하게.** A 는 어둡고 진하게(밝은 바탕에서 윤곽이 된다), B 가 주색으로 가장 넓게, D 심지는 좁게. A→D 로 가며 색상도 조금 옮긴다.
-- **큰 노이즈만 쓴다.** 무늬 하나가 4도트(0.13 유닛)보다 커야 한다.
-- **불꽃, 마력, 독처럼 뭉치는 것**은 공을 여러 개 겹치고 `{ blendEquation: THREE.MaxEquation, depthTest: false }` 를 준다. 뜨거운 쪽이 이겨 한 덩어리가 된다.
-- **돌, 얼음처럼 단단한 것**은 면마다 한 톤으로 칠하고, 1도트 두꺼운 어두운 뒷면(`THREE.BackSide`)을 깔아 겹친 것끼리 나뉘게 한다(`ice.js`). 빛은 뷰 공간의 왼쪽 위 `(-.55, .62, .50)` 에 고정한다. 방향마다 빛이 돌면 안 된다.
-- **납작한 판**은 어떤 방향에서 실선이 된다. 바닥에 눕히거나, 두께 있는 메시로 만들거나, 여러 개를 엇갈리게 세운다. 카메라를 보는 판은 방향이 안 읽히므로 주요 형태에 쓰지 않는다.
-- **앞뒤로 늘어선 것은 S 와 N 에서 0.64배로 눌린다.** 앞으로 갈수록 높이를 다르게 하고, 큰 것은 중심선에서 좌우로 비켜 세워 가운데 길이 보이게 한다. 지그재그는 꺾이는 횟수를 줄이고 한 마디를 길게 한다.
-- **사라질 때** 투명도를 낮추지 않는다. 노이즈 문턱으로 구멍을 내거나, 가늘게 하거나, 조각으로 흩는다. 1도트보다 가늘어지면 아예 그리지 않는다(점선이 된다).
-- **반복**은 위상 `(i / N + t) % 1` 로 만들고 `t` 에 정수배만 곱한다.
+## Making it read as pixel art
+- **One dot is 0.033 units.** Keep bit thickness `s` at 0.04 or more; anything smaller is cleaned away. That is the minimum for flying bits. **Main shapes and branches need 3 dots (0.1 units) or more.** Lines of 1 or 2 dots get lost at actual size. Ten thick bits beat thirty tiny ones.
+- **Work in masses.** Translucent overlaps, faint halos and soft smoke turn into smudges. Cut with `discard` and paint the inside opaque. Only dots covered by half or more are drawn.
+- **Four clear color steps.** A is dark and rich (it becomes the outline on light backgrounds), B is the main color and covers the most area, D, the core, is narrow. Shift the hue a little from A to D as well.
+- **Large noise only.** One feature must be bigger than 4 dots (0.13 units).
+- **Things that clump, like flame, magic or poison:** overlap several balls with `{ blendEquation: THREE.MaxEquation, depthTest: false }`. The hotter one wins and they become one mass.
+- **Solid things, like rock or ice:** paint one tone per face, and put a dark back face (`THREE.BackSide`) one dot thicker behind each, so overlapping pieces stay apart (`ice.js`). Fix the light at the top left in view space, `(-.55, .62, .50)`. It must not turn with the direction.
+- **Flat sheets** become a line from some directions. Lay them on the ground, give them thickness, or cross several of them. Camera-facing quads do not show direction, so do not use them for the main shape.
+- **Things lined up front to back are squashed to 0.64× in S and N.** Vary their height as they go forward, and set the big ones off the centre line so the path in the middle stays visible. For zigzags, use fewer bends and longer segments.
+- **Disappearing:** do not lower opacity. Open holes with a noise threshold, thin it out, or scatter it into pieces. Once something is thinner than a dot, stop drawing it (it turns into a dotted line).
+- **Loops:** build the phase as `(i / N + t) % 1` and multiply `t` only by whole numbers.
 
-## 자주 걸리는 것
-- 칸 끝에 닿음: `center` 를 앞으로 옮기거나, 속도를 줄이거나, 칸을 키운다.
-- 빈 칸: 마지막 프레임까지 무언가 남게 `time` 간격을 줄인다.
-- 어떤 레이어가 안 보임: `frustumCulled = false` 를 주었는지, `renderOrder` 가 맞는지 본다.
+## Common problems
+- Touching the cell edge: move `center` forward, slow things down, or use a bigger cell.
+- Empty cells: shorten the step in `time` so something remains through the last frame.
+- A layer is missing: check `frustumCulled = false` and `renderOrder`.

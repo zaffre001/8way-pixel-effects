@@ -1,10 +1,10 @@
-// 3D 렌더 → 도트 후처리. 고정 팔레트는 쓰지 않는다. 색은 3D 이펙트에서 그대로 가져온다.
-// 정리 규칙(끼인 픽셀, 작은 섬)은 github.com/zaffre001/pixel-dot-art 의 dotlib/cleanup.py (MIT) 를 옮겼다.
+// Turns a 3D render into pixel art. No fixed palette: colors come straight from the 3D effect.
+// The cleanup rules (stuck pixels, small islands) are ported from dotlib/cleanup.py in github.com/zaffre001/pixel-dot-art (MIT).
 //
-//  1. 도트 한 칸에 원본 여러 픽셀을 모아, 절반 넘게 덮인 칸만 완전 불투명으로 남긴다
-//  2. 칸의 색은 평균이 아니라 가운데 값. 섞인 중간색이 생기지 않아 경계가 또렷하다
-//  3. 시트 전체에서 거의 같은 색만 하나로 합친다. 프레임마다 색이 흔들리지 않는다
-//  4. 고립 픽셀, 대각선으로만 붙은 픽셀, 작은 섬을 정리한다
+//  1. Gather many source pixels per dot and keep only dots covered by half or more, fully opaque
+//  2. A dot's color is the median, not the mean: no blended in-between colors, so edges stay crisp
+//  3. Merge only nearly equal colors, across the whole sheet, so colors do not flicker between frames
+//  4. Clean up isolated pixels, pixels joined only diagonally, and small islands
 
 const lin = c => (c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
 const gam = c => 255 * Math.min(1, Math.max(0, c <= .0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - .055));
@@ -16,7 +16,7 @@ export function toRgb([L, a, b]) {
   return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s].map(v => Math.round(gam(v))); }
 const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
 
-// px: 미리 곱해진 RGBA(검정 위에 그린 결과), 한 변이 D*S 픽셀. 빛만 더한 곳은 알파가 0이므로 밝기로 덮은 정도를 잰다.
+// px: premultiplied RGBA (drawn over black), D*S pixels per side. Purely additive light has zero alpha, so coverage is measured by brightness.
 export function sampleCell(px, D, S, cut = .5) {
   const out = new Array(D * D).fill(null), n = S * S, R = [], G = [], B = [];
   for (let y = 0; y < D; y++) for (let x = 0; x < D; x++) {
@@ -26,7 +26,7 @@ export function sampleCell(px, D, S, cut = .5) {
       if (a > 90) { const k = 255 / a; R.push(px[p] * k); G.push(px[p + 1] * k); B.push(px[p + 2] * k); } }
     if (cov / 255 / n < cut || !R.length) continue;
     const mid = v => v.sort((a, b) => a - b)[v.length >> 1];
-    // 채널마다 따로 고르면 없는 색이 나올 수 있으므로, 가운데 값에 가장 가까운 실제 표본을 쓴다
+    // Picking each channel separately could invent a color, so use the real sample nearest the median
     const r = R.slice(), g = G.slice(), b = B.slice(), m = [mid(R), mid(G), mid(B)]; let best = 0, bd = 1e9;
     for (let i = 0; i < r.length; i++) { const d = (r[i] - m[0]) ** 2 + (g[i] - m[1]) ** 2 + (b[i] - m[2]) ** 2; if (d < bd) { bd = d; best = i; } }
     out[y * D + x] = toLab(r[best], g[best], b[best]);
@@ -34,7 +34,7 @@ export function sampleCell(px, D, S, cut = .5) {
   return out;
 }
 
-// 비슷한 색끼리 합치기. 색 수를 정하지 않고 '이만큼 가까우면 같은 색' 거리만 정한다.
+// Merge similar colors. The number of colors is not fixed, only the distance at which two count as the same.
 export function mergeColors(cells, tone = .06) {
   const bins = new Map();
   for (const c of cells) for (const l of c) if (l) { const k = l.map(v => Math.round(v * 50)).join(); const b = bins.get(k) || [0, 0, 0, 0]; b[0]++; b[1] += l[0]; b[2] += l[1]; b[3] += l[2]; bins.set(k, b); }
@@ -50,7 +50,7 @@ const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]], N8 = [...N4, [1, 1], [1, -1], [-1
 const around = (p, W, off) => { const x = p % W, y = (p / W) | 0, r = []; for (const [a, b] of off) { const u = x + a, v = y + b; if (u >= 0 && v >= 0 && u < W && v < W) r.push(v * W + u); } return r; };
 const top = list => { const m = new Map(); let b, n = 0; for (const v of list) { const c = (m.get(v) || 0) + 1; m.set(v, c); if (c > n) { n = c; b = v; } } return b; };
 
-// 위아래좌우에 같은 색이 없는 점은 이웃에서 가장 많은 색으로 바꾼다. 투명(-1)도 하나의 색으로 본다.
+// A dot with no same-colored neighbour above, below, left or right takes its most common neighbour. Transparent (-1) counts as a color.
 function fixStuck(g, W) { let total = 0;
   for (let pass = 0; pass < 8; pass++) { const up = []; for (let p = 0; p < g.length; p++) { const nb = around(p, W, N4).map(q => g[q]); if (!nb.includes(g[p])) up.push([p, top(nb)]); }
     if (!up.length) break; for (const [p, v] of up) { const nb = around(p, W, N4).map(q => g[q]); if (!nb.includes(g[p])) { g[p] = nb.includes(v) ? v : top(nb); total++; } } }
@@ -61,16 +61,16 @@ function islands(g, W, same) { const seen = new Uint8Array(g.length), out = [];
 export function cleanCell(g, W, { minBlob = 3, minTone = 3 } = {}) {
   const st = { dropped: 0, merged: 0, stuck: 0 };
   st.stuck += fixStuck(g, W);
-  for (const c of islands(g, W, () => true)) if (c.length < minBlob) { for (const p of c) g[p] = -1; st.dropped += c.length; }          // 떨어져 나온 부스러기
+  for (const c of islands(g, W, () => true)) if (c.length < minBlob) { for (const p of c) g[p] = -1; st.dropped += c.length; }          // loose crumbs
   for (const c of islands(g, W, (a, b) => a === b)) if (c.length < minTone) { const s = new Set(c), nb = c.flatMap(p => around(p, W, N4).filter(q => !s.has(q) && g[q] !== -1).map(q => g[q])); if (nb.length) { const v = top(nb); for (const p of c) g[p] = v; st.merged += c.length; } }
   st.stuck += fixStuck(g, W);
   return st;
 }
-// 바깥 윤곽 1도트. 검정이 아니라 닿은 색을 어둡게 한 색을 쓴다(셀아웃).
-// 남은 잡티 세기. [같은 색이 상하좌우에 없는 점, 3도트 미만 부스러기, 칸 끝에 닿은 점, 찍힌 점]
+// Count what is left: [dots with no same-colored neighbour, crumbs under 3 dots, dots on the cell edge, dots drawn]
 export function lintCell(g, W, minBlob = 3) { let stray = 0, edge = 0, dots = 0;
   for (let p = 0; p < g.length; p++) { if (g[p] === -1) continue; dots++; if (!around(p, W, N4).some(q => g[q] === g[p])) stray++; const x = p % W, y = (p / W) | 0; if (!x || !y || x === W - 1 || y === W - 1) edge++; }
   return [stray, islands(g, W, () => true).filter(c => c.length < minBlob).length, edge, dots]; }
+// 1-dot outer outline, in a darker version of the color it touches rather than black (sel-out).
 export function outlineCell(g, W, dark) { const add = [];
   for (let p = 0; p < g.length; p++) if (g[p] === -1) { const nb = around(p, W, N4).map(q => g[q]).filter(v => v !== -1); if (nb.length) add.push([p, dark[top(nb)]]); }
   for (const [p, v] of add) g[p] = v; }

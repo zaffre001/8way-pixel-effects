@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>도트 파티클 미리보기</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixel effect preview</title>
 <style>
 :root{--bg:#1d1f2a;--panel:#272a38;--line:#3b3f52;--ink:#eceaf2;--dim:#a4a8bd;--on:#f2b84b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
@@ -12,22 +12,23 @@ canvas{display:block;width:100%;max-width:512px;border-radius:6px;image-renderin
 .ctl{display:flex;gap:28px;flex-wrap:wrap;margin-top:16px;align-items:center}.sheet{margin-top:20px;background:var(--panel);border-radius:6px;padding:12px}.sheet img{width:100%;image-rendering:pixelated;display:block}.sheet p{margin:0 0 10px;color:var(--dim);font-size:13px}
 @media(max-width:640px){.views{grid-template-columns:1fr}}
 </style>
-<main><h1>도트 파티클 미리보기</h1>
+<main><h1 data-ko="도트 이펙트 미리보기">Pixel effect preview</h1>
 <div class="row" id="fx"></div>
-<div class="views"><figure><canvas id="dot" width="256" height="208"></canvas><figcaption>도트 시트</figcaption></figure><figure><canvas id="src" width="512" height="416" style="image-rendering:auto"></canvas><figcaption>같은 순간의 3D 원본</figcaption></figure></div>
+<div class="views"><figure><canvas id="dot" width="256" height="208"></canvas><figcaption data-ko="도트 시트">Pixel sheet</figcaption></figure><figure><canvas id="src" width="512" height="416" style="image-rendering:auto"></canvas><figcaption data-ko="같은 순간의 3D 원본">3D original at the same moment</figcaption></figure></div>
 <div class="ctl"><div class="dirs" id="dirs"></div><div><div class="row" id="opt"></div><div class="row" id="bg"></div></div></div>
-<div class="sheet"><p id="info"></p><img id="sheet" alt="도트 시트 전체"></div></main>
+<div class="sheet"><p id="info"></p><img id="sheet" alt="Full sprite sheet"></div></main>
 <script>
+const KO = navigator.language.startsWith('ko'), L = (en, ko) => KO ? ko : en; if (KO) { document.documentElement.lang = 'ko'; for (const e of document.querySelectorAll('[data-ko]')) e.textContent = e.dataset.ko; }
 const D = /*DATA*/null, $ = s => document.querySelector(s), Q = new URLSearchParams(location.search);
-const DIR = ['S', 'SE', 'E', 'NE', 'N', 'NW', 'W', 'SW'], ARROW = { S: '↓', SE: '↘', E: '→', NE: '↗', N: '↑', NW: '↖', W: '←', SW: '↙' }, KO = { S: '아래', SE: '오른쪽 아래', E: '오른쪽', NE: '오른쪽 위', N: '위', NW: '왼쪽 위', W: '왼쪽', SW: '왼쪽 아래' };
-const BG = { 밤: ['#262a3b', '#2c3145'], 풀밭: ['#6f9a52', '#78a35a'], 돌바닥: ['#8d8f9c', '#979aa7'] };
-const st = { fx: Q.get('fx') || Object.keys(D.fx)[0], dir: Q.has('dir') ? +Q.get('dir') : 2, spin: !Q.has('dir'), slow: 1, bg: Q.get('bg') || '밤', tour: Q.has('tour') };
+const DIR = ['S', 'SE', 'E', 'NE', 'N', 'NW', 'W', 'SW'], ARROW = { S: '↓', SE: '↘', E: '→', NE: '↗', N: '↑', NW: '↖', W: '←', SW: '↙' }, SAY = KO ? { S: '아래', SE: '오른쪽 아래', E: '오른쪽', NE: '오른쪽 위', N: '위', NW: '왼쪽 위', W: '왼쪽', SW: '왼쪽 아래' } : { S: 'Down', SE: 'Down right', E: 'Right', NE: 'Up right', N: 'Up', NW: 'Up left', W: 'Left', SW: 'Down left' };
+const BG = { night: ['#262a3b', '#2c3145'], grass: ['#6f9a52', '#78a35a'], stone: ['#8d8f9c', '#979aa7'] }, BGNAME = { night: L('Night', '밤'), grass: L('Grass', '풀밭'), stone: L('Stone', '돌바닥') };
+const st = { fx: Q.get('fx') || Object.keys(D.fx)[0], dir: Q.has('dir') ? +Q.get('dir') : 2, spin: !Q.has('dir'), slow: 1, bg: Q.get('bg') || 'night', tour: Q.has('tour') };
 const load = s => { const i = new Image(); i.src = s; return i; }, A = {}; for (const n in D.fx) A[n] = { m: D.fx[n], dot: load(D.fx[n].png), src: load(D.fx[n].source), ...(D.fx[n].split ? { front: load(D.fx[n].front), back: load(D.fx[n].back) } : {}) }; const knight = load(D.knight), slime = load(D.slime);
 const btn = (p, t, f, on, label) => { const b = document.createElement('button'); b.textContent = t; if (label) b.setAttribute('aria-label', label); b.onclick = () => { f(); sync(); }; b.on = on; $(p).append(b); return b; }, all = [];
 for (const n in D.fx) all.push(btn('#fx', D.fx[n].title, () => { st.fx = n; T = 0; st.tour = false; }, () => st.fx === n));
-for (const d of ['NW', 'N', 'NE', 'W', 0, 'E', 'SW', 'S', 'SE']) d ? all.push(btn('#dirs', ARROW[d], () => { st.dir = DIR.indexOf(d); st.spin = false; T = 0; }, () => DIR[st.dir] === d, KO[d])) : all.push(btn('#dirs', '↻', () => { st.spin = !st.spin; }, () => st.spin, '방향 돌려 보기'));
-all.push(btn('#opt', '느리게 보기', () => { st.slow = st.slow === 1 ? 4 : 1; }, () => st.slow > 1)); for (const b in BG) all.push(btn('#bg', b, () => { st.bg = b; }, () => st.bg === b));
-function sync() { for (const b of all) b.setAttribute('aria-pressed', b.on()); const m = A[st.fx].m; $('#info').textContent = `${st.fx}.png · ${m.sheet[0]}×${m.sheet[1]} · 한 칸 ${m.cell}×${m.cell} · 가로 ${m.frames}프레임(초당 ${m.fps}), 세로 8방향`; $('#sheet').src = m.png; }
+for (const d of ['NW', 'N', 'NE', 'W', 0, 'E', 'SW', 'S', 'SE']) d ? all.push(btn('#dirs', ARROW[d], () => { st.dir = DIR.indexOf(d); st.spin = false; T = 0; }, () => DIR[st.dir] === d, SAY[d])) : all.push(btn('#dirs', '↻', () => { st.spin = !st.spin; }, () => st.spin, L('Cycle directions', '방향 돌려 보기')));
+all.push(btn('#opt', L('Slow motion', '느리게 보기'), () => { st.slow = st.slow === 1 ? 4 : 1; }, () => st.slow > 1)); for (const b in BG) all.push(btn('#bg', BGNAME[b], () => { st.bg = b; }, () => st.bg === b));
+function sync() { for (const b of all) b.setAttribute('aria-pressed', b.on()); const m = A[st.fx].m; $('#info').textContent = `${st.fx}.png · ${m.sheet[0]}×${m.sheet[1]} · ${L(`cell ${m.cell}×${m.cell} · ${m.frames} frames across at ${m.fps} fps, 8 directions down`, `한 칸 ${m.cell}×${m.cell} · 가로 ${m.frames}프레임(초당 ${m.fps}), 세로 8방향`)}`; $('#sheet').src = m.png; }
 let T = 0, last = performance.now(), loops = 0;
 function draw(cv, k, a, smooth) { const x = cv.getContext('2d'), W = cv.width, H = cv.height, m = a.m, d = st.dir, ph = d * Math.PI / 4, fx = Math.sin(ph), fy = Math.cos(ph) * Math.sin(m.pitch * Math.PI / 180);
   x.imageSmoothingEnabled = smooth; const [c1, c2] = BG[st.bg]; for (let v = 0; v < 208 / 16; v++) for (let u = 0; u < 16; u++) { x.fillStyle = (u + v) % 2 ? c1 : c2; x.fillRect(u * 16 * k, v * 16 * k, 16 * k, 16 * k); }

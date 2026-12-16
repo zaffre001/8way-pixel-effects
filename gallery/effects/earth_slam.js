@@ -1,9 +1,9 @@
 import { THREE, Bits, layer, rgb, clamp, easeOut, rng, lerp } from 'pixel-fx';
-// 대지 강타: 망치가 닿은 곳이 패이고, 금이 앞으로 달리며, 금 양옆으로 바위가 점점 크게 솟았다가 무너진다.
-export const info = { title: '대지 강타', place: 'caster', cell: 128, frames: 16, fps: 18, loop: false, center: [1.42, .46, 0], time: i => .02 + i * .055 };
+// Earth slam: the hammer dents the ground, a crack runs forward, and ever larger rocks rise along both sides before collapsing.
+export const info = { title: 'Earth slam', place: 'caster', cell: 128, frames: 16, fps: 18, loop: false, center: [1.42, .46, 0], time: i => .02 + i * .055 };
 const HIT = .34, TIP = 2.5, RUN = .19, HOLD = .50;
 
-// 면마다 한 톤인 단단한 물체. 땅 밑은 잘라 낸다.
+// Solid objects with one tone per face. Anything below ground is cut off.
 const VS = `uniform float grow, back; varying vec3 v; varying float wy; attribute vec3 out3;
   void main(){ vec4 w = modelMatrix * vec4(position, 1.); w.xyz += normalize(mat3(modelMatrix) * out3) * grow; wy = w.y; vec4 m = viewMatrix * w; v = m.xyz; m.z -= back; gl_Position = projectionMatrix * m; }`;
 const FS = `uniform vec3 A, B, C, D, G; uniform float glow, lift; varying vec3 v; varying float wy;
@@ -14,14 +14,14 @@ const FS = `uniform vec3 A, B, C, D, G; uniform float glow, lift; varying vec3 v
     gl_FragColor = vec4(c, 1.); }`;
 const LINE = `uniform vec3 L; varying float wy; void main(){ if (wy < 0.) discard; gl_FragColor = vec4(L, 1.); }`;
 
-// soft: 먼지처럼 서로 뭉치는 것. 바깥 윤곽만 남고 안쪽 선은 생기지 않는다.
+// soft: things that clump, like dust. Only the outer outline remains, no inner lines.
 function solid(parent, geo, col, ink, soft) {
   const g = new THREE.Group(), u = { ...col, glow: { value: 0 }, lift: { value: 0 }, grow: { value: 0 }, back: { value: 0 } };
   const a = new THREE.Mesh(geo, layer(u, VS, FS, { depthWrite: true, side: THREE.FrontSide }));
   const b = new THREE.Mesh(geo, layer({ L: ink, grow: { value: .036 }, back: { value: soft ? .45 : .14 } }, VS, LINE, { depthWrite: !soft, side: THREE.BackSide }));
   a.renderOrder = soft ? 5 : 3; b.renderOrder = soft ? 4 : 2; a.frustumCulled = b.frustumCulled = false; g.add(b, a); parent.add(g); return { g, u };
 }
-// 밑동, 어깨, 비스듬히 잘린 꼭대기의 세 고리로 만든 바위
+// A rock made of three rings: base, shoulder and a slanted top
 function rockGeo(RR, w, h, n) {
   const a0 = RR(0, 6), ox = RR(-.25, .25) * w, oz = RR(-.25, .25) * w, sl = RR(0, 6), rings = [[], [], []], ws = Math.min(.5, h * .5);
   for (let i = 0; i < n; i++) { const a = a0 + (i + RR(-.22, .22)) / n * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), r = RR(.82, 1.12) * w, k = RR(.30, .42) * w;
@@ -42,31 +42,31 @@ export function create(base) {
   const rockC = { A: rgb(.23, .14, .16), B: rgb(.44, .29, .22), C: rgb(.70, .50, .31), D: rgb(.95, .80, .54), G }, rockInk = rgb(.13, .07, .10);
   const dustC = { A: rgb(.50, .38, .30), B: rgb(.68, .54, .41), C: rgb(.84, .72, .55), D: rgb(.96, .88, .72), G }, dustInk = rgb(.36, .25, .22);
 
-  // ── 바닥의 금
+  // ── The crack in the ground
   const pts = [[HIT, 0], [.68, .11], [.98, -.10], [1.36, .10], [1.72, -.09], [2.10, .07], [TIP, -.02]], br = [[.68, .11, .92, .48], [.98, -.10, 1.22, -.50], [1.36, .10, 1.66, .50], [1.72, -.09, 2.02, -.46], [HIT, 0, .20, -.42], [HIT, 0, .14, .38]];
   const seg = []; for (let i = 0; i < 6; i++) seg.push(new THREE.Vector4(...pts[i], ...pts[i + 1])); br.forEach(b => seg.push(new THREE.Vector4(...b)));
   const U = { seg: { value: seg }, front: { value: 0 }, open: { value: 1 }, heat: { value: 1 }, H1: rgb(1., .93, .58), H2: G, H3: rgb(.74, .23, .10), K: rgb(.12, .06, .09), E: rgb(.60, .42, .27) };
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.7).rotateX(-Math.PI / 2).translate(1.2, .004, 0), layer(U, `varying vec2 q; void main(){ q = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`, `
     uniform vec4 seg[12]; uniform float front, open, heat; uniform vec3 H1, H2, H3, K, E; varying vec2 q;
-    void main(){ float s = -9., rel = 0.;                                   // s: 금 안쪽으로 들어간 깊이
+    void main(){ float s = -9., rel = 0.;                                   // s: how deep inside the crack
       for (int i = 0; i < 12; i++) { vec2 a = seg[i].xy, d = seg[i].zw - a; float k = clamp(dot(q - a, d) / dot(d, d), 0., 1.); vec2 c = a + d * k;
         float w = i < 6 ? mix(.15, .05, smoothstep(1.3, 2.5, c.x)) : .085 * (1. - k * .75); w *= smoothstep(0., .28, front - c.x - (i < 6 ? 0. : .1)) * open;
         if (w > .032) { float e = w - length(q - c); s = max(s, e); rel = max(rel, e / w); } }
       float pit = .25 * open * step(.01, front) - length(q - vec2(${HIT}, 0.)) + (fbm(q * 6.) - .5) * .12; s = max(s, pit); rel = max(rel, pit / .25);
       float lip = .055 * smoothstep(0., .5, open); if (s < -lip || open < .22) discard;
-      vec3 c = s < 0. ? E : K;                                  // 식으면서 가운데로 좁아진다
+      vec3 c = s < 0. ? E : K;                                  // narrows to the middle as it cools
       if (s > 0. && heat > .12 && rel > 1. - .85 * heat) c = rel > 1.35 - .9 * heat ? H1 : rel > 1.12 - .85 * heat ? H2 : H3;
       gl_FragColor = vec4(c, 1.); }`));
   ground.renderOrder = 0; ground.frustumCulled = false; root.add(ground);
 
-  // ── 바위: 금 양옆을 번갈아 벌리며 솟고 끝으로 갈수록 커진다. [앞, 옆, 높이, 굵기, 앞으로 기욺, 옆으로 기욺, 각수]
+  // ── Rocks: rise on alternating sides of the crack, larger toward the end. [forward, side, height, width, forward tilt, side tilt, number of sides]
   const rocks = [[.74, -.30, .42, .17, .10, -.45, 5], [.92, .33, .55, .19, .18, .42, 5], [1.22, -.40, .80, .22, .14, -.34, 6], [1.50, .44, .88, .23, .14, .36, 5], [1.84, -.42, 1.16, .25, .12, -.28, 6],
     [2.24, .06, 1.55, .32, .08, .06, 6], [2.06, .56, .62, .20, .12, .50, 5], [2.46, -.36, .66, .20, .30, -.40, 5],
     [.06, -.24, .24, .14, -.5, -.5, 4], [.08, .28, .26, .15, -.5, .5, 4]].map(([x, z, h, w, fw, sd, n]) => { const f = clamp((x - HIT) / (TIP - HIT));
       const s = solid(root, rockGeo(RR, w, h, n), rockC, rockInk); s.g.rotation.set(sd, 0, -fw); const ax = V(0, 1, 0).applyEuler(s.g.rotation);
       return { ...s, x, z, h, w, ax, b: .035 + f * RUN, e: HOLD + f * .10 }; });
 
-  // ── 굵은 파편과 먼지 덩어리
+  // ── Chunky debris and dust
   const parts = [], part = (kind, o) => parts.push({ ...o, ...solid(root, lump(RR, kind ? 1 : 0, kind ? .08 : .25), kind ? dustC : rockC, kind ? dustInk : rockInk, kind), kind, ax: V(RR(-1, 1), RR(-1, 1), RR(-1, 1)).normalize(), sp: RR(6, 12) });
   for (let i = 0; i < 6; i++) { const a = i / 6 * 6.28 + .4; part(0, { b: .035, L: RR(.32, .44), s: RR(.08, .14), o: V(HIT, .12, 0), v: V(Math.cos(a) * RR(.7, 1.1) + .25, RR(2.2, 3.4), Math.sin(a) * RR(.8, 1.3)), gr: 10 }); }
   for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28 + .2; part(1, { b: .035, L: RR(.34, .46), s: RR(.12, .23), o: V(HIT, .05, 0), v: V(Math.cos(a) * .62, .22, Math.sin(a) * .72), gr: 0 }); }
@@ -76,7 +76,7 @@ export function create(base) {
     for (let i = 0; i < (r.h > 1.3 ? 5 : big ? 3 : 1); i++) { const y = (i + .6) / (r.h > 1.3 ? 5 : 3) * r.h; part(0, { b: r.e, L: RR(.26, .36), s: r.w * RR(.36, .72), o: V(r.x + (i % 2 ? .65 : -.65) * r.w, 0, r.z + (i % 3 - 1) * .5 * r.w).addScaledVector(r.ax, y), v: V((i % 2 ? 1 : -1) * RR(.5, 1.2) - .2, RR(-1.2, .5), (i % 3 - 1) * RR(.5, 1.1)), gr: 13 }); }
     if (big) for (const k of [-1, 1]) part(1, { b: r.e + .04, L: k > 0 ? .36 : .30, s: (k > 0 ? .16 : .06) + r.w * .40, o: V(r.x + k * .08, .06, r.z), v: V(k * .35, .35, k * .35), gr: 0 }); });
 
-  // ── 첫 순간의 섬광: 바닥에 누운 별 모양과 튀는 불티
+  // ── First flash: a star lying on the ground, and sparks
   const FU = { H1: rgb(1., .97, .78), H2: rgb(1., .70, .24), n: { value: 0 } };
   const flash = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4).rotateX(-Math.PI / 2), layer(FU, `varying vec2 q; void main(){ q = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`, `
     uniform vec3 H1, H2; uniform float n; varying vec2 q; void main(){ float a = atan(q.y, q.x) / 6.28318 * 9., k = abs(fract(a) - .5) * 2., r = length(q), e = (.30 + .50 * k * k * (.6 + .4 * h21(vec2(mod(floor(a + .5), 9.), 3.)))) * (1. - n * .5);

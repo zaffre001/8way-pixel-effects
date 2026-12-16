@@ -1,79 +1,79 @@
 # pixel-fx
 
-**한국어** | [English](README.en.md)
+**English** | [한국어](README.ko.md)
 
-말로 요청하면 **8방향 픽셀 아트 이펙트 스프라이트 시트**를 만드는 에이전트 스킬입니다. Claude Code와 OpenAI Codex에서 씁니다.
+An agent skill that turns a plain request into an **8-direction pixel-art effect sprite sheet**. For Claude Code and OpenAI Codex.
 
-![대지 강타, 번개 찌르기, 대검 슬래시, 얼음 가시 도트 이펙트](docs/assets/hero.gif)
+![Earth slam, thunder thrust, greatsword slash and ice spike pixel effects](docs/assets/hero.gif)
 
-## 설치
+## Install
 
-에이전트에게 이 문장을 그대로 보내세요.
+Send this line to your agent:
 
 ```text
-https://zaffre001.github.io/pixel-fx/ 이 스킬 설치해줘
+Install this skill: https://zaffre001.github.io/pixel-fx/
 ```
 
-에이전트가 안내를 읽고 설치합니다. 동작 확인 전에 실행해도 되는지 물을 수 있습니다. 직접 하려면:
+It reads the guide and installs the skill. It may ask before running the check. By hand:
 
 ```bash
 git clone https://github.com/zaffre001/pixel-fx.git
 cd pixel-fx
-./install.sh --claude     # Codex 는 --codex
+./install.sh --claude     # or --codex
 ```
 
-`install.sh`는 링크를 걸어 두므로 `git pull`로 갱신됩니다. 복사하려면 `--copy`, 지우려면 `--uninstall`을 붙입니다.
+`install.sh` creates a symlink, so `git pull` updates the skill. Use `--copy` to copy instead and `--uninstall` to remove it.
 
-**필요한 것:** Node.js 22 이상, Chrome 또는 Edge. npm 설치는 없습니다.
+**Requirements:** Node.js 22+, and Chrome or Edge. Nothing to install from npm.
 
-## 사용법
+You can ask in any language.
 
-스킬 이름을 말하지 않아도 됩니다.
+## Usage
 
 ```text
-망치로 땅을 내려치면 앞으로 땅이 갈라지며 바위가 솟는 도트 이펙트를 만들어줘.
-초록색 독 투사체를 64×64 칸으로, 끊김 없이 반복되게.
-캐릭터를 한 바퀴 감싸는 바람 베기. 캐릭터 키는 32도트야.
+Make a pixel effect where a hammer slam splits the ground forward and rocks burst up.
+A green poison projectile in 64×64 cells that loops seamlessly.
+A wind slash that wraps around the character. My character is 32 pixels tall.
 ```
 
-## 만드는 방식
+## How it works
 
-![왼쪽은 3D 원본, 오른쪽은 구운 도트](docs/assets/before_after.gif)
+![3D original on the left, baked pixels on the right](docs/assets/before_after.gif)
 
-도트를 직접 찍지 않습니다. 에이전트가 Three.js로 3D 이펙트를 만들고, 굽기 도구가 여덟 방향으로 렌더해 도트로 바꿉니다. 그래서 방향마다 원근과 움직임이 맞습니다.
+Nobody places pixels by hand. The agent builds a 3D effect in Three.js, and the baker renders it from eight directions and turns it into pixel art, so perspective and motion agree in every direction.
 
-![여덟 방향으로 뻗는 번개](docs/assets/directions.gif)
+![Lightning shooting out in eight directions](docs/assets/directions.gif)
 
-## 결과물
+## Output
 
-| 파일 | 내용 |
+| File | Contents |
 |---|---|
-| `sheets/이름.png` | 스프라이트 시트. 가로는 프레임, 세로는 방향(위에서부터 S, SE, E, NE, N, NW, W, SW). 가로세로 모두 2의 거듭제곱 |
-| `sheets/이름.json` | 칸 크기, 프레임 수, 속도, 방향별 기준점(`pivot`) |
-| `sheets/이름_front.png`, `_back.png` | 캐릭터를 감싸는 이펙트만. 캐릭터 앞과 뒤에 나눠 그립니다 |
-| `review/이름.png` | 확대한 확인용 그림 |
-| `preview.html` | 움직이는 미리보기 |
+| `sheets/name.png` | Sprite sheet. Frames across, directions down (S, SE, E, NE, N, NW, W, SW). Both sides are powers of two |
+| `sheets/name.json` | Cell size, frame count, speed, and a `pivot` per direction |
+| `sheets/name_front.png`, `_back.png` | Only for effects that wrap around the character: draw one in front and one behind |
+| `review/name.png` | Enlarged review image |
+| `preview.html` | Animated preview |
 
-엔진에서는 필터를 Point(Nearest)로, 압축은 없음으로 설정하고 `pivot`을 캐릭터 발밑에 맞춥니다.
+In your engine, use a Point (Nearest) filter with no compression, and place the `pivot` at the character's feet.
 
-칸에서 잘린 그림, 빈 칸, 고립된 도트가 있으면 굽기가 이유와 함께 실패합니다.
+Baking fails with a reason if art is clipped by its cell, a cell is empty, or isolated pixels remain.
 
-## 예시
+## Examples
 
 | | |
 |---|---|
-| ![대지 강타](docs/assets/earth_slam.gif) | ![번개 찌르기](docs/assets/thunder_thrust.gif) |
-| 대지 강타 · 스킬로 만든 결과 | 번개 찌르기 · 스킬로 만든 결과 |
-| ![대검 슬래시](docs/assets/slash.gif) | ![얼음 가시](docs/assets/ice.gif) |
-| 대검 슬래시 · 스킬에 든 예제 | 얼음 가시 · 스킬에 든 예제 |
-| ![마력탄](docs/assets/orb.gif) | 시트와 코드는 [gallery](gallery)와 [examples](skills/pixel-fx/examples)에 있습니다. |
+| ![Earth slam](docs/assets/earth_slam.gif) | ![Thunder thrust](docs/assets/thunder_thrust.gif) |
+| Earth slam · made with the skill | Thunder thrust · made with the skill |
+| ![Greatsword slash](docs/assets/slash.gif) | ![Ice spikes](docs/assets/ice.gif) |
+| Greatsword slash · bundled example | Ice spikes · bundled example |
+| ![Magic orb](docs/assets/orb.gif) | Sheets and code are in [gallery](gallery) and [examples](skills/pixel-fx/examples). |
 
-## 알아둘 점
+## Good to know
 
-- 위아래(S, N) 방향은 내려다보는 시점이라 옆 방향보다 짧아 보입니다.
-- 게임 엔진에 실제로 넣어 본 시험은 아직 없습니다.
-- 정지 도트 그림은 [pixel-dot-art](https://github.com/zaffre001/pixel-dot-art)를 쓰세요.
+- The S and N directions look shorter than the side directions because of the top-down view.
+- It has not been tested inside a game engine yet.
+- For still pixel art, use [pixel-dot-art](https://github.com/zaffre001/pixel-dot-art).
 
-## 라이선스
+## License
 
-MIT. [Three.js](https://threejs.org)(MIT)가 들어 있습니다.
+MIT. Bundles [Three.js](https://threejs.org) (MIT).

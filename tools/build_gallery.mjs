@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 예시 이펙트를 다시 굽고 docs/assets 의 GIF 와 정지 그림을 만든다. Node 22+, Chrome, ffmpeg 필요.
+// Re-bakes the example effects and builds the GIFs and stills in docs/assets. Needs Node 22+, Chrome and ffmpeg.
 //   node tools/build_gallery.mjs
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), skill = path.join(root, 'skills/pixel-fx'), sheets = path.join(root, 'gallery/sheets'), out = path.join(root, 'docs/assets');
@@ -15,13 +15,13 @@ const view = (w, h) => { const d = Buffer.alloc(w * h * 4); for (let y = 0; y < 
 const blit = (to, im, sx, sy, w, h, dx, dy, k = 1) => { for (let y = 0; y < h * k; y++) for (let x = 0; x < w * k; x++) { const X = dx + x, Y = dy + y; if (X < 0 || Y < 0 || X >= to.w || Y >= to.h) continue;
   const s = ((sy + Math.floor(y / k)) * im.w + sx + Math.floor(x / k)) * 4, t = (Y * to.w + X) * 4, a = im.d[s + 3] / 255; if (a) for (let c = 0; c < 3; c++) to.d[t + c] = Math.round(im.d[s + c] * a + to.d[t + c] * (1 - a)); } };
 const DX = [0, .707, 1, .707, 0, -.707, -1, -.707], DY = [1, .707, 0, -.707, -1, -.707, 0, .707];
-// t 초 모습을 칸 한가운데가 (cx, cy) 에 오게 그린다. pin 을 주면 기준점(발밑)을 그 자리에 맞춘다
+// Draw the effect at t seconds with the middle of its cell at (cx, cy). With pin, its pivot (the feet) goes there instead
 const draw = (to, n, dir, t, cx, cy, pin) => { const { m, dot } = fx[n], f = m.loop ? Math.floor(t * m.fps) % m.frames : Math.floor(t * m.fps), C = m.cell, r = m.place === 'projectile' ? -52 + t * 130 : 0, [px, py] = pin ? m.pivot[dir] : [C / 2, C / 2];
   if (t >= 0 && f < m.frames) blit(to, dot, f * C, dir * C, C, C, Math.round(cx + DX[dir] * r) - px, Math.round(cy + DY[dir] * r * .64) - py); };
 const save = (name, fps, count, shot, scale, still) => { const frames = Array.from({ length: count }, (_, i) => shot(i / fps)), { w, h } = frames[0], size = ['-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${w}x${h}`];
   execFileSync('ffmpeg', ['-v', 'error', '-y', ...size, '-r', String(fps), '-i', '-', '-filter_complex', `scale=${w * scale}:${h * scale}:flags=neighbor,split[a][b];[a]palettegen=stats_mode=full:reserve_transparent=0[p];[b][p]paletteuse=dither=none:diff_mode=rectangle`, '-loop', '0', path.join(out, name + '.gif')], { input: Buffer.concat(frames.map(f => f.d)), maxBuffer: 1 << 30 });
   execFileSync('ffmpeg', ['-v', 'error', '-y', ...size, '-i', '-', '-vf', `scale=${w * scale}:${h * scale}:flags=neighbor`, '-frames:v', '1', path.join(out, name + '.png')], { input: shot(still).d });
-  console.log(`${name}.gif ${w * scale}×${h * scale}, ${count}프레임, ${Math.round(fs.statSync(path.join(out, name + '.gif')).size / 1024)} KB`); };
+  console.log(`${name}.gif ${w * scale}×${h * scale}, ${count} frames, ${Math.round(fs.statSync(path.join(out, name + '.gif')).size / 1024)} KB`); };
 const FPS = 20, len = n => { const m = fx[n].m; return m.loop ? .8 : m.frames / m.fps; }, ORDER = [2, 1, 0, 7, 6, 5, 4, 3];
 fs.mkdirSync(out, { recursive: true });
 for (const n of NAMES) { const beat = Math.ceil((len(n) + .15) * FPS) / FPS; save(n, FPS, Math.round(beat * 8 * FPS), t => { const v = view(144, 128), k = Math.floor(t / beat + 1e-6); draw(v, n, ORDER[k % 8], t - k * beat - .05, 72, 64); return v; }, 3, .05 + len(n) * .35); }

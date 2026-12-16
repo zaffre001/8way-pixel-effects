@@ -1,60 +1,60 @@
 ---
 name: pixel-fx
-description: 게임용 픽셀 아트(도트) 이펙트를 만드는 스킬. 방향이 적용된 3D 파티클을 Three.js 로 만들고 도트로 후처리해 8방향 스프라이트 시트(가로세로 2의 거듭제곱)와 JSON, 미리보기로 저장한다. "도트 이펙트", "픽셀 이펙트", "도트 파티클", "이펙트 스프라이트 시트", "8방향 이펙트", "2D 게임 슬래시/타격/투사체/폭발/마법 이펙트", "pixel art VFX", "effect sprite sheet" 같은 요청이면 스킬 이름을 말하지 않아도 사용한다. 캐릭터나 아이콘 같은 정지 도트 그림, 실시간 3D 이펙트 자체가 결과물인 요청에는 쓰지 않는다.
+description: Makes pixel-art effects (VFX) for games. Builds a directional 3D particle effect in Three.js, then bakes it into an 8-direction pixel-art sprite sheet (both sides a power of two) with JSON and an animated preview. Use it whenever someone asks for a pixel effect, pixel-art VFX, an effect sprite sheet, an 8-direction effect, or a slash, hit, projectile, explosion or spell effect for a 2D game, even if they do not name the skill. Also for Korean requests such as "도트 이펙트", "픽셀 이펙트", "도트 파티클", "이펙트 스프라이트 시트", "8방향 이펙트", "2D 게임 슬래시/타격/투사체/폭발/마법 이펙트". Not for still pixel art such as characters or icons, nor when a real-time 3D effect itself is the deliverable.
 ---
 
-# 픽셀 아트 이펙트
+# Pixel-art effects
 
-도트를 직접 찍지 않는다. **3D 이펙트를 만들고, 굽기 도구가 8방향 도트 시트로 바꾼다.** 그래서 여덟 방향의 원근과 움직임이 저절로 맞는다. 격자, 잡티 정리, 시트 크기는 도구가 맡으니 형태와 시간에 집중한다.
+Do not place pixels by hand. **Build a 3D effect, and the baker turns it into an 8-direction pixel-art sheet.** Perspective and motion then agree across all eight directions on their own. The baker handles the grid, cleanup and sheet size, so spend your effort on shape and timing.
 
-Node 22 이상과 Chrome(또는 Edge)이 필요하다. 설치할 것은 없다.
+Needs Node 22+ and Chrome (or Edge). Nothing to install. Reply to the user in their own language.
 
-## 1. 정한다
+## 1. Decide
 
-파일로 쓰지 말고 속으로 정한다. 사용자가 말하지 않은 것은 직접 정하고 보고에 적는다.
+Decide in your head, not in a file. Choose whatever the user left open yourself, and say so in your report.
 
-- 무엇이 어느 방향으로 왜 터지는가. 주요 형태 하나, 보조 한두 개.
-- 칸: 작은 탄과 타격 64, 캐릭터만 한 것 128, 궁극기 256. 도트 크기는 모든 이펙트가 같아야 하므로 이펙트마다 바꾸지 않는다. 캐릭터 키는 약 57도트(1.9 유닛)로 본다. 게임의 캐릭터가 절반쯤이면 모든 이펙트를 `--detail 0.5` 로 굽는다.
-- 프레임: 짧은 타격 8, 여러 단계가 있으면 16. 초당 14~24.
+- What bursts, in which direction, and why. One main shape, one or two supporting ones.
+- Cell: 64 for small shots and hits, 128 for something character-sized, 256 for an ultimate. Dot size must be the same for every effect, so never change it per effect. Assume a character about 57 dots tall (1.9 units). If the game's characters are about half that, bake every effect with `--detail 0.5`.
+- Frames: 8 for a short hit, 16 when there are several stages. 14 to 24 per second.
 
-| 종류 | 시간 감각(초) |
+| Kind | Timing (seconds) |
 |---|---|
-| 슬래시 | 휩쓸기 .14, 소멸 .3 |
-| 타격 | 첫 프레임에 거의 최대, 전체 .3~.6 |
-| 투사체 | 이음매 없는 반복 .5~.8. 이동은 게임이 맡고, 피격은 별도 이펙트 |
-| 폭발, 내려찍기 | 섬광 1~2프레임, 팽창 .2, 잔해 .4 |
-| 솟는 것 | 차례로 솟기 .2, 버티기 .3, 부서지기 .3 |
+| Slash | sweep .14, fade .3 |
+| Hit | nearly full size on the first frame, .3 to .6 in all |
+| Projectile | seamless loop of .5 to .8. The game moves it; the impact is a separate effect |
+| Explosion, ground slam | flash 1 to 2 frames, expand .2, debris .4 |
+| Things that rise | rise in sequence .2, hold .3, break .3 |
 
-## 2. 3D 이펙트를 쓴다
+## 2. Write the 3D effect
 
-작업 폴더의 `effects/이름.js` 에 쓴다. **먼저 `references/authoring.md` 를 읽고**, `examples/` 에서 가장 가까운 것 하나를 읽는다(휩쓰는 면은 `slash.js`, 덩어리와 꼬리는 `orb.js`, 빛을 받는 단단한 물체는 `ice.js`). 구조만 가져오고 모양, 색, 시간은 요청에 맞게 새로 만든다.
+Write it in `effects/name.js` in the work folder. **Read `references/authoring.md` first**, then the closest one in `examples/` (`slash.js` for sweeping surfaces, `orb.js` for blobs and tails, `ice.js` for solid lit objects). Take only the structure; make shape, color and timing fresh for the request.
 
-## 3. 굽는다
+## 3. Bake
 
 ```bash
-node <스킬 폴더>/scripts/bake.mjs --dir <작업 폴더> 이름
+node <skill folder>/scripts/bake.mjs --dir <work folder> name
 ```
-크기, 고립 도트, 부스러기, 칸 잘림, 빈 칸을 검사해 하나라도 걸리면 이유와 함께 종료 코드 1로 끝난다. 다른 옵션은 `--help`.
+It checks size, stray dots, crumbs, clipping and empty cells, and exits with code 1 and a reason if anything is wrong. See `--help` for other options.
 
-## 4. 눈으로 본다
+## 4. Look at it
 
-검사 통과는 깨끗하다는 뜻이지 보기 좋다는 뜻이 아니다. `review/이름.png` 를 **직접 열어** 본다(네 방향, 어두운 바탕과 밝은 바탕, 맨 아래는 3D 원본).
+Passing the check means it is clean, not that it looks good. **Open `review/name.png` yourself** (four directions, on dark and light backgrounds, with the 3D original at the bottom).
 
-1. 그림 한 칸만 봐도 무엇인지 읽히는가. 덩어리가 서너 개로 나뉘어 보이는가. 확대하지 않은 실제 크기에서도 주요 형태가 굵게 남는가.
-2. 네 방향 모두 읽히는가. 특정 방향에서 실선이나 동그라미가 되지 않는가. **S 줄을 따로 본다.** 앞뒤로 늘어선 것이 눌리고 겹쳐 가장 약해지는 방향이다.
-3. 가장 큰 순간이 앞쪽 프레임인가. 도구가 찍어 주는 도트 수가 빨리 커지고 천천히 줄어야 한다(반복 이펙트는 고르게).
-4. 밝은 바탕에서도 윤곽이 보이는가.
-5. 사라질 때 조각나거나 가늘어지는가.
-6. 같은 모양이 되풀이되거나, 잔 조각이 많아 지저분하지 않은가.
+1. Can you tell what it is from a single cell? Does it split into three or four masses? Does the main shape stay bold at actual size, not enlarged?
+2. Do all four directions read? Does any direction collapse into a line or a circle? **Look at the S row on its own.** Things lined up front to back are squashed and overlap there, so it is the weakest direction.
+3. Is the biggest moment in the early frames? The dot counts the baker prints should rise fast and fall slowly (stay even for a loop).
+4. Is the outline still visible on the light background?
+5. Does it break up or thin out as it disappears?
+6. Is the same shape repeated, or is it messy with tiny bits?
 
-가장 거슬리는 것부터 고치고 다시 굽는다. 보통 2~4번이면 된다. 나빠지면 되돌린다.
+Fix the worst problem first and bake again. Two to four rounds is usually enough. If a change makes it worse, undo it.
 
-## 5. 보고한다
+## 5. Report
 
-- 시트 경로와 크기, 칸, 프레임 수, 초당 프레임. 확인용 그림이나 `preview.html` 을 보여 준다.
-- 줄 순서는 위에서부터 S, SE, E, NE, N, NW, W, SW (S 는 화면 아래쪽). JSON 의 `pivot`(방향마다 다르다)을 캐릭터 발밑에 맞춘다. 맞는 대상에 붙는 이펙트는 대상의 발밑, 투사체는 탄의 위치다.
-- 엔진에서는 필터 Point(Nearest), 압축 없음.
-- 앞으로 뻗는 이펙트는 N, NE, NW 에서 캐릭터 뒤에, 나머지는 앞에 그린다. 앞뒤로 나눈 이펙트는 `_back` 을 캐릭터 뒤, `_front` 를 앞에 그린다.
-- 직접 정한 것과 남은 약점.
+- Sheet path and size, cell, frame count, frames per second. Show the review image or `preview.html`.
+- Rows from the top: S, SE, E, NE, N, NW, W, SW (S is toward the bottom of the screen). Place the JSON `pivot` (it differs per direction) at the character's feet. For an effect attached to a target, use the target's feet; for a projectile, the shot's position.
+- In the engine: Point (Nearest) filter, no compression.
+- Draw effects that reach forward behind the character for N, NE and NW, and in front otherwise. For effects split in two, draw `_back` behind the character and `_front` in front.
+- What you chose yourself, and any remaining weakness.
 
-고정 팔레트는 쓰지 않는다. 색은 3D 이펙트에서 그대로 온다. 사용자가 팔레트를 지정하면 그 색을 이펙트의 색으로 쓴다.
+There is no fixed palette. Colors come straight from the 3D effect. If the user gives a palette, use those colors in the effect.

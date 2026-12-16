@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 export { THREE };
 
-// 모든 이펙트가 같은 값을 쓴다. 그래야 한 게임 안에서 도트 크기가 섞이지 않는다.
-export const DOTS_PER_UNIT = 30;   // 1.9 유닛 캐릭터 = 약 57도트
-export const PITCH = 40;           // 내려다보는 각도(도)
+// Shared by every effect, so dot sizes never mix within one game.
+export const DOTS_PER_UNIT = 30;   // a 1.9-unit character is about 57 dots
+export const PITCH = 40;           // how far the camera looks down, in degrees
 
-// 시트의 줄 순서. 화면 아래쪽부터 반시계 방향
+// Row order in the sheet: counter-clockwise from the bottom of the screen
 export const DIRS = ['S', 'SE', 'E', 'NE', 'N', 'NW', 'W', 'SW'];
-// 이펙트는 로컬 +X 를 앞, +Y 를 위, +Z 를 오른쪽으로 만든다. 방향은 이 회전 하나로 적용한다.
+// Effects are built with local +X forward, +Y up, +Z right. This one rotation applies the direction.
 export const yawOf = i => (i * 2 * Math.PI) / DIRS.length - Math.PI / 2;
 
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -15,7 +15,7 @@ export const lerp = (a, b, t) => a + (b - a) * t;
 export const easeOut = (t, p = 3) => 1 - (1 - clamp(t)) ** p;
 export const rng = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
-// per 로 되풀이되는 노이즈. 반복 이펙트의 이음매를 없앤다.
+// Noise that repeats every per. Removes the seam in looping effects.
 export const GLSL = /* glsl */`
 float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vn(vec2 p, vec2 per){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
@@ -25,13 +25,13 @@ float fbm(vec2 p){ return vn(p, vec2(512.)) * .62 + vn(p * 2. + 7., vec2(512.)) 
 vec3 ramp(vec3 a, vec3 b, vec3 c, vec3 d, float h){
   return h < .33 ? mix(a, b, h / .33) : h < .66 ? mix(b, c, (h - .33) / .33) : mix(c, d, clamp((h - .66) / .34, 0., 1.)); }
 `;
-// 덮기와 더하기를 함께 쓰는 재질. 출력은 vec4(색 * a, a)
+// Material that can both cover and add. Output is vec4(color * a, a)
 export const layer = (uniforms, vertexShader, fragmentShader, o = {}) => new THREE.ShaderMaterial({
   uniforms, vertexShader, fragmentShader: GLSL + fragmentShader, transparent: true, depthWrite: false, side: THREE.DoubleSide,
   blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, ...o });
 export const rgb = (...c) => ({ value: new THREE.Vector3(...c) });
 
-// 속도 방향으로 늘어나는 3D 조각(불티, 파편). list 의 at(t) 이 { p, v, s, len, heat } 를 돌려주거나 null 이면 숨긴다.
+// 3D bits stretched along their velocity (sparks, debris). Each at(t) in list returns { p, v, s, len, heat }, or null to hide.
 const M = new THREE.Matrix4(), Qn = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0), Sc = new THREE.Vector3(), Dn = new THREE.Vector3();
 export class Bits {
   constructor(parent, list, colors, geo = new THREE.OctahedronGeometry(1, 0), o = {}) {

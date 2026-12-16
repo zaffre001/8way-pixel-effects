@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><title>pixel-fx 굽기</title>
+<!doctype html><meta charset="utf-8"><title>pixel-fx baker</title>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","pixel-fx":"./common.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -9,8 +9,8 @@ const canvasOf = (w, h) => Object.assign(document.createElement('canvas'), { wid
 
 window.bake = async (name, opt = {}) => {
   const { info, create } = await import(`./work/effects/${name}.js`);
-  for (const k of ['cell', 'frames', 'fps', 'center', 'time']) if (info?.[k] === undefined) throw new Error(`effects/${name}.js 의 info 에 ${k} 가 없습니다.`);
-  for (const k of ['cell', 'frames']) if (Math.log2(info[k]) % 1) throw new Error(`info.${k} 는 2의 거듭제곱이어야 합니다(지금 ${info[k]}).`);
+  for (const k of ['cell', 'frames', 'fps', 'center', 'time']) if (info?.[k] === undefined) throw new Error(`effects/${name}.js: info.${k} is missing.`);
+  for (const k of ['cell', 'frames']) if (Math.log2(info[k]) % 1) throw new Error(`info.${k} must be a power of two (got ${info[k]}).`);
   const detail = opt.detail || 1, cell = info.cell * detail, dpu = DOTS_PER_UNIT * detail, frames = opt.frames || info.frames, skip = info.frames / frames, S = opt.samples || 4, size = cell * S, view = opt.source || 2;
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1); renderer.setSize(size, size, false); renderer.setClearColor(0, 0); renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -18,10 +18,10 @@ window.bake = async (name, opt = {}) => {
   const gl = renderer.getContext(), raw = [], W = pot(frames) * cell, H = pot(DIRS.length) * cell;
   const src = canvasOf(W * view, H * view), sc = src.getContext('2d'), pivots = [], isFront = [], real = Math.random;
   for (let d = 0; d < DIRS.length; d++) {
-    let s = 1234567; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };   // 방향마다 같은 모양
+    let s = 1234567; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };   // same shape in every direction
     const scene = new THREE.Scene(), root = new THREE.Group(), yaw = yawOf(d); root.rotation.y = yaw; scene.add(root);
     const fwd = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw), c = new THREE.Vector3(...info.center).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
-    // 원점이 도트 격자에 정확히 놓이게 카메라를 맞춘다. 방향을 바꿔도 발밑이 반 도트씩 흔들리지 않는다.
+    // Snap the camera so the origin sits exactly on the dot grid. The feet do not jitter by half a dot between directions.
     cam.position.set(c.x, c.y + Math.sin(p) * 60, c.z + Math.cos(p) * 60); cam.lookAt(c); cam.updateMatrixWorld();
     const o = new THREE.Vector3().applyMatrix4(cam.matrixWorldInverse), snap = v => Math.round(v * dpu) / dpu - v;
     cam.translateX(-snap(o.x)); cam.translateY(-snap(o.y)); cam.updateMatrixWorld(); o.set(0, 0, 0).applyMatrix4(cam.matrixWorldInverse);
@@ -51,7 +51,7 @@ window.bake = async (name, opt = {}) => {
       for (let q = 0; q < g.length; q++) { if (g[q] < 0 || !keep(i, q)) continue; const k = ((cy + ((q / cell) | 0)) * W + cx + q % cell) * 4, c = colors[g[q]]; im.data[k] = c[0]; im.data[k + 1] = c[1]; im.data[k + 2] = c[2]; im.data[k + 3] = 255; } });
     x.putImageData(im, 0, 0); return sheet; };
   const sheet = paint(() => true), b64 = c => c.toDataURL('image/png').split(',')[1];
-  // 눈으로 볼 확인용 그림: 어두운 바탕과 밝은 바탕에 네 방향씩 섞어 확대하고, 맨 아래에 같은 줄의 3D 원본을 둔다
+  // Review image: four directions enlarged on dark and light backgrounds, with the 3D original of one row at the bottom
   const N = Math.min(8, frames), z = 256, rev = canvasOf(N * z, 5 * z), rx = rev.getContext('2d');
   [[0, '#262a3b'], [2, '#262a3b'], [3, '#7ea35f'], [6, '#7ea35f'], [2, '#262a3b']].forEach(([d, bg], r) => { rx.fillStyle = bg; rx.fillRect(0, r * z, N * z, z); rx.imageSmoothingEnabled = r === 4;
     for (let i = 0; i < N; i++) { const f = Math.floor(i * frames / N), q = r === 4 ? view : 1; rx.drawImage(r === 4 ? src : sheet, f * cell * q, d * cell * q, cell * q, cell * q, i * z, r * z, z, z); }
