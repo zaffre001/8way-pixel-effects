@@ -72,6 +72,14 @@ The skill comes with 256 effects in 16 groups: slashes, thrusts and shots, hits,
 | Greatsword slash · bundled example | Ice spikes · bundled example |
 | ![Magic orb](docs/assets/orb.gif) | [All sheets](docs/sheets) and [all code](skills/8way-pixel-effects/examples) |
 
+## For agents collecting assets
+
+| | |
+|---|---|
+| [`effects.json`](https://zaffre001.github.io/8way-pixel-effects/effects.json) | Every effect: description, size, speed, pivots, SHA-256, file URLs, license |
+| [`8way-pixel-effects-sheets.zip`](https://github.com/zaffre001/8way-pixel-effects/releases/latest/download/8way-pixel-effects-sheets.zip) | All sheets and JSON in one download |
+| [`llms.txt`](https://zaffre001.github.io/8way-pixel-effects/llms.txt) | How to read and collect them, in plain text |
+
 ## Good to know
 
 - The S and N directions look shorter than the side directions because of the top-down view.
@@ -80,4 +88,5 @@ The skill comes with 256 effects in 16 groups: slashes, thrusts and shots, hits,
 
 ## License
 
-MIT. Bundles [Three.js](https://threejs.org) (MIT).
+- **The 256 effects are [CC0 1.0](docs/sheets/LICENSE)**: sheets, their JSON and the example code. Use, change, redistribute or sell them. No credit needed.
+- The skill and its baking tool are [MIT](LICENSE). Bundles [Three.js](https://threejs.org) (MIT).

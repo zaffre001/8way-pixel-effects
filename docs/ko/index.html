@@ -13,6 +13,7 @@
 <link rel="alternate" hreflang="en" href="https://zaffre001.github.io/8way-pixel-effects/">
 <link rel="alternate" hreflang="x-default" href="https://zaffre001.github.io/8way-pixel-effects/">
 <link rel="alternate" type="text/markdown" href="install.md" title="설치">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
 <link rel="icon" href="../assets/icon.png">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
@@ -30,7 +31,7 @@
 <section id="use"><h2>엔진에 넣기</h2><p class="lead">PNG 시트와 JSON이 나옵니다. Unity, Godot처럼 스프라이트 시트를 읽는 엔진이면 쓸 수 있습니다.</p><div class="two"><dl><div><dt>시트 크기</dt><dd>가로세로 모두 2의 거듭제곱. 예: 2048×1024</dd></div><div><dt>배치</dt><dd>가로는 프레임, 세로는 방향. 위에서부터 S, SE, E, NE, N, NW, W, SW</dd></div><div><dt>기준점</dt><dd>JSON의 <code>pivot</code>을 캐릭터 발밑에 맞춥니다. 방향마다 다릅니다.</dd></div><div><dt>가져오기 설정</dt><dd>필터 Point(Nearest), 압축 없음</dd></div><div><dt>색</dt><dd>고정 팔레트를 쓰지 않습니다. 원하는 색을 말하면 그 색으로 만듭니다.</dd></div><div><dt>필요한 것</dt><dd>Node.js 22 이상, Chrome 또는 Edge</dd></div></dl><img class="sheet" src="../assets/sheet.png" width="2048" height="1024" alt="얼음 가시 스프라이트 시트. 가로 16프레임, 세로 8방향" loading="lazy"></div><p class="note">걷기 같은 캐릭터 애니메이션이나 정지 그림은 만들지 않습니다. 정지 도트 그림은 <a href="https://zaffre001.github.io/pixel-dot-art/">pixel-dot-art</a>를 쓰세요.</p></section>
 <section id="install"><h2>설치</h2><p class="lead">위 문장을 받은 에이전트가 따라 할 내용입니다. 직접 설치할 때도 같습니다. <a href="install.md">마크다운으로 보기</a></p><article class="doc">
 <p>사용자가 이 링크를 주며 설치를 부탁했다면 아래 순서로 진행한다. 하는 일은 저장소를 받아 스킬 폴더 하나를 복사하는 것뿐이다. 관리자 권한이나 추가 패키지는 필요 없다.</p>
-<p>저장소: <a href="https://github.com/zaffre001/8way-pixel-effects">https://github.com/zaffre001/8way-pixel-effects</a> (MIT)</p>
+<p>저장소: <a href="https://github.com/zaffre001/8way-pixel-effects">https://github.com/zaffre001/8way-pixel-effects</a> (MIT, 들어 있는 이펙트 256개는 CC0)</p>
 <h3>1. 설치할 위치를 고른다</h3>
 <div class="scroll"><table><thead><tr><th>에이전트</th><th>개인 설치(기본)</th><th>이 프로젝트에만</th></tr></thead><tbody><tr><td>Claude Code</td><td><code>~/.claude/skills/8way-pixel-effects</code></td><td><code>.claude/skills/8way-pixel-effects</code></td></tr><tr><td>OpenAI Codex</td><td><code>~/.agents/skills/8way-pixel-effects</code></td><td><code>.agents/skills/8way-pixel-effects</code></td></tr></tbody></table></div>
 <p>그 폴더가 이미 있으면 덮어쓰지 말고, 새 판으로 바꿀지 사용자에게 먼저 묻는다.</p>
@@ -59,7 +60,7 @@ node "$SKILL/scripts/bake.mjs" --dir "$WORK" orb</code></pre>
 <p>지울 때는 설치한 <code>8way-pixel-effects</code> 폴더를 지운다.</p>
 </article></section>
 </main>
-<footer><span>MIT 라이선스. Three.js(MIT)가 들어 있습니다.</span><a href="https://github.com/zaffre001/8way-pixel-effects">GitHub</a></footer>
+<footer><span>이펙트는 CC0, 스킬과 도구는 MIT. Three.js(MIT)가 들어 있습니다.</span><a href="https://github.com/zaffre001/8way-pixel-effects">GitHub</a></footer>
 <script>
 for (const b of document.querySelectorAll('[data-copy]')) b.onclick = async () => { const el = document.getElementById(b.dataset.copy), old = b.textContent;
   try { await navigator.clipboard.writeText(el.textContent); b.textContent = b.dataset.done; } catch { getSelection().selectAllChildren(el); b.textContent = b.dataset.fail; }

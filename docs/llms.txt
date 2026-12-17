@@ -1,0 +1,333 @@
+# 8way-pixel-effects
+
+> 256 pixel-art game effects (VFX), each a sprite sheet in eight directions, for top-down and 3/4-view games. The effects are CC0 1.0: copy, change, redistribute, sell or train on them. No permission or credit needed.
+
+## Collect the effects
+
+- [effects.json](https://zaffre001.github.io/8way-pixel-effects/effects.json): every effect with description, tags, size, speed, pivots, SHA-256 and absolute file URLs. Start here.
+- [All sheets in one zip](https://github.com/zaffre001/8way-pixel-effects/releases/latest/download/8way-pixel-effects-sheets.zip): PNG and JSON files, effects.json and the license. Use this to take everything instead of 256 separate requests.
+- One effect: `https://zaffre001.github.io/8way-pixel-effects/sheets/<id>.png` and `https://zaffre001.github.io/8way-pixel-effects/sheets/<id>.json`. No key, no login, cross-origin requests allowed.
+
+## Read a sheet
+
+- Frames go left to right. Rows from the top: S, SE, E, NE, N, NW, W, SW (S faces the bottom of the screen).
+- Frame rectangle: x = frame * cell, y = row * cell, size = cell. Play at `fps`; repeat only if `loop` is true.
+- `pivot` has one [x, y] per row. Put it at the character's feet, or at the shot's position for a projectile.
+- If `split` is true: draw `<id>_back.png`, the character, then `<id>_front.png`. Or use `<id>.png` alone.
+- Use nearest-neighbor filtering and no compression.
+
+## License
+
+- Effects (sheets, their JSON, `effects.json` and the example code in `skills/8way-pixel-effects/examples/`): [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- The skill and its baking tool: MIT. The bundled Three.js: MIT.
+
+## Make new effects
+
+- [Install guide for agents](https://zaffre001.github.io/8way-pixel-effects/install.md): a skill for Claude Code and Codex that makes effects like these.
+- [Repository](https://github.com/zaffre001/8way-pixel-effects)
+
+## Effects
+
+### slash
+
+- [slash](https://zaffre001.github.io/8way-pixel-effects/sheets/slash.png): broad crescent that wraps round the body, split front and back
+- [quick_cut](https://zaffre001.github.io/8way-pixel-effects/sheets/quick_cut.png): one thin straight cut, gone in 6 frames, tiny glint at the end point
+- [double_slash](https://zaffre001.github.io/8way-pixel-effects/sheets/double_slash.png): two crossing arcs, the second starts as the first breaks
+- [triple_combo](https://zaffre001.github.io/8way-pixel-effects/sheets/triple_combo.png): three arcs at different heights and tilts, the last one biggest
+- [rising_slash](https://zaffre001.github.io/8way-pixel-effects/sheets/rising_slash.png): vertical crescent swept from ground to overhead, dust lifted under it
+- [falling_cleave](https://zaffre001.github.io/8way-pixel-effects/sheets/falling_cleave.png): vertical arc coming down ahead, ends in a split line on the ground
+- [spin_slash](https://zaffre001.github.io/8way-pixel-effects/sheets/spin_slash.png): full 360 ring that winds up and flattens, split front and back
+- [axe_chop](https://zaffre001.github.io/8way-pixel-effects/sheets/axe_chop.png): short heavy wedge arc, blunt thick front edge, chunks at the stop
+- [dagger_flurry](https://zaffre001.github.io/8way-pixel-effects/sheets/dagger_flurry.png): seven short straight cuts in a forward fan, one per frame
+- [scythe_reap](https://zaffre001.github.io/8way-pixel-effects/sheets/scythe_reap.png): long hooked crescent that pulls inward toward the caster
+- [claw_swipe](https://zaffre001.github.io/8way-pixel-effects/sheets/claw_swipe.png): three parallel curved gashes with tapered ends
+- [bite](https://zaffre001.github.io/8way-pixel-effects/sheets/bite.png): upper and lower rows of fangs closing on the target, then a snap flash
+- [whip_crack](https://zaffre001.github.io/8way-pixel-effects/sheets/whip_crack.png): S-curve line travelling forward, crack star at the tip
+- [blade_wave](https://zaffre001.github.io/8way-pixel-effects/sheets/blade_wave.png): crescent standing upright that flies forward as a looping projectile
+- [iaido](https://zaffre001.github.io/8way-pixel-effects/sheets/iaido.png): empty beat, one long horizontal line, then the line opens into a lens and shatters
+- [chain_sweep](https://zaffre001.github.io/8way-pixel-effects/sheets/chain_sweep.png): real chain links swung in a low arc
+
+### thrust
+
+- [thunder_thrust](https://zaffre001.github.io/8way-pixel-effects/sheets/thunder_thrust.png): zigzag lightning spear piercing forward, forks swept back from the tip
+- [spear_thrust](https://zaffre001.github.io/8way-pixel-effects/sheets/spear_thrust.png): long narrow cone with two pressure rings along it
+- [rapid_stabs](https://zaffre001.github.io/8way-pixel-effects/sheets/rapid_stabs.png): five needles at scattered offsets, staggered
+- [lance_charge](https://zaffre001.github.io/8way-pixel-effects/sheets/lance_charge.png): blunt bow wave wrapped round the tip with side streams
+- [drill_thrust](https://zaffre001.github.io/8way-pixel-effects/sheets/drill_thrust.png): twisted helix cone turning forward
+- [arrow_shot](https://zaffre001.github.io/8way-pixel-effects/sheets/arrow_shot.png): solid arrow with shaft, head and fletching, looping projectile with short wake
+- [arrow_rain](https://zaffre001.github.io/8way-pixel-effects/sheets/arrow_rain.png): arrows falling at a slant into an area and sticking
+- [split_arrow](https://zaffre001.github.io/8way-pixel-effects/sheets/split_arrow.png): one bolt that forks into five forward
+- [muzzle_flash](https://zaffre001.github.io/8way-pixel-effects/sheets/muzzle_flash.png): star-shaped flash with side vents, 4 to 5 frames long
+- [shotgun_blast](https://zaffre001.github.io/8way-pixel-effects/sheets/shotgun_blast.png): wide cone of thick pellets with a smoke collar
+- [sniper_trace](https://zaffre001.github.io/8way-pixel-effects/sheets/sniper_trace.png): very long straight trace that breaks into dashes, ring at the muzzle
+- [cannonball](https://zaffre001.github.io/8way-pixel-effects/sheets/cannonball.png): solid iron ball with spin highlight and rolling smoke tail, loop
+- [throwing_knife](https://zaffre001.github.io/8way-pixel-effects/sheets/throwing_knife.png): spinning solid knife, loop
+- [shuriken](https://zaffre001.github.io/8way-pixel-effects/sheets/shuriken.png): flat four-point star spinning level, loop
+- [boomerang](https://zaffre001.github.io/8way-pixel-effects/sheets/boomerang.png): bent solid spinning with a curved double trail, loop
+- [harpoon](https://zaffre001.github.io/8way-pixel-effects/sheets/harpoon.png): barbed head flying out with a rope, then yanked back
+
+### hit
+
+- [light_hit](https://zaffre001.github.io/8way-pixel-effects/sheets/light_hit.png): small four-point star, 5 frames
+- [heavy_hit](https://zaffre001.github.io/8way-pixel-effects/sheets/heavy_hit.png): large uneven star, thick shock ring, chunks
+- [critical_hit](https://zaffre001.github.io/8way-pixel-effects/sheets/critical_hit.png): two-stage: inward flash, then long cross spikes
+- [blunt_hit](https://zaffre001.github.io/8way-pixel-effects/sheets/blunt_hit.png): squashed ring and puffs, no spikes
+- [slash_hit](https://zaffre001.github.io/8way-pixel-effects/sheets/slash_hit.png): a lens-shaped gash with spray along the cut direction
+- [pierce_hit](https://zaffre001.github.io/8way-pixel-effects/sheets/pierce_hit.png): one long needle going right through a ragged ring, splinters leaving the far side
+- [block_spark](https://zaffre001.github.io/8way-pixel-effects/sheets/block_spark.png): curved guard line with a fan of sparks thrown back from one contact point
+- [parry](https://zaffre001.github.io/8way-pixel-effects/sheets/parry.png): two crossed short arcs and a bright ring that expands unevenly
+- [shield_break](https://zaffre001.github.io/8way-pixel-effects/sheets/shield_break.png): curved plate cracking into big shards
+- [armor_break](https://zaffre001.github.io/8way-pixel-effects/sheets/armor_break.png): metal plates peeling off in all directions with rivets
+- [ricochet](https://zaffre001.github.io/8way-pixel-effects/sheets/ricochet.png): spark line that bends off the ground at an angle
+- [combo_burst](https://zaffre001.github.io/8way-pixel-effects/sheets/combo_burst.png): five small hits scattered over the body in order
+- [stun_hit](https://zaffre001.github.io/8way-pixel-effects/sheets/stun_hit.png): impact star, then solid stars circling overhead
+- [knockback](https://zaffre001.github.io/8way-pixel-effects/sheets/knockback.png): stacked curved pressure plates pushed forward
+- [bone_crunch](https://zaffre001.github.io/8way-pixel-effects/sheets/bone_crunch.png): white splinters and crack lines radiating from one point
+- [finishing_blow](https://zaffre001.github.io/8way-pixel-effects/sheets/finishing_blow.png): light collapses to a point, then a huge tilted four-point star slash over a broken floor ring
+
+### fire
+
+- [fireball](https://zaffre001.github.io/8way-pixel-effects/sheets/fireball.png): looping ball of lobed flame with tongues peeling backwards
+- [fire_breath](https://zaffre001.github.io/8way-pixel-effects/sheets/fire_breath.png): widening forward stream that curls up at the end
+- [flame_pillar](https://zaffre001.github.io/8way-pixel-effects/sheets/flame_pillar.png): broad fire column splitting into five twisting pointed tongues
+- [fire_wall](https://zaffre001.github.io/8way-pixel-effects/sheets/fire_wall.png): row of separate flames igniting sideways across the front
+- [fire_ring](https://zaffre001.github.io/8way-pixel-effects/sheets/fire_ring.png): ring of flame running outward over the ground
+- [fire_tornado](https://zaffre001.github.io/8way-pixel-effects/sheets/fire_tornado.png): stacked rotating flame bands, loop
+- [meteor](https://zaffre001.github.io/8way-pixel-effects/sheets/meteor.png): rock falling at a slant with a fire trail, crater and debris
+- [campfire](https://zaffre001.github.io/8way-pixel-effects/sheets/campfire.png): logs with licking flame, loop
+- [torch_flame](https://zaffre001.github.io/8way-pixel-effects/sheets/torch_flame.png): single tall flame blown backward, loop
+- [ember_burst](https://zaffre001.github.io/8way-pixel-effects/sheets/ember_burst.png): thick embers thrown in arcs that leave short trails
+- [phoenix](https://zaffre001.github.io/8way-pixel-effects/sheets/phoenix.png): bird shape with wings beating forward
+- [flame_dash](https://zaffre001.github.io/8way-pixel-effects/sheets/flame_dash.png): trail of footprints-like flames left along the path
+- [lava_burst](https://zaffre001.github.io/8way-pixel-effects/sheets/lava_burst.png): heavy blobs thrown up from a glowing crack, crusting dark
+- [lava_pool](https://zaffre001.github.io/8way-pixel-effects/sheets/lava_pool.png): crusted plates drifting on bright melt, bubbles, loop
+- [fire_whip](https://zaffre001.github.io/8way-pixel-effects/sheets/fire_whip.png): burning curve lashed sideways
+- [burn_out](https://zaffre001.github.io/8way-pixel-effects/sheets/burn_out.png): flame eats upward and leaves ash flakes falling
+
+### ice
+
+- [ice](https://zaffre001.github.io/8way-pixel-effects/sheets/ice.png): crystals bursting up in sequence, running forward, then shattering
+- [frost_nova](https://zaffre001.github.io/8way-pixel-effects/sheets/frost_nova.png): ring of outward-leaning crystals bursting around the caster
+- [ice_lance](https://zaffre001.github.io/8way-pixel-effects/sheets/ice_lance.png): long faceted crystal lance with cold shards trailing, loop
+- [ice_shard_volley](https://zaffre001.github.io/8way-pixel-effects/sheets/ice_shard_volley.png): five small crystals fanned forward at different times
+- [freeze](https://zaffre001.github.io/8way-pixel-effects/sheets/freeze.png): crystals closing up round the target into one block
+- [ice_shatter](https://zaffre001.github.io/8way-pixel-effects/sheets/ice_shatter.png): the ice block cracks, then big chunks fly off
+- [blizzard](https://zaffre001.github.io/8way-pixel-effects/sheets/blizzard.png): slanted bands of thick snow sweeping round an area, loop
+- [snowball](https://zaffre001.github.io/8way-pixel-effects/sheets/snowball.png): rolling solid snowball shedding lumps, loop
+- [ice_wall](https://zaffre001.github.io/8way-pixel-effects/sheets/ice_wall.png): flat slabs sliding up side by side across the front
+- [frost_breath](https://zaffre001.github.io/8way-pixel-effects/sheets/frost_breath.png): forward cone of flaky crystals rather than smoke
+- [icicle_drop](https://zaffre001.github.io/8way-pixel-effects/sheets/icicle_drop.png): hanging icicles form above, then drop and break
+- [ice_floor](https://zaffre001.github.io/8way-pixel-effects/sheets/ice_floor.png): hexagon plates spreading forward on the ground
+- [snowflake_sigil](https://zaffre001.github.io/8way-pixel-effects/sheets/snowflake_sigil.png): large six-arm snowflake growing on the ground
+- [ice_armor](https://zaffre001.github.io/8way-pixel-effects/sheets/ice_armor.png): four shield plates orbiting the body, loop, split
+- [avalanche](https://zaffre001.github.io/8way-pixel-effects/sheets/avalanche.png): tumbling wall of snow lumps rolling forward
+- [cold_mist](https://zaffre001.github.io/8way-pixel-effects/sheets/cold_mist.png): low clumps hugging the ground and creeping outward, loop
+
+### lightning
+
+- [lightning_strike](https://zaffre001.github.io/8way-pixel-effects/sheets/lightning_strike.png): jagged bolt from the sky, ground star, crawling forks
+- [chain_lightning](https://zaffre001.github.io/8way-pixel-effects/sheets/chain_lightning.png): bolt hopping between three points in turn
+- [ball_lightning](https://zaffre001.github.io/8way-pixel-effects/sheets/ball_lightning.png): dark core ball with short arcs jumping over the surface, loop
+- [static_field](https://zaffre001.github.io/8way-pixel-effects/sheets/static_field.png): ground ring with arcs jumping between posts, loop
+- [thunder_clap](https://zaffre001.github.io/8way-pixel-effects/sheets/thunder_clap.png): two flat shock fans closing in front, then a burst
+- [spark_dash](https://zaffre001.github.io/8way-pixel-effects/sheets/spark_dash.png): zigzag floor trail that breaks up from behind
+- [tesla_coil](https://zaffre001.github.io/8way-pixel-effects/sheets/tesla_coil.png): solid coil post throwing arcs in changing directions, loop
+- [electrified](https://zaffre001.github.io/8way-pixel-effects/sheets/electrified.png): short arcs crawling over a body-shaped space, loop, split
+- [railgun](https://zaffre001.github.io/8way-pixel-effects/sheets/railgun.png): straight thick beam with square rings along it
+- [storm_cloud](https://zaffre001.github.io/8way-pixel-effects/sheets/storm_cloud.png): solid lumpy cloud overhead dropping small bolts, loop
+- [thunder_hammer](https://zaffre001.github.io/8way-pixel-effects/sheets/thunder_hammer.png): hammer silhouette made of light slams down with side arcs
+- [plasma_whip](https://zaffre001.github.io/8way-pixel-effects/sheets/plasma_whip.png): smooth glowing lash curling round a target
+- [shock_mine](https://zaffre001.github.io/8way-pixel-effects/sheets/shock_mine.png): small solid disc, blink, then a dome of arcs
+- [emp_wave](https://zaffre001.github.io/8way-pixel-effects/sheets/emp_wave.png): broken square-cut ring expanding over the ground
+- [lightning_cage](https://zaffre001.github.io/8way-pixel-effects/sheets/lightning_cage.png): upright bolts in a circle joined by a top ring, loop, split
+- [charge_up](https://zaffre001.github.io/8way-pixel-effects/sheets/charge_up.png): arcs pulled inward to a growing point
+
+### water
+
+- [water_splash](https://zaffre001.github.io/8way-pixel-effects/sheets/water_splash.png): crown splash with thick rim drops
+- [water_jet](https://zaffre001.github.io/8way-pixel-effects/sheets/water_jet.png): three braided strands widening forward into a torn splash fan
+- [tidal_wave](https://zaffre001.github.io/8way-pixel-effects/sheets/tidal_wave.png): curling wave wall with foam crest rolling forward
+- [bubble_shot](https://zaffre001.github.io/8way-pixel-effects/sheets/bubble_shot.png): wobbling hollow bubble with highlight, loop
+- [bubble_pop](https://zaffre001.github.io/8way-pixel-effects/sheets/bubble_pop.png): thin shell bursting into curved film pieces
+- [whirlpool](https://zaffre001.github.io/8way-pixel-effects/sheets/whirlpool.png): spiral arms sinking to a dark centre on the ground, loop
+- [geyser](https://zaffre001.github.io/8way-pixel-effects/sheets/geyser.png): six ragged water spikes of different heights tearing sideways, then heavy drops
+- [rain](https://zaffre001.github.io/8way-pixel-effects/sheets/rain.png): slanted thick streaks with ring ripples, loop
+- [ripple](https://zaffre001.github.io/8way-pixel-effects/sheets/ripple.png): two or three uneven rings crossing on the ground
+- [water_dragon](https://zaffre001.github.io/8way-pixel-effects/sheets/water_dragon.png): thin S-shaped serpent with fins, horns and a wedge head lunging out of a splash
+- [water_shield](https://zaffre001.github.io/8way-pixel-effects/sheets/water_shield.png): curved sheet of falling water in front, loop
+- [water_slash](https://zaffre001.github.io/8way-pixel-effects/sheets/water_slash.png): arc whose lower edge drips and breaks into drops
+- [water_prison](https://zaffre001.github.io/8way-pixel-effects/sheets/water_prison.png): round water ball closing round the target, slow swirl, loop
+- [fountain](https://zaffre001.github.io/8way-pixel-effects/sheets/fountain.png): several arcs falling outward from one spout, loop
+- [ink_splash](https://zaffre001.github.io/8way-pixel-effects/sheets/ink_splash.png): black ink blots thrown forward, sharp edged
+- [steam_burst](https://zaffre001.github.io/8way-pixel-effects/sheets/steam_burst.png): dense round puffs pushed forward and rising
+
+### wind
+
+- [wind_slash](https://zaffre001.github.io/8way-pixel-effects/sheets/wind_slash.png): wrapping pair of wind blades, split
+- [tornado](https://zaffre001.github.io/8way-pixel-effects/sheets/tornado.png): funnel of separate bands widening upward with debris, loop
+- [gust](https://zaffre001.github.io/8way-pixel-effects/sheets/gust.png): long curling streamlines that end in hooks
+- [air_bullet](https://zaffre001.github.io/8way-pixel-effects/sheets/air_bullet.png): compressed lens with trailing rings, loop
+- [dash_trail](https://zaffre001.github.io/8way-pixel-effects/sheets/dash_trail.png): horizontal speed wedges behind the caster
+- [jump_dust](https://zaffre001.github.io/8way-pixel-effects/sheets/jump_dust.png): flattened ring of uneven puffs and two wedge kicks to the sides
+- [landing_dust](https://zaffre001.github.io/8way-pixel-effects/sheets/landing_dust.png): low rolling dust wave outward, small pebbles
+- [footstep_dust](https://zaffre001.github.io/8way-pixel-effects/sheets/footstep_dust.png): two tiny puffs kicked backward
+- [dodge_roll](https://zaffre001.github.io/8way-pixel-effects/sheets/dodge_roll.png): arc of dust curling under a rolling path
+- [leaf_gust](https://zaffre001.github.io/8way-pixel-effects/sheets/leaf_gust.png): thick leaves carried along one spiral path forward
+- [sand_storm](https://zaffre001.github.io/8way-pixel-effects/sheets/sand_storm.png): low layered sand sheets streaming forward, loop
+- [vacuum_pull](https://zaffre001.github.io/8way-pixel-effects/sheets/vacuum_pull.png): four thick comma-shaped streams spiralling into a dark centre ahead, then a snap
+- [updraft](https://zaffre001.github.io/8way-pixel-effects/sheets/updraft.png): rising spiral ribbon lifting pebbles, loop
+- [feather_storm](https://zaffre001.github.io/8way-pixel-effects/sheets/feather_storm.png): large feathers spinning round the caster
+- [sonic_boom](https://zaffre001.github.io/8way-pixel-effects/sheets/sonic_boom.png): three nested torn vapour shells with a ring round the tip and a needle in front
+- [teleport_blink](https://zaffre001.github.io/8way-pixel-effects/sheets/teleport_blink.png): body-tall strips sliding apart sideways then closing to a point
+
+### earth
+
+- [earth_slam](https://zaffre001.github.io/8way-pixel-effects/sheets/earth_slam.png): ground splits forward, slabs tip up and rocks burst out
+- [rock_throw](https://zaffre001.github.io/8way-pixel-effects/sheets/rock_throw.png): tumbling faceted boulder with crumbs, loop
+- [stone_spikes](https://zaffre001.github.io/8way-pixel-effects/sheets/stone_spikes.png): rough stone spikes in a forward V
+- [ground_crack](https://zaffre001.github.io/8way-pixel-effects/sheets/ground_crack.png): branching dark fissure with lifted lips
+- [quake](https://zaffre001.github.io/8way-pixel-effects/sheets/quake.png): concentric slabs bobbing up in a wave outward
+- [boulder_drop](https://zaffre001.github.io/8way-pixel-effects/sheets/boulder_drop.png): big boulder falls on the target and splits in half
+- [rock_wall](https://zaffre001.github.io/8way-pixel-effects/sheets/rock_wall.png): blocky columns rising in an arc across the front
+- [mud_splash](https://zaffre001.github.io/8way-pixel-effects/sheets/mud_splash.png): heavy brown blobs with strings, flattening on the ground
+- [sand_burst](https://zaffre001.github.io/8way-pixel-effects/sheets/sand_burst.png): sand fan thrown up and forward with a hard edge
+- [stalagmite_ring](https://zaffre001.github.io/8way-pixel-effects/sheets/stalagmite_ring.png): spikes leaning inward round a target
+- [crystal_cluster](https://zaffre001.github.io/8way-pixel-effects/sheets/crystal_cluster.png): tall coloured gem prisms growing, gleam running across
+- [rolling_boulder](https://zaffre001.github.io/8way-pixel-effects/sheets/rolling_boulder.png): large round rock rolling on the ground with dust, loop
+- [burrow](https://zaffre001.github.io/8way-pixel-effects/sheets/burrow.png): mound travelling forward, throwing soil to both sides
+- [stone_fist](https://zaffre001.github.io/8way-pixel-effects/sheets/stone_fist.png): fist of blocks punching up from the ground
+- [rubble](https://zaffre001.github.io/8way-pixel-effects/sheets/rubble.png): broken wall pieces collapsing with dust
+- [meteorite_shower](https://zaffre001.github.io/8way-pixel-effects/sheets/meteorite_shower.png): four small rocks landing in sequence over an area
+
+### nature
+
+- [vine_whip](https://zaffre001.github.io/8way-pixel-effects/sheets/vine_whip.png): thorned vine lashing forward along the ground
+- [root_snare](https://zaffre001.github.io/8way-pixel-effects/sheets/root_snare.png): roots rising and bending inward round the target
+- [thorn_burst](https://zaffre001.github.io/8way-pixel-effects/sheets/thorn_burst.png): radial thorns shooting from a seed
+- [leaf_blade](https://zaffre001.github.io/8way-pixel-effects/sheets/leaf_blade.png): spinning sharp leaf projectile, loop
+- [petal_dance](https://zaffre001.github.io/8way-pixel-effects/sheets/petal_dance.png): petals circling in two counter-rotating rings, loop, split
+- [flower_bloom](https://zaffre001.github.io/8way-pixel-effects/sheets/flower_bloom.png): large flower opening on the ground, pollen released
+- [seed_bomb](https://zaffre001.github.io/8way-pixel-effects/sheets/seed_bomb.png): seed pod that swells, splits open and throws seeds
+- [mushroom_pop](https://zaffre001.github.io/8way-pixel-effects/sheets/mushroom_pop.png): mushrooms popping up one by one, caps puffing spores
+- [bamboo_rise](https://zaffre001.github.io/8way-pixel-effects/sheets/bamboo_rise.png): segmented bamboo stalks shooting up at slants
+- [tree_growth](https://zaffre001.github.io/8way-pixel-effects/sheets/tree_growth.png): trunk and round canopy grow, then drop leaves
+- [bee_swarm](https://zaffre001.github.io/8way-pixel-effects/sheets/bee_swarm.png): striped bees circling on crossing paths, loop
+- [butterfly](https://zaffre001.github.io/8way-pixel-effects/sheets/butterfly.png): three butterflies flapping on separate paths, loop
+- [wolf_spirit](https://zaffre001.github.io/8way-pixel-effects/sheets/wolf_spirit.png): running wolf silhouette leaping forward
+- [snake_bite](https://zaffre001.github.io/8way-pixel-effects/sheets/snake_bite.png): snake head striking out from a coil
+- [bat_swarm](https://zaffre001.github.io/8way-pixel-effects/sheets/bat_swarm.png): bats with flapping wings streaming forward
+- [web_shot](https://zaffre001.github.io/8way-pixel-effects/sheets/web_shot.png): web disc opening as it lands, threads to the rim
+
+### toxic
+
+- [poison_glob](https://zaffre001.github.io/8way-pixel-effects/sheets/poison_glob.png): wobbling drop with bubbles rising inside and strings dripping, loop
+- [poison_cloud](https://zaffre001.github.io/8way-pixel-effects/sheets/poison_cloud.png): skull-like lumpy cloud swelling and holding, loop
+- [acid_splash](https://zaffre001.github.io/8way-pixel-effects/sheets/acid_splash.png): splash whose pool eats holes in the ground
+- [acid_pool](https://zaffre001.github.io/8way-pixel-effects/sheets/acid_pool.png): irregular pool with bubbles that swell and pop, loop
+- [venom_spit](https://zaffre001.github.io/8way-pixel-effects/sheets/venom_spit.png): arc of separate drops thrown forward, landing in order
+- [toxic_spikes](https://zaffre001.github.io/8way-pixel-effects/sheets/toxic_spikes.png): needles with dripping tips rising from slime
+- [plague_wave](https://zaffre001.github.io/8way-pixel-effects/sheets/plague_wave.png): nine rats running outward over a sickly green ring
+- [blood_slash](https://zaffre001.github.io/8way-pixel-effects/sheets/blood_slash.png): jagged arc that turns into a spray
+- [blood_burst](https://zaffre001.github.io/8way-pixel-effects/sheets/blood_burst.png): directional spray and droplets with flat stains
+- [blood_drain](https://zaffre001.github.io/8way-pixel-effects/sheets/blood_drain.png): strands flowing from the target back to the caster
+- [blood_spear](https://zaffre001.github.io/8way-pixel-effects/sheets/blood_spear.png): spear condensing from drops and then shot
+- [slime_bounce](https://zaffre001.github.io/8way-pixel-effects/sheets/slime_bounce.png): squash and stretch blob bouncing, loop
+- [tar_trap](https://zaffre001.github.io/8way-pixel-effects/sheets/tar_trap.png): black pool with arms reaching up, loop
+- [corpse_explosion](https://zaffre001.github.io/8way-pixel-effects/sheets/corpse_explosion.png): heap of bones and a skull swelling with green light, then flying apart
+- [miasma_trail](https://zaffre001.github.io/8way-pixel-effects/sheets/miasma_trail.png): low creeping tongues along a forward path, loop
+- [infection](https://zaffre001.github.io/8way-pixel-effects/sheets/infection.png): eight outlined pustules growing from feet to head and popping into stars, split
+
+### holy
+
+- [heal](https://zaffre001.github.io/8way-pixel-effects/sheets/heal.png): thick plus signs rising in turn over a floor glow
+- [healing_circle](https://zaffre001.github.io/8way-pixel-effects/sheets/healing_circle.png): ring of rotating petals of light on the ground, loop
+- [holy_smite](https://zaffre001.github.io/8way-pixel-effects/sheets/holy_smite.png): wide beam from the sky with stepped edge, square halo on the floor
+- [light_spear](https://zaffre001.github.io/8way-pixel-effects/sheets/light_spear.png): winged spear falling onto the target
+- [divine_shield](https://zaffre001.github.io/8way-pixel-effects/sheets/divine_shield.png): large kite shield standing in front, struck and ringing
+- [halo](https://zaffre001.github.io/8way-pixel-effects/sheets/halo.png): tilted solid ring hovering with rays, loop
+- [angel_wings](https://zaffre001.github.io/8way-pixel-effects/sheets/angel_wings.png): pair of feathered wings unfolding behind the caster
+- [cross_burst](https://zaffre001.github.io/8way-pixel-effects/sheets/cross_burst.png): ground cross extending in four arms with upright light
+- [blessing](https://zaffre001.github.io/8way-pixel-effects/sheets/blessing.png): slow falling light feathers and a closing ring
+- [resurrection](https://zaffre001.github.io/8way-pixel-effects/sheets/resurrection.png): light column, rising body-tall shape, burst of wings
+- [purify](https://zaffre001.github.io/8way-pixel-effects/sheets/purify.png): dark flakes lifted off and turned to light
+- [sun_flare](https://zaffre001.github.io/8way-pixel-effects/sheets/sun_flare.png): disc with uneven flame rays rotating, loop
+- [light_chain](https://zaffre001.github.io/8way-pixel-effects/sheets/light_chain.png): golden chains shooting from the ground to bind the target
+- [judgement_swords](https://zaffre001.github.io/8way-pixel-effects/sheets/judgement_swords.png): six swords falling in a circle, then flashing together
+- [star_fall](https://zaffre001.github.io/8way-pixel-effects/sheets/star_fall.png): solid five-point stars dropping at a slant with tails
+- [bell_toll](https://zaffre001.github.io/8way-pixel-effects/sheets/bell_toll.png): golden bell swinging overhead and two sound rings
+
+### shadow
+
+- [shadow_bolt](https://zaffre001.github.io/8way-pixel-effects/sheets/shadow_bolt.png): skull-headed dark bolt with ragged tail, loop
+- [shadow_hands](https://zaffre001.github.io/8way-pixel-effects/sheets/shadow_hands.png): hands reaching up from a dark pool and grabbing
+- [black_hole](https://zaffre001.github.io/8way-pixel-effects/sheets/black_hole.png): dark ball with tilted bright accretion ring pulling bits in, loop, split
+- [void_rift](https://zaffre001.github.io/8way-pixel-effects/sheets/void_rift.png): vertical tear opening with jagged lips, closing with a snap
+- [shadow_step](https://zaffre001.github.io/8way-pixel-effects/sheets/shadow_step.png): standing shadow melts into a puddle, which shoots forward along the ground with eyes
+- [curse_mark](https://zaffre001.github.io/8way-pixel-effects/sheets/curse_mark.png): eye-shaped sigil opening over the target
+- [soul_drain](https://zaffre001.github.io/8way-pixel-effects/sheets/soul_drain.png): three small ghosts pulled out along curved paths
+- [ghost_wail](https://zaffre001.github.io/8way-pixel-effects/sheets/ghost_wail.png): large ghost face rushing forward and stretching
+- [dark_spikes](https://zaffre001.github.io/8way-pixel-effects/sheets/dark_spikes.png): curved horn-like spikes in a spiral
+- [skull_burst](https://zaffre001.github.io/8way-pixel-effects/sheets/skull_burst.png): skull rising, jaw opening, breaking apart
+- [dark_aura](https://zaffre001.github.io/8way-pixel-effects/sheets/dark_aura.png): upward ragged tongues round the feet, loop, split
+- [crow_flight](https://zaffre001.github.io/8way-pixel-effects/sheets/crow_flight.png): crows bursting outward from the caster
+- [shadow_scythe](https://zaffre001.github.io/8way-pixel-effects/sheets/shadow_scythe.png): giant scythe shape turning once over the target
+- [nightmare_eye](https://zaffre001.github.io/8way-pixel-effects/sheets/nightmare_eye.png): floating eyeball that opens, looks and fires a ring
+- [coffin](https://zaffre001.github.io/8way-pixel-effects/sheets/coffin.png): coffin rising round the target, lid slamming
+- [dark_portal](https://zaffre001.github.io/8way-pixel-effects/sheets/dark_portal.png): upright oval gate with swirling inside, loop
+
+### arcane
+
+- [orb](https://zaffre001.github.io/8way-pixel-effects/sheets/orb.png): glowing ball with a lumpy tail, loop
+- [magic_missiles](https://zaffre001.github.io/8way-pixel-effects/sheets/magic_missiles.png): five darts curving outward and meeting ahead
+- [magic_circle](https://zaffre001.github.io/8way-pixel-effects/sheets/magic_circle.png): two counter-rotating rings with glyph blocks on the ground, loop
+- [arcane_beam](https://zaffre001.github.io/8way-pixel-effects/sheets/arcane_beam.png): steady beam with a star flare at the hand, a forked far end and diamond pulses running along it, loop
+- [arcane_explosion](https://zaffre001.github.io/8way-pixel-effects/sheets/arcane_explosion.png): geometric: expanding octahedron frame that bursts into triangles
+- [mana_shield](https://zaffre001.github.io/8way-pixel-effects/sheets/mana_shield.png): dome of hexagon tiles lighting from one hit point, split
+- [rune_trap](https://zaffre001.github.io/8way-pixel-effects/sheets/rune_trap.png): square rune plate arming, then four pointed rune blades shooting up at its corners
+- [teleport_circle](https://zaffre001.github.io/8way-pixel-effects/sheets/teleport_circle.png): ring rising from feet to head and wiping the body space
+- [time_stop](https://zaffre001.github.io/8way-pixel-effects/sheets/time_stop.png): clock face with hands on the ground, hands snap and stop
+- [gravity_well](https://zaffre001.github.io/8way-pixel-effects/sheets/gravity_well.png): grid-like rings sinking in the middle, stones floating, loop
+- [portal_open](https://zaffre001.github.io/8way-pixel-effects/sheets/portal_open.png): flat ring on the ground opening like an iris
+- [summon_circle](https://zaffre001.github.io/8way-pixel-effects/sheets/summon_circle.png): triangle and ring draw themselves, then a horned shadow rises to the waist
+- [book_cast](https://zaffre001.github.io/8way-pixel-effects/sheets/book_cast.png): open book hovering with pages flying off, loop
+- [crystal_orbit](https://zaffre001.github.io/8way-pixel-effects/sheets/crystal_orbit.png): three cut crystals circling the body, loop, split
+- [mirror_image](https://zaffre001.github.io/8way-pixel-effects/sheets/mirror_image.png): two body-tall glass silhouettes sliding out sideways
+- [arcane_swords](https://zaffre001.github.io/8way-pixel-effects/sheets/arcane_swords.png): row of light swords appears in the air, then launches forward
+
+### blast
+
+- [explosion](https://zaffre001.github.io/8way-pixel-effects/sheets/explosion.png): fireball of several lobes turning into dark smoke lumps
+- [big_explosion](https://zaffre001.github.io/8way-pixel-effects/sheets/big_explosion.png): 256 cell, mushroom shape with floor ring and second bursts
+- [bomb](https://zaffre001.github.io/8way-pixel-effects/sheets/bomb.png): round bomb with burning fuse, swells, goes off
+- [grenade](https://zaffre001.github.io/8way-pixel-effects/sheets/grenade.png): bouncing solid grenade, then a low flat burst
+- [mine](https://zaffre001.github.io/8way-pixel-effects/sheets/mine.png): pressed plate, upward cone of dirt and fire
+- [rocket](https://zaffre001.github.io/8way-pixel-effects/sheets/rocket.png): solid rocket with fins and flame, smoke puffs, loop
+- [smoke_bomb](https://zaffre001.github.io/8way-pixel-effects/sheets/smoke_bomb.png): thick round smoke filling an area and thinning from inside
+- [firework](https://zaffre001.github.io/8way-pixel-effects/sheets/firework.png): climbing spark, ball burst with drooping trails
+- [laser_beam](https://zaffre001.github.io/8way-pixel-effects/sheets/laser_beam.png): thin hot beam with burn point at the far end, loop
+- [laser_sweep](https://zaffre001.github.io/8way-pixel-effects/sheets/laser_sweep.png): beam swinging across the front leaving a hot line
+- [plasma_shot](https://zaffre001.github.io/8way-pixel-effects/sheets/plasma_shot.png): capsule-shaped bolt with pinched rings, loop
+- [energy_shield](https://zaffre001.github.io/8way-pixel-effects/sheets/energy_shield.png): curved front panel with scan bands, loop
+- [jet_thrust](https://zaffre001.github.io/8way-pixel-effects/sheets/jet_thrust.png): backward flame with shock diamonds, loop
+- [gear_burst](https://zaffre001.github.io/8way-pixel-effects/sheets/gear_burst.png): gears and springs thrown from a breaking machine
+- [flamethrower](https://zaffre001.github.io/8way-pixel-effects/sheets/flamethrower.png): narrow roaring stream with rolling ends, loop
+- [nuke_ring](https://zaffre001.github.io/8way-pixel-effects/sheets/nuke_ring.png): dome of pressure with a hard ground ring and lifted debris
+
+### status
+
+- [level_up](https://zaffre001.github.io/8way-pixel-effects/sheets/level_up.png): stacked rings climbing the body and a chevron burst, split
+- [power_up](https://zaffre001.github.io/8way-pixel-effects/sheets/power_up.png): thick upward arrows round the body
+- [defense_up](https://zaffre001.github.io/8way-pixel-effects/sheets/defense_up.png): small shields locking together round the body, split
+- [speed_up](https://zaffre001.github.io/8way-pixel-effects/sheets/speed_up.png): chevrons streaming backward at the feet, loop
+- [slow](https://zaffre001.github.io/8way-pixel-effects/sheets/slow.png): heavy drops and sagging rings dragging down, loop
+- [sleep](https://zaffre001.github.io/8way-pixel-effects/sheets/sleep.png): solid Z letters floating up in turn, loop
+- [poisoned](https://zaffre001.github.io/8way-pixel-effects/sheets/poisoned.png): small bubbles with skulls popping overhead, loop
+- [burning](https://zaffre001.github.io/8way-pixel-effects/sheets/burning.png): small flames licking round a body space, loop, split
+- [confused](https://zaffre001.github.io/8way-pixel-effects/sheets/confused.png): spiral and question marks turning overhead, loop
+- [charm](https://zaffre001.github.io/8way-pixel-effects/sheets/charm.png): solid hearts floating in a spiral, loop
+- [silence](https://zaffre001.github.io/8way-pixel-effects/sheets/silence.png): speech bubble crossed out by a closing X
+- [taunt](https://zaffre001.github.io/8way-pixel-effects/sheets/taunt.png): anger mark pulsing with jagged burst lines
+- [coin_burst](https://zaffre001.github.io/8way-pixel-effects/sheets/coin_burst.png): spinning coins thrown up, bouncing on the ground
+- [item_pickup](https://zaffre001.github.io/8way-pixel-effects/sheets/item_pickup.png): inward ring closing, then a small four-point twinkle column
+- [chest_open](https://zaffre001.github.io/8way-pixel-effects/sheets/chest_open.png): chest lid swinging open with light and gems
+- [quest_marker](https://zaffre001.github.io/8way-pixel-effects/sheets/quest_marker.png): solid downward arrow bobbing over a floor ring, loop

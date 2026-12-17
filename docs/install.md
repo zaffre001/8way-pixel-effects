@@ -2,7 +2,7 @@
 
 If the user gave you this link and asked you to install the skill, follow these steps. All it does is download the repository and copy one skill folder. No admin rights or extra packages are needed.
 
-Repository: https://github.com/zaffre001/8way-pixel-effects (MIT)
+Repository: https://github.com/zaffre001/8way-pixel-effects (MIT; the 256 bundled effects are CC0)
 
 ## 1. Pick the location
 

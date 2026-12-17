@@ -41,7 +41,7 @@ T = {
   use='엔진에 넣기', usel='PNG 시트와 JSON이 나옵니다. Unity, Godot처럼 스프라이트 시트를 읽는 엔진이면 쓸 수 있습니다.', shalt='얼음 가시 스프라이트 시트. 가로 16프레임, 세로 8방향',
   facts=[('시트 크기', '가로세로 모두 2의 거듭제곱. 예: 2048×1024'), ('배치', '가로는 프레임, 세로는 방향. 위에서부터 S, SE, E, NE, N, NW, W, SW'), ('기준점', 'JSON의 <code>pivot</code>을 캐릭터 발밑에 맞춥니다. 방향마다 다릅니다.'), ('가져오기 설정', '필터 Point(Nearest), 압축 없음'), ('색', '고정 팔레트를 쓰지 않습니다. 원하는 색을 말하면 그 색으로 만듭니다.'), ('필요한 것', 'Node.js 22 이상, Chrome 또는 Edge')],
   limit='걷기 같은 캐릭터 애니메이션이나 정지 그림은 만들지 않습니다. 정지 도트 그림은 <a href="https://zaffre001.github.io/pixel-dot-art/">pixel-dot-art</a>를 쓰세요.',
-  inst='설치', instl='위 문장을 받은 에이전트가 따라 할 내용입니다. 직접 설치할 때도 같습니다.', mdl='마크다운으로 보기', foot='MIT 라이선스. Three.js(MIT)가 들어 있습니다.', copy='복사', done='복사됨', fail='직접 선택해 복사하세요'),
+  inst='설치', instl='위 문장을 받은 에이전트가 따라 할 내용입니다. 직접 설치할 때도 같습니다.', mdl='마크다운으로 보기', foot='이펙트는 CC0, 스킬과 도구는 MIT. Three.js(MIT)가 들어 있습니다.', copy='복사', done='복사됨', fail='직접 선택해 복사하세요'),
  'en': dict(lang='en', up='', url=SITE, other='ko/', olang='ko', oname='한국어', title='8way-pixel-effects: 8-direction pixel effects for top-down games',
   desc='A Claude Code and Codex skill that turns a plain request into an 8-direction pixel-art effect sheet for top-down and 3/4-view games. Give your agent the link and it installs itself.',
   nav=[('install', 'Install'), ('gallery', 'Examples'), ('how', 'How it works'), ('use', 'In your engine')],
@@ -56,7 +56,7 @@ T = {
   use='In your engine', usel='You get a PNG sheet and a JSON file, for any engine that reads sprite sheets, such as Unity or Godot.', shalt='Ice spike sprite sheet: 16 frames across, 8 directions down',
   facts=[('Sheet size', 'Both sides are powers of two, for example 2048×1024'), ('Layout', 'Frames across, directions down: S, SE, E, NE, N, NW, W, SW'), ('Pivot', 'Place the JSON <code>pivot</code> at the character’s feet. It differs per direction.'), ('Import settings', 'Point (Nearest) filter, no compression'), ('Colors', 'No fixed palette. Name the colors you want and they are used.'), ('Requirements', 'Node.js 22+, and Chrome or Edge')],
   limit='It does not make character animation or still art. For still pixel art, use <a href="https://zaffre001.github.io/pixel-dot-art/en/">pixel-dot-art</a>. You can ask in any language.',
-  inst='Install', instl='This is what an agent follows after getting the line above. The steps are the same by hand.', mdl='View as Markdown', foot='MIT license. Bundles Three.js (MIT).', copy='Copy', done='Copied', fail='Select and copy it by hand'),
+  inst='Install', instl='This is what an agent follows after getting the line above. The steps are the same by hand.', mdl='View as Markdown', foot='Effects: CC0. Skill and tools: MIT. Bundles Three.js (MIT).', copy='Copy', done='Copied', fail='Select and copy it by hand'),
 }
 
 def page(t):
@@ -79,6 +79,7 @@ def page(t):
 <link rel="alternate" hreflang="en" href="{SITE}">
 <link rel="alternate" hreflang="x-default" href="{SITE}">
 <link rel="alternate" type="text/markdown" href="install.md" title="{t['inst']}">
+<link rel="alternate" type="text/plain" href="{t['up']}llms.txt" title="llms.txt">
 <link rel="icon" href="{a}icon.png">
 <link rel="stylesheet" href="{a}site.css">
 </head>
@@ -109,8 +110,8 @@ for (const b of document.querySelectorAll('[data-copy]')) b.onclick = async () =
 '''
 (DOCS / 'index.html').write_text(page(T['en'])); (DOCS / 'ko/index.html').write_text(page(T['ko']))
 G = {
- 'en': dict(title='256 pixel effects', lead='Every effect has eight directions. Pick one, search, and download the sheet. Free to use under the MIT license.', find='Search effects', every='All', dir='Direction', turn='Rotate', sheet='Sheet', json='JSON', code='Code', none='No effect matches. Ask your agent to make it.', home='../', other='../ko/gallery/', olang='ko', oname='한국어', root='../', count=' effects', loop='Loop', split='Front + back', stop='Pause', play='Play'),
- 'ko': dict(title='도트 이펙트 256개', lead='모든 이펙트가 여덟 방향으로 되어 있습니다. 골라서 시트를 내려받으세요. MIT 라이선스라 자유롭게 쓸 수 있습니다.', find='이펙트 검색', every='전체', dir='방향', turn='돌려 보기', sheet='시트', json='JSON', code='코드', none='맞는 이펙트가 없습니다. 에이전트에게 만들어 달라고 해 보세요.', home='../', other='../../gallery/', olang='en', oname='EN', root='../../', count='개', loop='반복', split='앞뒤 분리', stop='멈춤', play='재생'),
+ 'en': dict(title='256 pixel effects', lead='Every effect has eight directions. Pick one, search, and download the sheet. They are CC0: use them for anything, no credit needed.', zip='Download all (zip)', data='List for agents (JSON)', find='Search effects', every='All', dir='Direction', turn='Rotate', sheet='Sheet', json='JSON', code='Code', none='No effect matches. Ask your agent to make it.', home='../', other='../ko/gallery/', olang='ko', oname='한국어', root='../', count=' effects', loop='Loop', split='Front + back', stop='Pause', play='Play'),
+ 'ko': dict(title='도트 이펙트 256개', lead='모든 이펙트가 여덟 방향으로 되어 있습니다. 골라서 시트를 내려받으세요. CC0라서 출처 표시 없이 어디에나 쓸 수 있습니다.', zip='전체 내려받기(zip)', data='에이전트용 목록(JSON)', find='이펙트 검색', every='전체', dir='방향', turn='돌려 보기', sheet='시트', json='JSON', code='코드', none='맞는 이펙트가 없습니다. 에이전트에게 만들어 달라고 해 보세요.', home='../', other='../../gallery/', olang='en', oname='EN', root='../../', count='개', loop='반복', split='앞뒤 분리', stop='멈춤', play='재생'),
 }
 def gallery(lang):
     t = G[lang]; cats = json.loads((DOCS / 'sheets/index.json').read_text()); blob = REPO + '/blob/main/skills/8way-pixel-effects/examples/'; r = t['root']; url = SITE + ('' if lang == 'en' else 'ko/') + 'gallery/'
@@ -126,13 +127,17 @@ def gallery(lang):
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="en" href="{SITE}gallery/">
 <link rel="alternate" hreflang="ko" href="{SITE}ko/gallery/">
+<link rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">
+<link rel="alternate" type="application/json" href="{r}effects.json" title="effects.json">
+<link rel="alternate" type="text/plain" href="{r}llms.txt" title="llms.txt">
+<script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@type': 'Dataset', 'name': '8way-pixel-effects', 'description': '256 pixel-art game effects as sprite sheets in eight directions', 'url': SITE + 'gallery/', 'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'isAccessibleForFree': True, 'creator': {'@type': 'Person', 'name': 'zaffre001', 'url': 'https://github.com/zaffre001'}, 'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': SITE + 'effects.json'}, {'@type': 'DataDownload', 'encodingFormat': 'application/zip', 'contentUrl': REPO + '/releases/latest/download/8way-pixel-effects-sheets.zip'}]})}</script>
 <link rel="icon" href="{r}assets/icon.png">
 <link rel="stylesheet" href="{r}assets/site.css">
 </head>
 <body class="gal">
 <header><a class="logo" href="{t['home']}">8way-pixel-effects</a><a class="lang end" href="{t['other']}" hreflang="{t['olang']}" lang="{t['olang']}">{t['oname']}</a></header>
 <main>
-<section class="top"><h1>{t['title']}</h1><p class="lead">{t['lead']}</p></section>
+<section class="top"><h1>{t['title']}</h1><p class="lead">{t['lead']}</p><p class="get"><a href="https://github.com/zaffre001/8way-pixel-effects/releases/latest/download/8way-pixel-effects-sheets.zip">{t['zip']}</a><a href="{r}effects.json">{t['data']}</a><a href="{r}llms.txt">llms.txt</a><a rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></p></section>
 <div class="bar"><div>
 <input type="search" id="q" placeholder="{t['find']}" aria-label="{t['find']}">
 <select id="c" aria-label="{t['every']}"><option value="">{t['every']}</option>{''.join(f'<option value="{c["id"]}">{c[lang]}</option>' for c in cats)}</select>

@@ -32,6 +32,8 @@ Write it in `effects/name.js` in the work folder. **Read `references/authoring.m
 - If an example already is what was asked for, copy it and change only what the request names (color, size, timing).
 - Otherwise take only the structure, and make shape, color and timing fresh for the request. A recolored example is not a new effect.
 
+The examples are CC0 (`examples/LICENSE`), so anything based on them can be used without credit.
+
 ## 3. Bake
 
 ```bash

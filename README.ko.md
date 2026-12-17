@@ -72,6 +72,14 @@ cd 8way-pixel-effects
 | 대검 슬래시 · 스킬에 든 예제 | 얼음 가시 · 스킬에 든 예제 |
 | ![마력탄](docs/assets/orb.gif) | [시트 전체](docs/sheets)와 [코드 전체](skills/8way-pixel-effects/examples) |
 
+## 에셋을 수집하는 에이전트용
+
+| | |
+|---|---|
+| [`effects.json`](https://zaffre001.github.io/8way-pixel-effects/effects.json) | 이펙트마다 설명, 크기, 속도, 기준점, SHA-256, 파일 주소, 라이선스 |
+| [`8way-pixel-effects-sheets.zip`](https://github.com/zaffre001/8way-pixel-effects/releases/latest/download/8way-pixel-effects-sheets.zip) | 시트와 JSON 전체를 한 번에 |
+| [`llms.txt`](https://zaffre001.github.io/8way-pixel-effects/llms.txt) | 읽는 법과 받는 법을 적은 글 파일(영어) |
+
 ## 알아둘 점
 
 - 위아래(S, N) 방향은 내려다보는 시점이라 옆 방향보다 짧아 보입니다.
@@ -80,4 +88,5 @@ cd 8way-pixel-effects
 
 ## 라이선스
 
-MIT. [Three.js](https://threejs.org)(MIT)가 들어 있습니다.
+- **이펙트 256개는 [CC0 1.0](docs/sheets/LICENSE)입니다.** 시트와 JSON, 예제 코드가 모두 해당합니다. 출처 표시 없이 쓰고, 고치고, 다시 배포하고, 팔아도 됩니다.
+- 스킬과 굽는 도구는 [MIT](LICENSE)입니다. [Three.js](https://threejs.org)(MIT)가 들어 있습니다.

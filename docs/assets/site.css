@@ -40,7 +40,8 @@ code { font-family: var(--mono); font-size: .92em; } pre { background: var(--dee
 footer { display: flex; justify-content: space-between; gap: 20px; padding: 56px 0 40px; color: var(--muted); }
 .wall { display: block; margin-bottom: 28px; background: var(--panel); text-decoration: none; } .wall img { width: 100%; } .wall span { display: block; padding: 16px 18px; font: 700 1.1rem var(--pixel); }
 [hidden] { display: none !important; } .end { margin-left: auto; }
-.gal .top { padding: 48px 0 0; } .gal .cat { padding: 40px 0 0; } .gal .cat h2 { font-size: 1.4rem; margin-bottom: 16px; }
+.get { display: flex; flex-wrap: wrap; gap: 4px 22px; } .get a { padding: 8px 0; }
+.gal .top { padding: 48px 0 12px; } .gal .lead { margin-bottom: 12px; } .gal .cat { padding: 40px 0 0; } .gal .cat h2 { font-size: 1.4rem; margin-bottom: 16px; }
 .bar { position: sticky; top: 60px; z-index: 1; background: var(--bg); } .bar > div { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: min(1160px, 100% - 40px); margin: 0 auto; padding: 10px 0; }
 input, select { font: 1rem system-ui, sans-serif; min-height: 44px; padding: 0 12px; color: var(--text); background: var(--deep); border: 1px solid #7b8099; border-radius: 0; } input { flex: 1 1 200px; min-width: 0; } ::placeholder { color: var(--muted); opacity: 1; } output { color: var(--muted); }
 .cat ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; } .cat li { background: var(--panel); padding-bottom: 12px; min-width: 0; }

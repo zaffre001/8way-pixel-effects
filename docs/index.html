@@ -13,6 +13,7 @@
 <link rel="alternate" hreflang="en" href="https://zaffre001.github.io/8way-pixel-effects/">
 <link rel="alternate" hreflang="x-default" href="https://zaffre001.github.io/8way-pixel-effects/">
 <link rel="alternate" type="text/markdown" href="install.md" title="Install">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
 <link rel="icon" href="assets/icon.png">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -30,7 +31,7 @@
 <section id="use"><h2>In your engine</h2><p class="lead">You get a PNG sheet and a JSON file, for any engine that reads sprite sheets, such as Unity or Godot.</p><div class="two"><dl><div><dt>Sheet size</dt><dd>Both sides are powers of two, for example 2048×1024</dd></div><div><dt>Layout</dt><dd>Frames across, directions down: S, SE, E, NE, N, NW, W, SW</dd></div><div><dt>Pivot</dt><dd>Place the JSON <code>pivot</code> at the character’s feet. It differs per direction.</dd></div><div><dt>Import settings</dt><dd>Point (Nearest) filter, no compression</dd></div><div><dt>Colors</dt><dd>No fixed palette. Name the colors you want and they are used.</dd></div><div><dt>Requirements</dt><dd>Node.js 22+, and Chrome or Edge</dd></div></dl><img class="sheet" src="assets/sheet.png" width="2048" height="1024" alt="Ice spike sprite sheet: 16 frames across, 8 directions down" loading="lazy"></div><p class="note">It does not make character animation or still art. For still pixel art, use <a href="https://zaffre001.github.io/pixel-dot-art/en/">pixel-dot-art</a>. You can ask in any language.</p></section>
 <section id="install"><h2>Install</h2><p class="lead">This is what an agent follows after getting the line above. The steps are the same by hand. <a href="install.md">View as Markdown</a></p><article class="doc">
 <p>If the user gave you this link and asked you to install the skill, follow these steps. All it does is download the repository and copy one skill folder. No admin rights or extra packages are needed.</p>
-<p>Repository: <a href="https://github.com/zaffre001/8way-pixel-effects">https://github.com/zaffre001/8way-pixel-effects</a> (MIT)</p>
+<p>Repository: <a href="https://github.com/zaffre001/8way-pixel-effects">https://github.com/zaffre001/8way-pixel-effects</a> (MIT; the 256 bundled effects are CC0)</p>
 <h3>1. Pick the location</h3>
 <div class="scroll"><table><thead><tr><th>Agent</th><th>Personal (default)</th><th>This project only</th></tr></thead><tbody><tr><td>Claude Code</td><td><code>~/.claude/skills/8way-pixel-effects</code></td><td><code>.claude/skills/8way-pixel-effects</code></td></tr><tr><td>OpenAI Codex</td><td><code>~/.agents/skills/8way-pixel-effects</code></td><td><code>.agents/skills/8way-pixel-effects</code></td></tr></tbody></table></div>
 <p>If that folder already exists, do not overwrite it. Ask the user whether to replace it.</p>
@@ -59,7 +60,7 @@ node "$SKILL/scripts/bake.mjs" --dir "$WORK" orb</code></pre>
 <p>To uninstall, delete the installed <code>8way-pixel-effects</code> folder.</p>
 </article></section>
 </main>
-<footer><span>MIT license. Bundles Three.js (MIT).</span><a href="https://github.com/zaffre001/8way-pixel-effects">GitHub</a></footer>
+<footer><span>Effects: CC0. Skill and tools: MIT. Bundles Three.js (MIT).</span><a href="https://github.com/zaffre001/8way-pixel-effects">GitHub</a></footer>
 <script>
 for (const b of document.querySelectorAll('[data-copy]')) b.onclick = async () => { const el = document.getElementById(b.dataset.copy), old = b.textContent;
   try { await navigator.clipboard.writeText(el.textContent); b.textContent = b.dataset.done; } catch { getSelection().selectAllChildren(el); b.textContent = b.dataset.fail; }

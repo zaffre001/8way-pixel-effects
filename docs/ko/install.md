@@ -2,7 +2,7 @@
 
 사용자가 이 링크를 주며 설치를 부탁했다면 아래 순서로 진행한다. 하는 일은 저장소를 받아 스킬 폴더 하나를 복사하는 것뿐이다. 관리자 권한이나 추가 패키지는 필요 없다.
 
-저장소: https://github.com/zaffre001/8way-pixel-effects (MIT)
+저장소: https://github.com/zaffre001/8way-pixel-effects (MIT, 들어 있는 이펙트 256개는 CC0)
 
 ## 1. 설치할 위치를 고른다
 
