@@ -1,8 +1,8 @@
-# pixel-fx
+# 8way-pixel-effects
 
 **English** | [한국어](README.ko.md)
 
-An agent skill that turns a plain request into an **8-direction pixel-art effect sprite sheet**. For Claude Code and OpenAI Codex.
+**8-direction pixel-art effects for top-down and 3/4-view games.** An agent skill for Claude Code and OpenAI Codex: ask for an effect in plain words, get a sprite sheet.
 
 ![Earth slam, thunder thrust, greatsword slash and ice spike pixel effects](docs/assets/hero.gif)
 
@@ -11,14 +11,14 @@ An agent skill that turns a plain request into an **8-direction pixel-art effect
 Send this line to your agent:
 
 ```text
-Install this skill: https://zaffre001.github.io/pixel-fx/
+Install this skill: https://zaffre001.github.io/8way-pixel-effects/
 ```
 
 It reads the guide and installs the skill. It may ask before running the check. By hand:
 
 ```bash
-git clone https://github.com/zaffre001/pixel-fx.git
-cd pixel-fx
+git clone https://github.com/zaffre001/8way-pixel-effects.git
+cd 8way-pixel-effects
 ./install.sh --claude     # or --codex
 ```
 
@@ -66,7 +66,7 @@ Baking fails with a reason if art is clipped by its cell, a cell is empty, or is
 | Earth slam · made with the skill | Thunder thrust · made with the skill |
 | ![Greatsword slash](docs/assets/slash.gif) | ![Ice spikes](docs/assets/ice.gif) |
 | Greatsword slash · bundled example | Ice spikes · bundled example |
-| ![Magic orb](docs/assets/orb.gif) | Sheets and code are in [gallery](gallery) and [examples](skills/pixel-fx/examples). |
+| ![Magic orb](docs/assets/orb.gif) | Sheets and code are in [gallery](gallery) and [examples](skills/8way-pixel-effects/examples). |
 
 ## Good to know
 

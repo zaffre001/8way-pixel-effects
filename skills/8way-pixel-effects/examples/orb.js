@@ -1,4 +1,4 @@
-import { THREE, Bits, layer, rgb, clamp, rng } from 'pixel-fx';
+import { THREE, Bits, layer, rgb, clamp, rng } from '8way-pixel-effects';
 // Magic orb: a body flying forward and a tail breaking up behind it. Loops seamlessly. The game moves it.
 export const info = { title: 'Magic orb', place: 'projectile', cell: 64, frames: 8, fps: 14, loop: true, center: [-.36, .0, 0], time: i => i / 8 };
 export function create(root) {

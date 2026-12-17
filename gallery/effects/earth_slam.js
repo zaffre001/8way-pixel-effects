@@ -1,4 +1,4 @@
-import { THREE, Bits, layer, rgb, clamp, easeOut, rng, lerp } from 'pixel-fx';
+import { THREE, Bits, layer, rgb, clamp, easeOut, rng, lerp } from '8way-pixel-effects';
 // Earth slam: the hammer dents the ground, a crack runs forward, and ever larger rocks rise along both sides before collapsing.
 export const info = { title: 'Earth slam', place: 'caster', cell: 128, frames: 16, fps: 18, loop: false, center: [1.42, .46, 0], time: i => .02 + i * .055 };
 const HIT = .34, TIP = 2.5, RUN = .19, HOLD = .50;

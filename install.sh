@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install the pixel-fx skill for Claude Code and/or OpenAI Codex.
+# Install the 8way-pixel-effects skill for Claude Code and/or OpenAI Codex.
 #
 #   ./install.sh            # both, as symlinks (git pull updates them)
 #   ./install.sh --claude   # only Claude Code  (~/.claude/skills)
@@ -9,8 +9,8 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-SRC="$HERE/skills/pixel-fx"
-NAME="pixel-fx"
+SRC="$HERE/skills/8way-pixel-effects"
+NAME="8way-pixel-effects"
 want_claude=0; want_codex=0; mode=link; action=install
 
 for a in "$@"; do

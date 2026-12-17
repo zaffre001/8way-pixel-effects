@@ -2,7 +2,7 @@
 """Builds docs/index.html (English, the default) and docs/ko/index.html (Korean). The install section is copied from install.md."""
 import html, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent; DOCS = ROOT / 'docs'
-SITE = 'https://zaffre001.github.io/pixel-fx/'; REPO = 'https://github.com/zaffre001/pixel-fx'
+SITE = 'https://zaffre001.github.io/8way-pixel-effects/'; REPO = 'https://github.com/zaffre001/8way-pixel-effects'
 
 def md(text):
     out, lines, i = [], text.split('\n'), 0
@@ -27,10 +27,10 @@ def md(text):
     return '\n'.join(out)
 
 T = {
- 'ko': dict(lang='ko', up='../', url=SITE + 'ko/', other='../', olang='en', oname='EN', title='pixel-fx: 도트 이펙트를 만드는 에이전트 스킬',
-  desc='말로 요청하면 8방향 픽셀 아트 이펙트 스프라이트 시트를 만드는 Claude Code · Codex 스킬. 링크만 주면 에이전트가 설치합니다.',
+ 'ko': dict(lang='ko', up='../', url=SITE + 'ko/', other='../', olang='en', oname='EN', title='8way-pixel-effects: 탑다운 게임용 8방향 도트 이펙트 스킬',
+  desc='말로 요청하면 탑다운·쿼터뷰 게임용 8방향 도트 이펙트 시트를 만드는 Claude Code · Codex 스킬. 링크만 주면 에이전트가 설치합니다.',
   nav=[('install', '설치'), ('gallery', '예시'), ('how', '만드는 방식'), ('use', '엔진에 넣기')],
-  h1='말로 요청하면<br>8방향 도트 이펙트', lead='에이전트가 3D 이펙트를 만들고, 도구가 여덟 방향의 도트 스프라이트 시트로 굽습니다. Claude Code와 Codex에서 씁니다.',
+  h1='탑다운 게임용<br>8방향 도트 이펙트', lead='말로 요청하면 에이전트가 3D 이펙트를 만들고, 도구가 여덟 방향의 도트 스프라이트 시트로 굽습니다. Claude Code와 Codex에서 씁니다.',
   ask=f'{SITE} 이 스킬 설치해줘', askl='에이전트에게 이 문장을 그대로 보내세요', after='에이전트가 이 페이지를 읽고 설치합니다. 동작 확인 전에 실행해도 되는지 물을 수 있습니다.',
   heralt='여덟 방향으로 동시에 뻗어 나가는 번개 도트 이펙트', gh='GitHub 저장소',
   gal='예시', gall='모두 저장소에 있는 시트를 그대로 재생한 것입니다. 한 번 재생할 때마다 방향이 바뀝니다.',
@@ -42,10 +42,10 @@ T = {
   facts=[('시트 크기', '가로세로 모두 2의 거듭제곱. 예: 2048×1024'), ('배치', '가로는 프레임, 세로는 방향. 위에서부터 S, SE, E, NE, N, NW, W, SW'), ('기준점', 'JSON의 <code>pivot</code>을 캐릭터 발밑에 맞춥니다. 방향마다 다릅니다.'), ('가져오기 설정', '필터 Point(Nearest), 압축 없음'), ('색', '고정 팔레트를 쓰지 않습니다. 원하는 색을 말하면 그 색으로 만듭니다.'), ('필요한 것', 'Node.js 22 이상, Chrome 또는 Edge')],
   limit='걷기 같은 캐릭터 애니메이션이나 정지 그림은 만들지 않습니다. 정지 도트 그림은 <a href="https://zaffre001.github.io/pixel-dot-art/">pixel-dot-art</a>를 쓰세요.',
   inst='설치', instl='위 문장을 받은 에이전트가 따라 할 내용입니다. 직접 설치할 때도 같습니다.', mdl='마크다운으로 보기', foot='MIT 라이선스. Three.js(MIT)가 들어 있습니다.', copy='복사', done='복사됨', fail='직접 선택해 복사하세요'),
- 'en': dict(lang='en', up='', url=SITE, other='ko/', olang='ko', oname='한국어', title='pixel-fx: an agent skill for pixel-art effects',
-  desc='A Claude Code and Codex skill that turns a plain request into an 8-direction pixel-art effect sprite sheet. Give your agent the link and it installs itself.',
+ 'en': dict(lang='en', up='', url=SITE, other='ko/', olang='ko', oname='한국어', title='8way-pixel-effects: 8-direction pixel effects for top-down games',
+  desc='A Claude Code and Codex skill that turns a plain request into an 8-direction pixel-art effect sheet for top-down and 3/4-view games. Give your agent the link and it installs itself.',
   nav=[('install', 'Install'), ('gallery', 'Examples'), ('how', 'How it works'), ('use', 'In your engine')],
-  h1='Ask for it, get an<br>8-direction pixel effect', lead='Your agent builds a 3D effect, and the tool bakes it into a pixel-art sprite sheet for eight directions. For Claude Code and Codex.',
+  h1='8-direction pixel effects<br>for top-down games', lead='Ask in plain words. Your agent builds a 3D effect, and the tool bakes it into a pixel-art sprite sheet for eight directions. For Claude Code and Codex.',
   ask=f'Install this skill: {SITE}', askl='Send this line to your agent', after='The agent reads this page and installs the skill. It may ask before running the check.',
   heralt='Pixel-art lightning shooting out in eight directions at once', gh='GitHub repository',
   gal='Examples', gall='These play the exact sheets in the repository. The direction changes on every play.',
@@ -62,7 +62,7 @@ T = {
 def page(t):
     a = t['up'] + 'assets/'; blob = REPO + '/blob/main/'
     pic = lambda n, w, h, alt, lazy=True: f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{a}{n}.png"><img src="{a}{n}.gif" width="{w}" height="{h}" alt="{alt}"{" loading=lazy" if lazy else ""}></picture>'
-    card = lambda n, name, text, made: f'''<figure class="card{' big' if made else ''}">{pic(n, 432, 384, name)}<figcaption><h3>{name}</h3><p>{text}</p><p class="meta"><span>{t['made'][made]}</span><a href="{blob}gallery/sheets/{n}.png">{t['sheet']}</a><a href="{blob}{'gallery/effects' if made else 'skills/pixel-fx/examples'}/{n}.js">{t['code']}</a></p></figcaption></figure>'''
+    card = lambda n, name, text, made: f'''<figure class="card{' big' if made else ''}">{pic(n, 432, 384, name)}<figcaption><h3>{name}</h3><p>{text}</p><p class="meta"><span>{t['made'][made]}</span><a href="{blob}gallery/sheets/{n}.png">{t['sheet']}</a><a href="{blob}{'gallery/effects' if made else 'skills/8way-pixel-effects/examples'}/{n}.js">{t['code']}</a></p></figcaption></figure>'''
     doc = (DOCS / ('install.md' if t['lang'] == 'en' else 'ko/install.md')).read_text()
     return f'''<!doctype html>
 <html lang="{t['lang']}">
@@ -83,7 +83,7 @@ def page(t):
 <link rel="stylesheet" href="{a}site.css">
 </head>
 <body>
-<header><a class="logo" href="#top">pixel-fx</a><nav>{''.join(f'<a href="#{i}">{n}</a>' for i, n in t['nav'])}</nav><a class="lang" href="{t['other']}" hreflang="{t['olang']}" lang="{t['olang']}">{t['oname']}</a></header>
+<header><a class="logo" href="#top">8way-pixel-effects</a><nav>{''.join(f'<a href="#{i}">{n}</a>' for i, n in t['nav'])}</nav><a class="lang" href="{t['other']}" hreflang="{t['olang']}" lang="{t['olang']}">{t['oname']}</a></header>
 <main id="top">
 <section class="hero">
 <div><h1>{t['h1']}</h1><p class="lead">{t['lead']}</p>
@@ -110,5 +110,5 @@ for (const b of document.querySelectorAll('[data-copy]')) b.onclick = async () =
 (DOCS / 'index.html').write_text(page(T['en'])); (DOCS / 'ko/index.html').write_text(page(T['ko']))
 # The English page used to live at /en/. Keep that address working.
 (DOCS / 'en').mkdir(exist_ok=True)
-(DOCS / 'en/index.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>pixel-fx</title><link rel="canonical" href="{SITE}"><meta http-equiv="refresh" content="0; url=../"><p>This page moved to <a href="../">{SITE}</a>. Install guide for agents: <a href="../install.md">{SITE}install.md</a></p></html>\n')
+(DOCS / 'en/index.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>8way-pixel-effects</title><link rel="canonical" href="{SITE}"><meta http-equiv="refresh" content="0; url=../"><p>This page moved to <a href="../">{SITE}</a>. Install guide for agents: <a href="../install.md">{SITE}install.md</a></p></html>\n')
 print('docs/index.html, docs/ko/index.html, docs/en/index.html (redirect)')

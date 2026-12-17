@@ -1,7 +1,7 @@
 # Writing effects/name.js
 
 ```js
-import { THREE, Bits, layer, rgb, clamp, lerp, easeOut, rng } from 'pixel-fx';
+import { THREE, Bits, layer, rgb, clamp, lerp, easeOut, rng } from '8way-pixel-effects';
 export const info = {
   title: 'Earth slam',     // name shown in the preview; use the user's language
   place: 'caster',         // what the origin sits on: caster = the character's feet (also for effects that reach forward), target = the feet of whoever is hit, projectile = the flying shot

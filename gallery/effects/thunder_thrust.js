@@ -1,4 +1,4 @@
-import { THREE, Bits, layer, rgb, clamp, lerp, easeOut, rng } from 'pixel-fx';
+import { THREE, Bits, layer, rgb, clamp, lerp, easeOut, rng } from '8way-pixel-effects';
 // Thunder thrust: a lightning spear bursts from the hand, pierces to full reach in two frames, crackles, then breaks up from the hand and slips away forward.
 export const info = { title: 'Thunder thrust', place: 'caster', cell: 128, frames: 16, fps: 24, loop: false, center: [1.82, .85, 0], time: i => .012 + i / 24 };
 const HAND = .42, REACH = 3.52, Y = .85, HIT = .09, FADE = .25, END = .68, MAXQ = 900;

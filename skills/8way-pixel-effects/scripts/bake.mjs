@@ -24,7 +24,7 @@ const chromePath = [CHROME_PATH, '/Applications/Google Chrome.app/Contents/MacOS
 const server = http.createServer((q, r) => { const u = decodeURIComponent(new URL(q.url, 'http://x').pathname), base = u.startsWith('/work/') ? work : here, p = path.normalize(path.join(base, u.startsWith('/work/') ? u.slice(5) : u)); if (!p.startsWith(base + path.sep)) return r.writeHead(403).end();
   fs.readFile(p, (e, b) => e ? r.writeHead(404).end() : r.writeHead(200, { 'content-type': { '.html': 'text/html', '.js': 'text/javascript' }[path.extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(b)); });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'pixelfx-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'pixel-effects-'));
 const chrome = spawn(chromePath, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', ...(process.env.CHROME_ARGS || '').split(' ').filter(Boolean), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 process.on('exit', () => chrome.kill());
 const url = await new Promise((r, j) => { let s = ''; setTimeout(() => j(new Error('timed out')), 20000).unref(); chrome.stderr.on('data', d => { s += d; const m = s.match(/ws:\/\/\S+/); if (m) r(m[0]); }); chrome.once('exit', () => j(new Error(s.slice(-400)))); }).catch(e => die('Could not start Chrome. ' + e.message));

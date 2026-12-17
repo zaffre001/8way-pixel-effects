@@ -3,63 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>pixel-fx: an agent skill for pixel-art effects</title>
-<meta name="description" content="A Claude Code and Codex skill that turns a plain request into an 8-direction pixel-art effect sprite sheet. Give your agent the link and it installs itself.">
-<meta property="og:title" content="pixel-fx: an agent skill for pixel-art effects">
-<meta property="og:description" content="A Claude Code and Codex skill that turns a plain request into an 8-direction pixel-art effect sprite sheet. Give your agent the link and it installs itself.">
-<meta property="og:image" content="https://zaffre001.github.io/pixel-fx/assets/directions.png">
-<link rel="canonical" href="https://zaffre001.github.io/pixel-fx/">
-<link rel="alternate" hreflang="ko" href="https://zaffre001.github.io/pixel-fx/ko/">
-<link rel="alternate" hreflang="en" href="https://zaffre001.github.io/pixel-fx/">
-<link rel="alternate" hreflang="x-default" href="https://zaffre001.github.io/pixel-fx/">
+<title>8way-pixel-effects: 8-direction pixel effects for top-down games</title>
+<meta name="description" content="A Claude Code and Codex skill that turns a plain request into an 8-direction pixel-art effect sheet for top-down and 3/4-view games. Give your agent the link and it installs itself.">
+<meta property="og:title" content="8way-pixel-effects: 8-direction pixel effects for top-down games">
+<meta property="og:description" content="A Claude Code and Codex skill that turns a plain request into an 8-direction pixel-art effect sheet for top-down and 3/4-view games. Give your agent the link and it installs itself.">
+<meta property="og:image" content="https://zaffre001.github.io/8way-pixel-effects/assets/directions.png">
+<link rel="canonical" href="https://zaffre001.github.io/8way-pixel-effects/">
+<link rel="alternate" hreflang="ko" href="https://zaffre001.github.io/8way-pixel-effects/ko/">
+<link rel="alternate" hreflang="en" href="https://zaffre001.github.io/8way-pixel-effects/">
+<link rel="alternate" hreflang="x-default" href="https://zaffre001.github.io/8way-pixel-effects/">
 <link rel="alternate" type="text/markdown" href="install.md" title="Install">
 <link rel="icon" href="assets/icon.png">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header><a class="logo" href="#top">pixel-fx</a><nav><a href="#install">Install</a><a href="#gallery">Examples</a><a href="#how">How it works</a><a href="#use">In your engine</a></nav><a class="lang" href="ko/" hreflang="ko" lang="ko">한국어</a></header>
+<header><a class="logo" href="#top">8way-pixel-effects</a><nav><a href="#install">Install</a><a href="#gallery">Examples</a><a href="#how">How it works</a><a href="#use">In your engine</a></nav><a class="lang" href="ko/" hreflang="ko" lang="ko">한국어</a></header>
 <main id="top">
 <section class="hero">
-<div><h1>Ask for it, get an<br>8-direction pixel effect</h1><p class="lead">Your agent builds a 3D effect, and the tool bakes it into a pixel-art sprite sheet for eight directions. For Claude Code and Codex.</p>
-<div class="ask"><p id="askl">Send this line to your agent</p><code id="ask">Install this skill: https://zaffre001.github.io/pixel-fx/</code><button type="button" data-copy="ask" data-done="Copied" data-fail="Select and copy it by hand">Copy</button></div>
-<p class="after">The agent reads this page and installs the skill. It may ask before running the check. <a href="https://github.com/zaffre001/pixel-fx">GitHub repository</a></p></div>
+<div><h1>8-direction pixel effects<br>for top-down games</h1><p class="lead">Ask in plain words. Your agent builds a 3D effect, and the tool bakes it into a pixel-art sprite sheet for eight directions. For Claude Code and Codex.</p>
+<div class="ask"><p id="askl">Send this line to your agent</p><code id="ask">Install this skill: https://zaffre001.github.io/8way-pixel-effects/</code><button type="button" data-copy="ask" data-done="Copied" data-fail="Select and copy it by hand">Copy</button></div>
+<p class="after">The agent reads this page and installs the skill. It may ask before running the check. <a href="https://github.com/zaffre001/8way-pixel-effects">GitHub repository</a></p></div>
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/directions.png"><img src="assets/directions.gif" width="864" height="672" alt="Pixel-art lightning shooting out in eight directions at once"></picture>
 </section>
-<section id="gallery"><h2>Examples</h2><p class="lead">These play the exact sheets in the repository. The direction changes on every play.</p><div class="cards"><figure class="card big"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/earth_slam.png"><img src="assets/earth_slam.gif" width="432" height="384" alt="Earth slam" loading=lazy></picture><figcaption><h3>Earth slam</h3><p>“A hammer slam that splits the ground forward and makes rocks burst up” (asked in Korean)</p><p class="meta"><span>Made with the skill</span><a href="https://github.com/zaffre001/pixel-fx/blob/main/gallery/sheets/earth_slam.png">View sheet</a><a href="https://github.com/zaffre001/pixel-fx/blob/main/gallery/effects/earth_slam.js">Code</a></p></figcaption></figure><figure class="card big"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/thunder_thrust.png"><img src="assets/thunder_thrust.gif" width="432" height="384" alt="Thunder thrust" loading=lazy></picture><figcaption><h3>Thunder thrust</h3><p>“A spear thrust that sends lightning piercing forward” (asked in Korean)</p><p class="meta"><span>Made with the skill</span><a href="https://github.com/zaffre001/pixel-fx/blob/main/gallery/sheets/thunder_thrust.png">View sheet</a><a href="https://github.com/zaffre001/pixel-fx/blob/main/gallery/effects/thunder_thrust.js">Code</a></p></figcaption></figure><figure class="card"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/slash.png"><img src="assets/slash.gif" width="432" height="384" alt="Greatsword slash" loading=lazy></picture><figcaption><h3>Greatsword slash</h3><p>Wraps around the character, so it comes as a front and a back sheet.</p><p class="meta"><span>Bundled example</span><a href="https://github.com/zaffre001/pixel-fx/blob/main/gallery/sheets/slash.png">View sheet</a><a href="https://github.com/zaffre001/pixel-fx/blob/main/skills/pixel-fx/examples/slash.js">Code</a></p></figcaption></figure><figure class="card"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/ice.png"><img src="assets/ice.gif" width="432" height="384" alt="Ice spikes" loading=lazy></picture><figcaption><h3>Ice spikes</h3><p>Run forward out of the ground, then shatter.</p><p class="meta"><span>Bundled example</span><a href="https://github.com/zaffre001/pixel-fx/blob/main/gallery/sheets/ice.png">View sheet</a><a href="https://github.com/zaffre001/pixel-fx/blob/main/skills/pixel-fx/examples/ice.js">Code</a></p></figcaption></figure><figure class="card"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/orb.png"><img src="assets/orb.gif" width="432" height="384" alt="Magic orb" loading=lazy></picture><figcaption><h3>Magic orb</h3><p>A projectile that loops seamlessly.</p><p class="meta"><span>Bundled example</span><a href="https://github.com/zaffre001/pixel-fx/blob/main/gallery/sheets/orb.png">View sheet</a><a href="https://github.com/zaffre001/pixel-fx/blob/main/skills/pixel-fx/examples/orb.js">Code</a></p></figcaption></figure></div></section>
+<section id="gallery"><h2>Examples</h2><p class="lead">These play the exact sheets in the repository. The direction changes on every play.</p><div class="cards"><figure class="card big"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/earth_slam.png"><img src="assets/earth_slam.gif" width="432" height="384" alt="Earth slam" loading=lazy></picture><figcaption><h3>Earth slam</h3><p>“A hammer slam that splits the ground forward and makes rocks burst up” (asked in Korean)</p><p class="meta"><span>Made with the skill</span><a href="https://github.com/zaffre001/8way-pixel-effects/blob/main/gallery/sheets/earth_slam.png">View sheet</a><a href="https://github.com/zaffre001/8way-pixel-effects/blob/main/gallery/effects/earth_slam.js">Code</a></p></figcaption></figure><figure class="card big"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/thunder_thrust.png"><img src="assets/thunder_thrust.gif" width="432" height="384" alt="Thunder thrust" loading=lazy></picture><figcaption><h3>Thunder thrust</h3><p>“A spear thrust that sends lightning piercing forward” (asked in Korean)</p><p class="meta"><span>Made with the skill</span><a href="https://github.com/zaffre001/8way-pixel-effects/blob/main/gallery/sheets/thunder_thrust.png">View sheet</a><a href="https://github.com/zaffre001/8way-pixel-effects/blob/main/gallery/effects/thunder_thrust.js">Code</a></p></figcaption></figure><figure class="card"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/slash.png"><img src="assets/slash.gif" width="432" height="384" alt="Greatsword slash" loading=lazy></picture><figcaption><h3>Greatsword slash</h3><p>Wraps around the character, so it comes as a front and a back sheet.</p><p class="meta"><span>Bundled example</span><a href="https://github.com/zaffre001/8way-pixel-effects/blob/main/gallery/sheets/slash.png">View sheet</a><a href="https://github.com/zaffre001/8way-pixel-effects/blob/main/skills/8way-pixel-effects/examples/slash.js">Code</a></p></figcaption></figure><figure class="card"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/ice.png"><img src="assets/ice.gif" width="432" height="384" alt="Ice spikes" loading=lazy></picture><figcaption><h3>Ice spikes</h3><p>Run forward out of the ground, then shatter.</p><p class="meta"><span>Bundled example</span><a href="https://github.com/zaffre001/8way-pixel-effects/blob/main/gallery/sheets/ice.png">View sheet</a><a href="https://github.com/zaffre001/8way-pixel-effects/blob/main/skills/8way-pixel-effects/examples/ice.js">Code</a></p></figcaption></figure><figure class="card"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/orb.png"><img src="assets/orb.gif" width="432" height="384" alt="Magic orb" loading=lazy></picture><figcaption><h3>Magic orb</h3><p>A projectile that loops seamlessly.</p><p class="meta"><span>Bundled example</span><a href="https://github.com/zaffre001/8way-pixel-effects/blob/main/gallery/sheets/orb.png">View sheet</a><a href="https://github.com/zaffre001/8way-pixel-effects/blob/main/skills/8way-pixel-effects/examples/orb.js">Code</a></p></figcaption></figure></div></section>
 <section id="how"><h2>How it works</h2><p class="lead">Nobody places pixels by hand. A 3D effect is baked, so perspective and motion agree across all eight directions.</p><div class="two"><figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/before_after.png"><img src="assets/before_after.gif" width="776" height="300" alt="3D ice spikes on the left, the same moment in pixels on the right" loading=lazy></picture><figcaption>The 3D original on the left, the baked pixels on the right.</figcaption></figure><ol><li><h3>Build it in 3D</h3><p>The agent writes the shape and motion as Three.js code.</p></li><li><h3>Bake eight directions</h3><p>Everything is rendered on one grid with one light, then stray pixels and crumbs are cleaned up.</p></li><li><h3>Check it</h3><p>Clipped art, empty cells or isolated pixels make the bake fail with a reason.</p></li><li><h3>Look and fix</h3><p>The agent opens the review image itself and bakes again.</p></li></ol></div></section>
 <section id="use"><h2>In your engine</h2><p class="lead">You get a PNG sheet and a JSON file, for any engine that reads sprite sheets, such as Unity or Godot.</p><div class="two"><dl><div><dt>Sheet size</dt><dd>Both sides are powers of two, for example 2048×1024</dd></div><div><dt>Layout</dt><dd>Frames across, directions down: S, SE, E, NE, N, NW, W, SW</dd></div><div><dt>Pivot</dt><dd>Place the JSON <code>pivot</code> at the character’s feet. It differs per direction.</dd></div><div><dt>Import settings</dt><dd>Point (Nearest) filter, no compression</dd></div><div><dt>Colors</dt><dd>No fixed palette. Name the colors you want and they are used.</dd></div><div><dt>Requirements</dt><dd>Node.js 22+, and Chrome or Edge</dd></div></dl><img class="sheet" src="assets/sheet.png" width="2048" height="1024" alt="Ice spike sprite sheet: 16 frames across, 8 directions down" loading="lazy"></div><p class="note">It does not make character animation or still art. For still pixel art, use <a href="https://zaffre001.github.io/pixel-dot-art/en/">pixel-dot-art</a>. You can ask in any language.</p></section>
 <section id="install"><h2>Install</h2><p class="lead">This is what an agent follows after getting the line above. The steps are the same by hand. <a href="install.md">View as Markdown</a></p><article class="doc">
 <p>If the user gave you this link and asked you to install the skill, follow these steps. All it does is download the repository and copy one skill folder. No admin rights or extra packages are needed.</p>
-<p>Repository: <a href="https://github.com/zaffre001/pixel-fx">https://github.com/zaffre001/pixel-fx</a> (MIT)</p>
+<p>Repository: <a href="https://github.com/zaffre001/8way-pixel-effects">https://github.com/zaffre001/8way-pixel-effects</a> (MIT)</p>
 <h3>1. Pick the location</h3>
-<div class="scroll"><table><thead><tr><th>Agent</th><th>Personal (default)</th><th>This project only</th></tr></thead><tbody><tr><td>Claude Code</td><td><code>~/.claude/skills/pixel-fx</code></td><td><code>.claude/skills/pixel-fx</code></td></tr><tr><td>OpenAI Codex</td><td><code>~/.agents/skills/pixel-fx</code></td><td><code>.agents/skills/pixel-fx</code></td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Agent</th><th>Personal (default)</th><th>This project only</th></tr></thead><tbody><tr><td>Claude Code</td><td><code>~/.claude/skills/8way-pixel-effects</code></td><td><code>.claude/skills/8way-pixel-effects</code></td></tr><tr><td>OpenAI Codex</td><td><code>~/.agents/skills/8way-pixel-effects</code></td><td><code>.agents/skills/8way-pixel-effects</code></td></tr></tbody></table></div>
 <p>If that folder already exists, do not overwrite it. Ask the user whether to replace it.</p>
 <h3>2. Download and copy</h3>
 <p>macOS, Linux (for Claude Code; for Codex set <code>DEST</code> to <code>~/.agents/skills</code>):</p>
 <pre><code>DEST=~/.claude/skills
 TMP=$(mktemp -d)
-git clone --depth 1 https://github.com/zaffre001/pixel-fx.git "$TMP/pixel-fx"
+git clone --depth 1 https://github.com/zaffre001/8way-pixel-effects.git "$TMP/8way-pixel-effects"
 mkdir -p "$DEST"
-[ -e "$DEST/pixel-fx" ] &amp;&amp; echo "already installed" || cp -R "$TMP/pixel-fx/skills/pixel-fx" "$DEST/"</code></pre>
+[ -e "$DEST/8way-pixel-effects" ] &amp;&amp; echo "already installed" || cp -R "$TMP/8way-pixel-effects/skills/8way-pixel-effects" "$DEST/"</code></pre>
 <p>Windows PowerShell:</p>
 <pre><code>$dest = "$HOME\.claude\skills"
-$tmp = Join-Path $env:TEMP "pixel-fx-src"
-git clone --depth 1 https://github.com/zaffre001/pixel-fx.git $tmp
+$tmp = Join-Path $env:TEMP "8way-pixel-effects-src"
+git clone --depth 1 https://github.com/zaffre001/8way-pixel-effects.git $tmp
 New-Item -ItemType Directory -Force $dest | Out-Null
-if (Test-Path "$dest\pixel-fx") { "already installed" } else { Copy-Item -Recurse "$tmp\skills\pixel-fx" $dest }</code></pre>
+if (Test-Path "$dest\8way-pixel-effects") { "already installed" } else { Copy-Item -Recurse "$tmp\skills\8way-pixel-effects" $dest }</code></pre>
 <h3>3. Check that it works</h3>
 <p>It needs Node.js 22+ and Chrome (or Edge). Bake one example:</p>
-<pre><code>SKILL=~/.claude/skills/pixel-fx
+<pre><code>SKILL=~/.claude/skills/8way-pixel-effects
 WORK=$(mktemp -d)
 mkdir "$WORK/effects" &amp;&amp; cp "$SKILL/examples/orb.js" "$WORK/effects/"
 node "$SKILL/scripts/bake.mjs" --dir "$WORK" orb</code></pre>
 <p><code>check passed</code> means it works. If Node or Chrome is missing, tell the user instead of installing it on your own. Set <code>CHROME_PATH</code> if Chrome lives elsewhere.</p>
 <h3>4. Tell the user</h3>
 <ul><li>Where it was installed and the result of the check.</li><li>If the skill does not show up, open a new session.</li><li>What to ask for: "Make a pixel-art effect where a hammer slam splits the ground forward and rocks burst up, as an 8-direction sheet."</li></ul>
-<p>To uninstall, delete the installed <code>pixel-fx</code> folder.</p>
+<p>To uninstall, delete the installed <code>8way-pixel-effects</code> folder.</p>
 </article></section>
 </main>
-<footer><span>MIT license. Bundles Three.js (MIT).</span><a href="https://github.com/zaffre001/pixel-fx">GitHub</a></footer>
+<footer><span>MIT license. Bundles Three.js (MIT).</span><a href="https://github.com/zaffre001/8way-pixel-effects">GitHub</a></footer>
 <script>
 for (const b of document.querySelectorAll('[data-copy]')) b.onclick = async () => { const el = document.getElementById(b.dataset.copy), old = b.textContent;
   try { await navigator.clipboard.writeText(el.textContent); b.textContent = b.dataset.done; } catch { getSelection().selectAllChildren(el); b.textContent = b.dataset.fail; }

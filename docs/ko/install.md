@@ -1,15 +1,15 @@
-# pixel-fx 설치 안내 (에이전트용)
+# 8way-pixel-effects 설치 안내 (에이전트용)
 
 사용자가 이 링크를 주며 설치를 부탁했다면 아래 순서로 진행한다. 하는 일은 저장소를 받아 스킬 폴더 하나를 복사하는 것뿐이다. 관리자 권한이나 추가 패키지는 필요 없다.
 
-저장소: https://github.com/zaffre001/pixel-fx (MIT)
+저장소: https://github.com/zaffre001/8way-pixel-effects (MIT)
 
 ## 1. 설치할 위치를 고른다
 
 | 에이전트 | 개인 설치(기본) | 이 프로젝트에만 |
 |---|---|---|
-| Claude Code | `~/.claude/skills/pixel-fx` | `.claude/skills/pixel-fx` |
-| OpenAI Codex | `~/.agents/skills/pixel-fx` | `.agents/skills/pixel-fx` |
+| Claude Code | `~/.claude/skills/8way-pixel-effects` | `.claude/skills/8way-pixel-effects` |
+| OpenAI Codex | `~/.agents/skills/8way-pixel-effects` | `.agents/skills/8way-pixel-effects` |
 
 그 폴더가 이미 있으면 덮어쓰지 말고, 새 판으로 바꿀지 사용자에게 먼저 묻는다.
 
@@ -20,19 +20,19 @@ macOS, Linux (Claude Code 기준. Codex 는 `DEST` 를 `~/.agents/skills` 로 �
 ```bash
 DEST=~/.claude/skills
 TMP=$(mktemp -d)
-git clone --depth 1 https://github.com/zaffre001/pixel-fx.git "$TMP/pixel-fx"
+git clone --depth 1 https://github.com/zaffre001/8way-pixel-effects.git "$TMP/8way-pixel-effects"
 mkdir -p "$DEST"
-[ -e "$DEST/pixel-fx" ] && echo "이미 있습니다" || cp -R "$TMP/pixel-fx/skills/pixel-fx" "$DEST/"
+[ -e "$DEST/8way-pixel-effects" ] && echo "이미 있습니다" || cp -R "$TMP/8way-pixel-effects/skills/8way-pixel-effects" "$DEST/"
 ```
 
 Windows PowerShell:
 
 ```powershell
 $dest = "$HOME\.claude\skills"
-$tmp = Join-Path $env:TEMP "pixel-fx-src"
-git clone --depth 1 https://github.com/zaffre001/pixel-fx.git $tmp
+$tmp = Join-Path $env:TEMP "8way-pixel-effects-src"
+git clone --depth 1 https://github.com/zaffre001/8way-pixel-effects.git $tmp
 New-Item -ItemType Directory -Force $dest | Out-Null
-if (Test-Path "$dest\pixel-fx") { "이미 있습니다" } else { Copy-Item -Recurse "$tmp\skills\pixel-fx" $dest }
+if (Test-Path "$dest\8way-pixel-effects") { "이미 있습니다" } else { Copy-Item -Recurse "$tmp\skills\8way-pixel-effects" $dest }
 ```
 
 ## 3. 동작을 확인한다
@@ -40,7 +40,7 @@ if (Test-Path "$dest\pixel-fx") { "이미 있습니다" } else { Copy-Item -Recu
 Node.js 22 이상과 Chrome(또는 Edge)이 필요하다. 예제 하나를 구워 본다.
 
 ```bash
-SKILL=~/.claude/skills/pixel-fx
+SKILL=~/.claude/skills/8way-pixel-effects
 WORK=$(mktemp -d)
 mkdir "$WORK/effects" && cp "$SKILL/examples/orb.js" "$WORK/effects/"
 node "$SKILL/scripts/bake.mjs" --dir "$WORK" orb
@@ -54,4 +54,4 @@ node "$SKILL/scripts/bake.mjs" --dir "$WORK" orb
 - 스킬이 목록에 안 보이면 새 세션을 연다.
 - 이렇게 요청하면 된다: "망치로 땅을 내려치면 앞으로 땅이 갈라지며 바위가 솟는 도트 이펙트를 8방향 시트로 만들어줘."
 
-지울 때는 설치한 `pixel-fx` 폴더를 지운다.
+지울 때는 설치한 `8way-pixel-effects` 폴더를 지운다.

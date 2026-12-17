@@ -1,7 +1,7 @@
 # Codex UI metadata (optional). Claude Code ignores this folder.
 interface:
-  display_name: "Pixel FX"
-  short_description: "Bakes directional 3D particles into 8-direction pixel-art effect sprite sheets"
+  display_name: "8-Way Pixel Effects"
+  short_description: "8-direction pixel-art effect sheets for top-down games, baked from 3D particles"
   brand_color: "#7a5cff"
   default_prompt: "Make a pixel-art effect where a hammer slam splits the ground forward and rocks burst up, as an 8-direction sheet."
 policy:

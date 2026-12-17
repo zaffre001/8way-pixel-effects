@@ -2,9 +2,9 @@
 // Re-bakes the example effects and builds the GIFs and stills in docs/assets. Needs Node 22+, Chrome and ffmpeg.
 //   node tools/build_gallery.mjs
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), skill = path.join(root, 'skills/pixel-fx'), sheets = path.join(root, 'gallery/sheets'), out = path.join(root, 'docs/assets');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), skill = path.join(root, 'skills/8way-pixel-effects'), sheets = path.join(root, 'gallery/sheets'), out = path.join(root, 'docs/assets');
 const NAMES = ['earth_slam', 'thunder_thrust', 'slash', 'ice', 'orb'];
-const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pixelfx-gallery-')); fs.mkdirSync(path.join(work, 'effects'));
+const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pixel-effects-gallery-')); fs.mkdirSync(path.join(work, 'effects'));
 for (const d of [path.join(skill, 'examples'), path.join(root, 'gallery/effects')]) for (const f of fs.readdirSync(d)) fs.copyFileSync(path.join(d, f), path.join(work, 'effects', f));
 execFileSync('node', [path.join(skill, 'scripts/bake.mjs'), '--dir', work, ...NAMES], { stdio: 'inherit' });
 fs.rmSync(sheets, { recursive: true, force: true }); fs.cpSync(path.join(work, 'sheets'), sheets, { recursive: true });

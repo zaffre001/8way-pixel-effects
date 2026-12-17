@@ -1,4 +1,4 @@
-import { THREE, Bits, layer, rgb, clamp, easeOut, rng, lerp } from 'pixel-fx';
+import { THREE, Bits, layer, rgb, clamp, easeOut, rng, lerp } from '8way-pixel-effects';
 // Ice spikes: 3D crystals burst from the ground one after another, running forward, stand for a moment, then shatter.
 export const info = { title: 'Ice spikes', place: 'caster', cell: 128, frames: 16, fps: 18, loop: false, center: [.62, .38, 0], time: i => .02 + i * .055 };
 const RUN = .20, HOLD = .50;

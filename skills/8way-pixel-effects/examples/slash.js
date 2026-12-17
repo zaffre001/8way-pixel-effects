@@ -1,4 +1,4 @@
-import { THREE, Bits, layer, rgb, clamp, easeOut, rng, lerp } from 'pixel-fx';
+import { THREE, Bits, layer, rgb, clamp, easeOut, rng, lerp } from '8way-pixel-effects';
 // Greatsword slash: sweeps from back right, across the front, to the left. The leading end is hottest and widest; the trail cools and thins.
 export const info = { title: 'Greatsword slash', place: 'caster', split: .95, cell: 128, frames: 8, fps: 20, loop: false, center: [0, .85, 0], time: i => .03 + i * .049 };
 const SWING = .14, LIFE = .46, A0 = 118, A1 = -112, R = 1.80, rad = Math.PI / 180;

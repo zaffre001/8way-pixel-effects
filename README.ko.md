@@ -1,8 +1,8 @@
-# pixel-fx
+# 8way-pixel-effects
 
 [English](README.md) | **한국어**
 
-말로 요청하면 **8방향 픽셀 아트 이펙트 스프라이트 시트**를 만드는 에이전트 스킬입니다. Claude Code와 OpenAI Codex에서 씁니다.
+**탑다운·쿼터뷰 게임용 8방향 도트 이펙트.** 말로 요청하면 스프라이트 시트를 만드는 에이전트 스킬입니다. Claude Code와 OpenAI Codex에서 씁니다.
 
 ![대지 강타, 번개 찌르기, 대검 슬래시, 얼음 가시 도트 이펙트](docs/assets/hero.gif)
 
@@ -11,14 +11,14 @@
 에이전트에게 이 문장을 그대로 보내세요.
 
 ```text
-https://zaffre001.github.io/pixel-fx/ 이 스킬 설치해줘
+https://zaffre001.github.io/8way-pixel-effects/ 이 스킬 설치해줘
 ```
 
 에이전트가 안내를 읽고 설치합니다. 동작 확인 전에 실행해도 되는지 물을 수 있습니다. 직접 하려면:
 
 ```bash
-git clone https://github.com/zaffre001/pixel-fx.git
-cd pixel-fx
+git clone https://github.com/zaffre001/8way-pixel-effects.git
+cd 8way-pixel-effects
 ./install.sh --claude     # Codex 는 --codex
 ```
 
@@ -66,7 +66,7 @@ cd pixel-fx
 | 대지 강타 · 스킬로 만든 결과 | 번개 찌르기 · 스킬로 만든 결과 |
 | ![대검 슬래시](docs/assets/slash.gif) | ![얼음 가시](docs/assets/ice.gif) |
 | 대검 슬래시 · 스킬에 든 예제 | 얼음 가시 · 스킬에 든 예제 |
-| ![마력탄](docs/assets/orb.gif) | 시트와 코드는 [gallery](gallery)와 [examples](skills/pixel-fx/examples)에 있습니다. |
+| ![마력탄](docs/assets/orb.gif) | 시트와 코드는 [gallery](gallery)와 [examples](skills/8way-pixel-effects/examples)에 있습니다. |
 
 ## 알아둘 점
 

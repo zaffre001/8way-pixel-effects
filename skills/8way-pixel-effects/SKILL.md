@@ -1,6 +1,6 @@
 ---
-name: pixel-fx
-description: Makes pixel-art effects (VFX) for games. Builds a directional 3D particle effect in Three.js, then bakes it into an 8-direction pixel-art sprite sheet (both sides a power of two) with JSON and an animated preview. Use it whenever someone asks for a pixel effect, pixel-art VFX, an effect sprite sheet, an 8-direction effect, or a slash, hit, projectile, explosion or spell effect for a 2D game, even if they do not name the skill. Also for Korean requests such as "도트 이펙트", "픽셀 이펙트", "도트 파티클", "이펙트 스프라이트 시트", "8방향 이펙트", "2D 게임 슬래시/타격/투사체/폭발/마법 이펙트". Not for still pixel art such as characters or icons, nor when a real-time 3D effect itself is the deliverable.
+name: 8way-pixel-effects
+description: Makes pixel-art effects (VFX) for top-down, 3/4-view and other 2D games. Builds a directional 3D particle effect in Three.js, then bakes it into an 8-direction pixel-art sprite sheet (both sides a power of two) with JSON and an animated preview. Use it whenever someone asks for a pixel effect, pixel-art VFX, an effect sprite sheet, an 8-direction effect, or a slash, hit, projectile, explosion or spell effect for a 2D game, even if they do not name the skill. Also for Korean requests such as "도트 이펙트", "픽셀 이펙트", "도트 파티클", "이펙트 스프라이트 시트", "8방향 이펙트", "2D 게임 슬래시/타격/투사체/폭발/마법 이펙트". Not for still pixel art such as characters or icons, nor when a real-time 3D effect itself is the deliverable.
 ---
 
 # Pixel-art effects

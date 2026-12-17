@@ -1,8 +1,8 @@
-<!doctype html><meta charset="utf-8"><title>pixel-fx baker</title>
-<script type="importmap">{"imports":{"three":"./lib/three.module.js","pixel-fx":"./common.js"}}</script>
+<!doctype html><meta charset="utf-8"><title>8way-pixel-effects baker</title>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","8way-pixel-effects":"./common.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
-import { DOTS_PER_UNIT, PITCH, DIRS, yawOf } from 'pixel-fx';
+import { DOTS_PER_UNIT, PITCH, DIRS, yawOf } from '8way-pixel-effects';
 import { sampleCell, mergeColors, cleanCell, outlineCell, lintCell, toRgb } from './dotize.js';
 const pot = n => 2 ** Math.ceil(Math.log2(n));
 const canvasOf = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
