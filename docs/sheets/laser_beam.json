@@ -1,0 +1,63 @@
+{
+ "name": "laser_beam",
+ "title": "Laser beam",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  1024,
+  1024
+ ],
+ "cell": 128,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 16,
+ "loop": true,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   41
+  ],
+  [
+   25,
+   51
+  ],
+  [
+   9,
+   77
+  ],
+  [
+   25,
+   102
+  ],
+  [
+   64,
+   112
+  ],
+  [
+   103,
+   102
+  ],
+  [
+   120,
+   77
+  ],
+  [
+   103,
+   51
+  ]
+ ],
+ "filter": "nearest"
+}

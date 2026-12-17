@@ -1,0 +1,63 @@
+{
+ "name": "ice_shard_volley",
+ "title": "Ice shard volley",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  2048,
+  1024
+ ],
+ "cell": 128,
+ "columns": 16,
+ "rows": 8,
+ "frames": 16,
+ "fps": 20,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   52
+  ],
+  [
+   35,
+   59
+  ],
+  [
+   24,
+   78
+  ],
+  [
+   35,
+   96
+  ],
+  [
+   64,
+   104
+  ],
+  [
+   93,
+   96
+  ],
+  [
+   105,
+   78
+  ],
+  [
+   93,
+   59
+  ]
+ ],
+ "filter": "nearest"
+}

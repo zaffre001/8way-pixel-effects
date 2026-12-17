@@ -1,0 +1,63 @@
+{
+ "name": "big_explosion",
+ "title": "Big explosion",
+ "place": "target",
+ "split": false,
+ "sheet": [
+  4096,
+  2048
+ ],
+ "cell": 256,
+ "columns": 16,
+ "rows": 8,
+ "frames": 16,
+ "fps": 18,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   128,
+   172
+  ],
+  [
+   128,
+   172
+  ],
+  [
+   128,
+   172
+  ],
+  [
+   128,
+   172
+  ],
+  [
+   128,
+   172
+  ],
+  [
+   128,
+   172
+  ],
+  [
+   128,
+   172
+  ],
+  [
+   128,
+   172
+  ]
+ ],
+ "filter": "nearest"
+}

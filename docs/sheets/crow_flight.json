@@ -1,0 +1,63 @@
+{
+ "name": "crow_flight",
+ "title": "Crow flight",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  2048,
+  1024
+ ],
+ "cell": 128,
+ "columns": 16,
+ "rows": 8,
+ "frames": 16,
+ "fps": 18,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   81
+  ],
+  [
+   54,
+   83
+  ],
+  [
+   51,
+   89
+  ],
+  [
+   54,
+   95
+  ],
+  [
+   64,
+   98
+  ],
+  [
+   74,
+   95
+  ],
+  [
+   77,
+   89
+  ],
+  [
+   74,
+   83
+  ]
+ ],
+ "filter": "nearest"
+}

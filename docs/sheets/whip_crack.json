@@ -1,0 +1,63 @@
+{
+ "name": "whip_crack",
+ "title": "Whip crack",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  1024,
+  1024
+ ],
+ "cell": 128,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 20,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   53
+  ],
+  [
+   33,
+   61
+  ],
+  [
+   20,
+   81
+  ],
+  [
+   33,
+   101
+  ],
+  [
+   64,
+   109
+  ],
+  [
+   95,
+   101
+  ],
+  [
+   108,
+   81
+  ],
+  [
+   95,
+   61
+  ]
+ ],
+ "filter": "nearest"
+}

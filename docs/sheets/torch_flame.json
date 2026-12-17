@@ -1,0 +1,63 @@
+{
+ "name": "torch_flame",
+ "title": "Torch flame",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  1024,
+  1024
+ ],
+ "cell": 128,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 12,
+ "loop": true,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   117
+  ],
+  [
+   76,
+   114
+  ],
+  [
+   81,
+   107
+  ],
+  [
+   76,
+   99
+  ],
+  [
+   64,
+   96
+  ],
+  [
+   52,
+   99
+  ],
+  [
+   48,
+   107
+  ],
+  [
+   52,
+   114
+  ]
+ ],
+ "filter": "nearest"
+}

@@ -1,0 +1,63 @@
+{
+ "name": "scythe_reap",
+ "title": "Scythe reap",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  2048,
+  1024
+ ],
+ "cell": 128,
+ "columns": 16,
+ "rows": 8,
+ "frames": 16,
+ "fps": 20,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   73
+  ],
+  [
+   53,
+   76
+  ],
+  [
+   49,
+   82
+  ],
+  [
+   53,
+   89
+  ],
+  [
+   64,
+   92
+  ],
+  [
+   75,
+   89
+  ],
+  [
+   79,
+   82
+  ],
+  [
+   75,
+   76
+  ]
+ ],
+ "filter": "nearest"
+}

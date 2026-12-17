@@ -1,0 +1,63 @@
+{
+ "name": "tree_growth",
+ "title": "Tree growth",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  2048,
+  1024
+ ],
+ "cell": 128,
+ "columns": 16,
+ "rows": 8,
+ "frames": 16,
+ "fps": 16,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   82
+  ],
+  [
+   47,
+   86
+  ],
+  [
+   40,
+   97
+  ],
+  [
+   47,
+   108
+  ],
+  [
+   64,
+   113
+  ],
+  [
+   81,
+   108
+  ],
+  [
+   88,
+   97
+  ],
+  [
+   81,
+   86
+  ]
+ ],
+ "filter": "nearest"
+}

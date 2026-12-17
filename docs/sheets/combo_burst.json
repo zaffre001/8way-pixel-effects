@@ -1,0 +1,63 @@
+{
+ "name": "combo_burst",
+ "title": "Combo burst",
+ "place": "target",
+ "split": false,
+ "sheet": [
+  2048,
+  1024
+ ],
+ "cell": 128,
+ "columns": 16,
+ "rows": 8,
+ "frames": 16,
+ "fps": 24,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   89
+  ],
+  [
+   66,
+   88
+  ],
+  [
+   67,
+   87
+  ],
+  [
+   66,
+   86
+  ],
+  [
+   64,
+   85
+  ],
+  [
+   62,
+   86
+  ],
+  [
+   61,
+   87
+  ],
+  [
+   62,
+   88
+  ]
+ ],
+ "filter": "nearest"
+}

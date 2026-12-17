@@ -1,0 +1,63 @@
+{
+ "name": "infection",
+ "title": "Infection",
+ "place": "target",
+ "split": true,
+ "sheet": [
+  2048,
+  1024
+ ],
+ "cell": 128,
+ "columns": 16,
+ "rows": 8,
+ "frames": 16,
+ "fps": 16,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   85
+  ],
+  [
+   64,
+   85
+  ],
+  [
+   64,
+   85
+  ],
+  [
+   64,
+   85
+  ],
+  [
+   64,
+   85
+  ],
+  [
+   64,
+   85
+  ],
+  [
+   64,
+   85
+  ],
+  [
+   64,
+   85
+  ]
+ ],
+ "filter": "nearest"
+}

@@ -1,0 +1,63 @@
+{
+ "name": "boomerang",
+ "title": "Boomerang",
+ "place": "projectile",
+ "split": false,
+ "sheet": [
+  1024,
+  1024
+ ],
+ "cell": 128,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 16,
+ "loop": true,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   72,
+   80
+  ],
+  [
+   85,
+   72
+  ],
+  [
+   87,
+   60
+  ],
+  [
+   75,
+   52
+  ],
+  [
+   57,
+   51
+  ],
+  [
+   43,
+   58
+  ],
+  [
+   42,
+   70
+  ],
+  [
+   53,
+   79
+  ]
+ ],
+ "filter": "nearest"
+}

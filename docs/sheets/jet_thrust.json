@@ -1,0 +1,63 @@
+{
+ "name": "jet_thrust",
+ "title": "Jet thrust",
+ "place": "projectile",
+ "split": false,
+ "sheet": [
+  1024,
+  1024
+ ],
+ "cell": 128,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 16,
+ "loop": true,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   92
+  ],
+  [
+   95,
+   84
+  ],
+  [
+   108,
+   64
+  ],
+  [
+   95,
+   44
+  ],
+  [
+   64,
+   36
+  ],
+  [
+   33,
+   44
+  ],
+  [
+   20,
+   64
+  ],
+  [
+   33,
+   84
+  ]
+ ],
+ "filter": "nearest"
+}

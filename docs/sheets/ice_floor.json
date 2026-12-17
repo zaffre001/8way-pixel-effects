@@ -1,0 +1,63 @@
+{
+ "name": "ice_floor",
+ "title": "Ice floor",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  2048,
+  1024
+ ],
+ "cell": 128,
+ "columns": 16,
+ "rows": 8,
+ "frames": 16,
+ "fps": 18,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   42
+  ],
+  [
+   33,
+   50
+  ],
+  [
+   20,
+   70
+  ],
+  [
+   33,
+   90
+  ],
+  [
+   64,
+   98
+  ],
+  [
+   95,
+   90
+  ],
+  [
+   108,
+   70
+  ],
+  [
+   95,
+   50
+  ]
+ ],
+ "filter": "nearest"
+}

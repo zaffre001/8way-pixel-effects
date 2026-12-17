@@ -1,0 +1,63 @@
+{
+ "name": "block_spark",
+ "title": "Block spark",
+ "place": "target",
+ "split": false,
+ "sheet": [
+  512,
+  512
+ ],
+ "cell": 64,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 20,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   32,
+   64
+  ],
+  [
+   40,
+   62
+  ],
+  [
+   44,
+   56
+  ],
+  [
+   40,
+   51
+  ],
+  [
+   32,
+   48
+  ],
+  [
+   24,
+   51
+  ],
+  [
+   20,
+   56
+  ],
+  [
+   24,
+   62
+  ]
+ ],
+ "filter": "nearest"
+}

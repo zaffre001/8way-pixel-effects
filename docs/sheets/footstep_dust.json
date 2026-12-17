@@ -1,0 +1,63 @@
+{
+ "name": "footstep_dust",
+ "title": "Footstep dust",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  512,
+  512
+ ],
+ "cell": 64,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 16,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   32,
+   57
+  ],
+  [
+   47,
+   53
+  ],
+  [
+   53,
+   43
+  ],
+  [
+   47,
+   34
+  ],
+  [
+   32,
+   30
+  ],
+  [
+   17,
+   34
+  ],
+  [
+   11,
+   43
+  ],
+  [
+   17,
+   53
+  ]
+ ],
+ "filter": "nearest"
+}

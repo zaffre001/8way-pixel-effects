@@ -1,0 +1,63 @@
+{
+ "name": "grenade",
+ "title": "Grenade",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  2048,
+  1024
+ ],
+ "cell": 128,
+ "columns": 16,
+ "rows": 8,
+ "frames": 16,
+ "fps": 20,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   48
+  ],
+  [
+   35,
+   56
+  ],
+  [
+   24,
+   74
+  ],
+  [
+   35,
+   93
+  ],
+  [
+   64,
+   100
+  ],
+  [
+   93,
+   93
+  ],
+  [
+   105,
+   74
+  ],
+  [
+   93,
+   56
+  ]
+ ],
+ "filter": "nearest"
+}

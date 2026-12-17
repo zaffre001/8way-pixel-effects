@@ -1,0 +1,273 @@
+# id | Korean title | form (what makes this one different).
+[slash] Slashes | 베기
+slash | 대검 슬래시 | broad crescent that wraps round the body, split front and back
+quick_cut | 빠른 베기 | one thin straight cut, gone in 6 frames, tiny glint at the end point
+double_slash | 이중 베기 | two crossing arcs, the second starts as the first breaks
+triple_combo | 삼연격 | three arcs at different heights and tilts, the last one biggest
+rising_slash | 올려베기 | vertical crescent swept from ground to overhead, dust lifted under it
+falling_cleave | 내려찍기 | vertical arc coming down ahead, ends in a split line on the ground
+spin_slash | 회전 베기 | full 360 ring that winds up and flattens, split front and back
+axe_chop | 도끼 찍기 | short heavy wedge arc, blunt thick front edge, chunks at the stop
+dagger_flurry | 단검 난무 | seven short straight cuts in a forward fan, one per frame
+scythe_reap | 낫 거두기 | long hooked crescent that pulls inward toward the caster
+claw_swipe | 발톱 할퀴기 | three parallel curved gashes with tapered ends
+bite | 물어뜯기 | upper and lower rows of fangs closing on the target, then a snap flash
+whip_crack | 채찍 | S-curve line travelling forward, crack star at the tip
+blade_wave | 검기 | crescent standing upright that flies forward as a looping projectile
+iaido | 발도 | empty beat, one long horizontal line, then the line opens into a lens and shatters
+chain_sweep | 사슬 휩쓸기 | real chain links swung in a low arc
+[thrust] Thrusts and shots | 찌르기와 사격
+thunder_thrust | 번개 찌르기 | zigzag lightning spear piercing forward, forks swept back from the tip
+spear_thrust | 창 찌르기 | long narrow cone with two pressure rings along it
+rapid_stabs | 연속 찌르기 | five needles at scattered offsets, staggered
+lance_charge | 돌격창 | blunt bow wave wrapped round the tip with side streams
+drill_thrust | 드릴 찌르기 | twisted helix cone turning forward
+arrow_shot | 화살 | solid arrow with shaft, head and fletching, looping projectile with short wake
+arrow_rain | 화살비 | arrows falling at a slant into an area and sticking
+split_arrow | 갈래 화살 | one bolt that forks into five forward
+muzzle_flash | 총구 화염 | star-shaped flash with side vents, 4 to 5 frames long
+shotgun_blast | 산탄 | wide cone of thick pellets with a smoke collar
+sniper_trace | 저격 탄도 | very long straight trace that breaks into dashes, ring at the muzzle
+cannonball | 포탄 | solid iron ball with spin highlight and rolling smoke tail, loop
+throwing_knife | 투척 단검 | spinning solid knife, loop
+shuriken | 수리검 | flat four-point star spinning level, loop
+boomerang | 부메랑 | bent solid spinning with a curved double trail, loop
+harpoon | 작살 | barbed head flying out with a rope, then yanked back
+[hit] Hits | 타격
+light_hit | 약한 타격 | small four-point star, 5 frames
+heavy_hit | 강한 타격 | large uneven star, thick shock ring, chunks
+critical_hit | 치명타 | two-stage: inward flash, then long cross spikes
+blunt_hit | 둔기 타격 | squashed ring and puffs, no spikes
+slash_hit | 베인 타격 | a lens-shaped gash with spray along the cut direction
+pierce_hit | 관통 타격 | one long needle going right through a ragged ring, splinters leaving the far side
+block_spark | 방어 불꽃 | curved guard line with a fan of sparks thrown back from one contact point
+parry | 패링 | two crossed short arcs and a bright ring that expands unevenly
+shield_break | 방패 파괴 | curved plate cracking into big shards
+armor_break | 갑옷 파괴 | metal plates peeling off in all directions with rivets
+ricochet | 도탄 | spark line that bends off the ground at an angle
+combo_burst | 연타 | five small hits scattered over the body in order
+stun_hit | 기절 타격 | impact star, then solid stars circling overhead
+knockback | 밀쳐내기 | stacked curved pressure plates pushed forward
+bone_crunch | 뼈 부수기 | white splinters and crack lines radiating from one point
+finishing_blow | 마무리 일격 | light collapses to a point, then a huge tilted four-point star slash over a broken floor ring
+[fire] Fire | 불
+fireball | 화염구 | looping ball of lobed flame with tongues peeling backwards
+fire_breath | 화염 숨결 | widening forward stream that curls up at the end
+flame_pillar | 불기둥 | broad fire column splitting into five twisting pointed tongues
+fire_wall | 불의 벽 | row of separate flames igniting sideways across the front
+fire_ring | 불의 고리 | ring of flame running outward over the ground
+fire_tornado | 화염 회오리 | stacked rotating flame bands, loop
+meteor | 운석 | rock falling at a slant with a fire trail, crater and debris
+campfire | 모닥불 | logs with licking flame, loop
+torch_flame | 횃불 | single tall flame blown backward, loop
+ember_burst | 불티 폭발 | thick embers thrown in arcs that leave short trails
+phoenix | 불사조 | bird shape with wings beating forward
+flame_dash | 화염 질주 | trail of footprints-like flames left along the path
+lava_burst | 용암 분출 | heavy blobs thrown up from a glowing crack, crusting dark
+lava_pool | 용암 웅덩이 | crusted plates drifting on bright melt, bubbles, loop
+fire_whip | 화염 채찍 | burning curve lashed sideways
+burn_out | 다 타버림 | flame eats upward and leaves ash flakes falling
+[ice] Ice | 얼음
+ice | 얼음 가시 | crystals bursting up in sequence, running forward, then shattering
+frost_nova | 서리 폭발 | ring of outward-leaning crystals bursting around the caster
+ice_lance | 얼음창 | long faceted crystal lance with cold shards trailing, loop
+ice_shard_volley | 얼음 파편 연사 | five small crystals fanned forward at different times
+freeze | 빙결 | crystals closing up round the target into one block
+ice_shatter | 빙결 파괴 | the ice block cracks, then big chunks fly off
+blizzard | 눈보라 | slanted bands of thick snow sweeping round an area, loop
+snowball | 눈덩이 | rolling solid snowball shedding lumps, loop
+ice_wall | 얼음벽 | flat slabs sliding up side by side across the front
+frost_breath | 냉기 숨결 | forward cone of flaky crystals rather than smoke
+icicle_drop | 고드름 낙하 | hanging icicles form above, then drop and break
+ice_floor | 얼음 바닥 | hexagon plates spreading forward on the ground
+snowflake_sigil | 눈꽃 문양 | large six-arm snowflake growing on the ground
+ice_armor | 얼음 갑옷 | four shield plates orbiting the body, loop, split
+avalanche | 눈사태 | tumbling wall of snow lumps rolling forward
+cold_mist | 냉기 안개 | low clumps hugging the ground and creeping outward, loop
+[lightning] Lightning | 번개
+lightning_strike | 낙뢰 | jagged bolt from the sky, ground star, crawling forks
+chain_lightning | 연쇄 번개 | bolt hopping between three points in turn
+ball_lightning | 구체 번개 | dark core ball with short arcs jumping over the surface, loop
+static_field | 전기장 | ground ring with arcs jumping between posts, loop
+thunder_clap | 천둥 박수 | two flat shock fans closing in front, then a burst
+spark_dash | 전광 질주 | zigzag floor trail that breaks up from behind
+tesla_coil | 테슬라 코일 | solid coil post throwing arcs in changing directions, loop
+electrified | 감전 | short arcs crawling over a body-shaped space, loop, split
+railgun | 레일건 | straight thick beam with square rings along it
+storm_cloud | 먹구름 | solid lumpy cloud overhead dropping small bolts, loop
+thunder_hammer | 천둥 망치 | hammer silhouette made of light slams down with side arcs
+plasma_whip | 플라스마 채찍 | smooth glowing lash curling round a target
+shock_mine | 전기 지뢰 | small solid disc, blink, then a dome of arcs
+emp_wave | 전자기 파동 | broken square-cut ring expanding over the ground
+lightning_cage | 번개 감옥 | upright bolts in a circle joined by a top ring, loop, split
+charge_up | 전기 충전 | arcs pulled inward to a growing point
+[water] Water | 물
+water_splash | 물보라 | crown splash with thick rim drops
+water_jet | 물대포 | three braided strands widening forward into a torn splash fan
+tidal_wave | 해일 | curling wave wall with foam crest rolling forward
+bubble_shot | 물방울 탄 | wobbling hollow bubble with highlight, loop
+bubble_pop | 물방울 터짐 | thin shell bursting into curved film pieces
+whirlpool | 소용돌이 | spiral arms sinking to a dark centre on the ground, loop
+geyser | 간헐천 | six ragged water spikes of different heights tearing sideways, then heavy drops
+rain | 비 | slanted thick streaks with ring ripples, loop
+ripple | 물결 | two or three uneven rings crossing on the ground
+water_dragon | 수룡 | thin S-shaped serpent with fins, horns and a wedge head lunging out of a splash
+water_shield | 물의 방패 | curved sheet of falling water in front, loop
+water_slash | 물 베기 | arc whose lower edge drips and breaks into drops
+water_prison | 물 감옥 | round water ball closing round the target, slow swirl, loop
+fountain | 분수 | several arcs falling outward from one spout, loop
+ink_splash | 먹물 | black ink blots thrown forward, sharp edged
+steam_burst | 증기 분출 | dense round puffs pushed forward and rising
+[wind] Wind and movement | 바람과 이동
+wind_slash | 바람 베기 | wrapping pair of wind blades, split
+tornado | 회오리 | funnel of separate bands widening upward with debris, loop
+gust | 돌풍 | long curling streamlines that end in hooks
+air_bullet | 공기탄 | compressed lens with trailing rings, loop
+dash_trail | 질주 잔상 | horizontal speed wedges behind the caster
+jump_dust | 도약 먼지 | flattened ring of uneven puffs and two wedge kicks to the sides
+landing_dust | 착지 먼지 | low rolling dust wave outward, small pebbles
+footstep_dust | 발먼지 | two tiny puffs kicked backward
+dodge_roll | 구르기 | arc of dust curling under a rolling path
+leaf_gust | 잎새 바람 | thick leaves carried along one spiral path forward
+sand_storm | 모래 폭풍 | low layered sand sheets streaming forward, loop
+vacuum_pull | 진공 흡입 | four thick comma-shaped streams spiralling into a dark centre ahead, then a snap
+updraft | 상승 기류 | rising spiral ribbon lifting pebbles, loop
+feather_storm | 깃털 폭풍 | large feathers spinning round the caster
+sonic_boom | 음속 폭발 | three nested torn vapour shells with a ring round the tip and a needle in front
+teleport_blink | 순간 이동 | body-tall strips sliding apart sideways then closing to a point
+[earth] Earth | 땅
+earth_slam | 대지 강타 | ground splits forward, slabs tip up and rocks burst out
+rock_throw | 바위 던지기 | tumbling faceted boulder with crumbs, loop
+stone_spikes | 돌송곳 | rough stone spikes in a forward V
+ground_crack | 땅 갈라짐 | branching dark fissure with lifted lips
+quake | 지진 | concentric slabs bobbing up in a wave outward
+boulder_drop | 바위 낙하 | big boulder falls on the target and splits in half
+rock_wall | 바위 벽 | blocky columns rising in an arc across the front
+mud_splash | 진흙 튀김 | heavy brown blobs with strings, flattening on the ground
+sand_burst | 모래 분출 | sand fan thrown up and forward with a hard edge
+stalagmite_ring | 석순 고리 | spikes leaning inward round a target
+crystal_cluster | 수정 군락 | tall coloured gem prisms growing, gleam running across
+rolling_boulder | 구르는 바위 | large round rock rolling on the ground with dust, loop
+burrow | 땅굴 | mound travelling forward, throwing soil to both sides
+stone_fist | 돌주먹 | fist of blocks punching up from the ground
+rubble | 잔해 | broken wall pieces collapsing with dust
+meteorite_shower | 운석우 | four small rocks landing in sequence over an area
+[nature] Plants and animals | 자연
+vine_whip | 덩굴 채찍 | thorned vine lashing forward along the ground
+root_snare | 뿌리 속박 | roots rising and bending inward round the target
+thorn_burst | 가시 폭발 | radial thorns shooting from a seed
+leaf_blade | 잎날 | spinning sharp leaf projectile, loop
+petal_dance | 꽃잎 춤 | petals circling in two counter-rotating rings, loop, split
+flower_bloom | 꽃 피우기 | large flower opening on the ground, pollen released
+seed_bomb | 씨앗 폭탄 | seed pod that swells, splits open and throws seeds
+mushroom_pop | 버섯 | mushrooms popping up one by one, caps puffing spores
+bamboo_rise | 죽창 | segmented bamboo stalks shooting up at slants
+tree_growth | 나무 성장 | trunk and round canopy grow, then drop leaves
+bee_swarm | 벌떼 | striped bees circling on crossing paths, loop
+butterfly | 나비 | three butterflies flapping on separate paths, loop
+wolf_spirit | 늑대 정령 | running wolf silhouette leaping forward
+snake_bite | 뱀 물기 | snake head striking out from a coil
+bat_swarm | 박쥐떼 | bats with flapping wings streaming forward
+web_shot | 거미줄 | web disc opening as it lands, threads to the rim
+[toxic] Poison and blood | 독과 피
+poison_glob | 독 덩어리 | wobbling drop with bubbles rising inside and strings dripping, loop
+poison_cloud | 독구름 | skull-like lumpy cloud swelling and holding, loop
+acid_splash | 산성 튀김 | splash whose pool eats holes in the ground
+acid_pool | 산성 웅덩이 | irregular pool with bubbles that swell and pop, loop
+venom_spit | 독액 뱉기 | arc of separate drops thrown forward, landing in order
+toxic_spikes | 독 가시 | needles with dripping tips rising from slime
+plague_wave | 역병 파동 | nine rats running outward over a sickly green ring
+blood_slash | 피의 베기 | jagged arc that turns into a spray
+blood_burst | 피 분출 | directional spray and droplets with flat stains
+blood_drain | 흡혈 | strands flowing from the target back to the caster
+blood_spear | 피의 창 | spear condensing from drops and then shot
+slime_bounce | 슬라임 탄 | squash and stretch blob bouncing, loop
+tar_trap | 타르 함정 | black pool with arms reaching up, loop
+corpse_explosion | 시체 폭발 | heap of bones and a skull swelling with green light, then flying apart
+miasma_trail | 장기 흔적 | low creeping tongues along a forward path, loop
+infection | 감염 | eight outlined pustules growing from feet to head and popping into stars, split
+[holy] Holy and healing | 신성과 회복
+heal | 회복 | thick plus signs rising in turn over a floor glow
+healing_circle | 치유의 원 | ring of rotating petals of light on the ground, loop
+holy_smite | 신성 강타 | wide beam from the sky with stepped edge, square halo on the floor
+light_spear | 빛의 창 | winged spear falling onto the target
+divine_shield | 신성 방패 | large kite shield standing in front, struck and ringing
+halo | 후광 | tilted solid ring hovering with rays, loop
+angel_wings | 천사의 날개 | pair of feathered wings unfolding behind the caster
+cross_burst | 십자 폭발 | ground cross extending in four arms with upright light
+blessing | 축복 | slow falling light feathers and a closing ring
+resurrection | 부활 | light column, rising body-tall shape, burst of wings
+purify | 정화 | dark flakes lifted off and turned to light
+sun_flare | 태양 섬광 | disc with uneven flame rays rotating, loop
+light_chain | 빛의 사슬 | golden chains shooting from the ground to bind the target
+judgement_swords | 심판의 검 | six swords falling in a circle, then flashing together
+star_fall | 별똥별 | solid five-point stars dropping at a slant with tails
+bell_toll | 종소리 | golden bell swinging overhead and two sound rings
+[shadow] Shadow | 어둠
+shadow_bolt | 암흑 화살 | skull-headed dark bolt with ragged tail, loop
+shadow_hands | 그림자 손 | hands reaching up from a dark pool and grabbing
+black_hole | 블랙홀 | dark ball with tilted bright accretion ring pulling bits in, loop, split
+void_rift | 공허의 틈 | vertical tear opening with jagged lips, closing with a snap
+shadow_step | 그림자 이동 | standing shadow melts into a puddle, which shoots forward along the ground with eyes
+curse_mark | 저주 문양 | eye-shaped sigil opening over the target
+soul_drain | 영혼 흡수 | three small ghosts pulled out along curved paths
+ghost_wail | 유령의 절규 | large ghost face rushing forward and stretching
+dark_spikes | 암흑 가시 | curved horn-like spikes in a spiral
+skull_burst | 해골 폭발 | skull rising, jaw opening, breaking apart
+dark_aura | 암흑 오라 | upward ragged tongues round the feet, loop, split
+crow_flight | 까마귀떼 | crows bursting outward from the caster
+shadow_scythe | 그림자 낫 | giant scythe shape turning once over the target
+nightmare_eye | 악몽의 눈 | floating eyeball that opens, looks and fires a ring
+coffin | 관 | coffin rising round the target, lid slamming
+dark_portal | 암흑문 | upright oval gate with swirling inside, loop
+[arcane] Arcane | 비전
+orb | 마력탄 | glowing ball with a lumpy tail, loop
+magic_missiles | 마법 미사일 | five darts curving outward and meeting ahead
+magic_circle | 마법진 | two counter-rotating rings with glyph blocks on the ground, loop
+arcane_beam | 비전 광선 | steady beam with a star flare at the hand, a forked far end and diamond pulses running along it, loop
+arcane_explosion | 비전 폭발 | geometric: expanding octahedron frame that bursts into triangles
+mana_shield | 마나 방패 | dome of hexagon tiles lighting from one hit point, split
+rune_trap | 룬 함정 | square rune plate arming, then four pointed rune blades shooting up at its corners
+teleport_circle | 순간이동진 | ring rising from feet to head and wiping the body space
+time_stop | 시간 정지 | clock face with hands on the ground, hands snap and stop
+gravity_well | 중력장 | grid-like rings sinking in the middle, stones floating, loop
+portal_open | 차원문 | flat ring on the ground opening like an iris
+summon_circle | 소환진 | triangle and ring draw themselves, then a horned shadow rises to the waist
+book_cast | 마법서 | open book hovering with pages flying off, loop
+crystal_orbit | 수정 궤도 | three cut crystals circling the body, loop, split
+mirror_image | 분신 | two body-tall glass silhouettes sliding out sideways
+arcane_swords | 마력검 | row of light swords appears in the air, then launches forward
+[blast] Explosions and machines | 폭발과 기계
+explosion | 폭발 | fireball of several lobes turning into dark smoke lumps
+big_explosion | 대폭발 | 256 cell, mushroom shape with floor ring and second bursts
+bomb | 폭탄 | round bomb with burning fuse, swells, goes off
+grenade | 수류탄 | bouncing solid grenade, then a low flat burst
+mine | 지뢰 | pressed plate, upward cone of dirt and fire
+rocket | 로켓 | solid rocket with fins and flame, smoke puffs, loop
+smoke_bomb | 연막탄 | thick round smoke filling an area and thinning from inside
+firework | 폭죽 | climbing spark, ball burst with drooping trails
+laser_beam | 레이저 | thin hot beam with burn point at the far end, loop
+laser_sweep | 레이저 훑기 | beam swinging across the front leaving a hot line
+plasma_shot | 플라스마탄 | capsule-shaped bolt with pinched rings, loop
+energy_shield | 에너지 방벽 | curved front panel with scan bands, loop
+jet_thrust | 제트 분사 | backward flame with shock diamonds, loop
+gear_burst | 톱니 폭발 | gears and springs thrown from a breaking machine
+flamethrower | 화염방사기 | narrow roaring stream with rolling ends, loop
+nuke_ring | 충격 고리 | dome of pressure with a hard ground ring and lifted debris
+[status] Status and pickups | 상태와 획득
+level_up | 레벨 업 | stacked rings climbing the body and a chevron burst, split
+power_up | 공격 강화 | thick upward arrows round the body
+defense_up | 방어 강화 | small shields locking together round the body, split
+speed_up | 속도 강화 | chevrons streaming backward at the feet, loop
+slow | 둔화 | heavy drops and sagging rings dragging down, loop
+sleep | 수면 | solid Z letters floating up in turn, loop
+poisoned | 중독 | small bubbles with skulls popping overhead, loop
+burning | 화상 | small flames licking round a body space, loop, split
+confused | 혼란 | spiral and question marks turning overhead, loop
+charm | 매혹 | solid hearts floating in a spiral, loop
+silence | 침묵 | speech bubble crossed out by a closing X
+taunt | 도발 | anger mark pulsing with jagged burst lines
+coin_burst | 동전 | spinning coins thrown up, bouncing on the ground
+item_pickup | 아이템 획득 | inward ring closing, then a small four-point twinkle column
+chest_open | 보물 상자 | chest lid swinging open with light and gems
+quest_marker | 목표 표시 | solid downward arrow bobbing over a floor ring, loop

@@ -1,0 +1,63 @@
+{
+ "name": "spear_thrust",
+ "title": "Spear thrust",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  1024,
+  1024
+ ],
+ "cell": 128,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 20,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   51
+  ],
+  [
+   26,
+   61
+  ],
+  [
+   10,
+   86
+  ],
+  [
+   26,
+   110
+  ],
+  [
+   64,
+   121
+  ],
+  [
+   102,
+   110
+  ],
+  [
+   118,
+   86
+  ],
+  [
+   102,
+   61
+  ]
+ ],
+ "filter": "nearest"
+}

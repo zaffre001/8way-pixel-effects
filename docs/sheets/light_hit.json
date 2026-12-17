@@ -1,0 +1,63 @@
+{
+ "name": "light_hit",
+ "title": "Light hit",
+ "place": "target",
+ "split": false,
+ "sheet": [
+  512,
+  512
+ ],
+ "cell": 64,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 20,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   32,
+   55
+  ],
+  [
+   32,
+   55
+  ],
+  [
+   32,
+   55
+  ],
+  [
+   32,
+   55
+  ],
+  [
+   32,
+   55
+  ],
+  [
+   32,
+   55
+  ],
+  [
+   32,
+   55
+  ],
+  [
+   32,
+   55
+  ]
+ ],
+ "filter": "nearest"
+}

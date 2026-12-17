@@ -4,7 +4,9 @@
 
 **탑다운·쿼터뷰 게임용 8방향 도트 이펙트.** 말로 요청하면 스프라이트 시트를 만드는 에이전트 스킬입니다. Claude Code와 OpenAI Codex에서 씁니다.
 
-![대지 강타, 번개 찌르기, 대검 슬래시, 얼음 가시 도트 이펙트](docs/assets/hero.gif)
+[![스킬에 든 도트 이펙트 서른두 개가 한꺼번에 재생되는 모습](docs/assets/wall.gif)](https://zaffre001.github.io/8way-pixel-effects/ko/gallery/)
+
+**[이펙트 256개 전부 보기](https://zaffre001.github.io/8way-pixel-effects/ko/gallery/)**: 여덟 방향으로 재생해 보고 시트를 내려받을 수 있습니다.
 
 ## 설치
 
@@ -60,13 +62,15 @@ cd 8way-pixel-effects
 
 ## 예시
 
+스킬에 이펙트 256개가 16개 주제로 들어 있습니다. 베기, 찌르기와 사격, 타격, 불, 얼음, 번개, 물, 바람, 땅, 자연, 독, 신성, 어둠, 비전, 폭발, 상태 표시입니다. 시트를 그대로 쓰거나 에이전트에게 바꿔 달라고 하세요. 그중 다섯 개입니다.
+
 | | |
 |---|---|
 | ![대지 강타](docs/assets/earth_slam.gif) | ![번개 찌르기](docs/assets/thunder_thrust.gif) |
 | 대지 강타 · 스킬로 만든 결과 | 번개 찌르기 · 스킬로 만든 결과 |
 | ![대검 슬래시](docs/assets/slash.gif) | ![얼음 가시](docs/assets/ice.gif) |
 | 대검 슬래시 · 스킬에 든 예제 | 얼음 가시 · 스킬에 든 예제 |
-| ![마력탄](docs/assets/orb.gif) | 시트와 코드는 [gallery](gallery)와 [examples](skills/8way-pixel-effects/examples)에 있습니다. |
+| ![마력탄](docs/assets/orb.gif) | [시트 전체](docs/sheets)와 [코드 전체](skills/8way-pixel-effects/examples) |
 
 ## 알아둘 점
 

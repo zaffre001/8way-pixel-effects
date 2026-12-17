@@ -1,0 +1,63 @@
+{
+ "name": "cannonball",
+ "title": "Cannonball",
+ "place": "projectile",
+ "split": false,
+ "sheet": [
+  512,
+  512
+ ],
+ "cell": 64,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 16,
+ "loop": true,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   32,
+   40
+  ],
+  [
+   40,
+   38
+  ],
+  [
+   43,
+   33
+  ],
+  [
+   40,
+   28
+  ],
+  [
+   32,
+   26
+  ],
+  [
+   24,
+   28
+  ],
+  [
+   21,
+   33
+  ],
+  [
+   24,
+   38
+  ]
+ ],
+ "filter": "nearest"
+}

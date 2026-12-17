@@ -1,0 +1,63 @@
+{
+ "name": "quick_cut",
+ "title": "Quick cut",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  512,
+  512
+ ],
+ "cell": 64,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 20,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   32,
+   42
+  ],
+  [
+   23,
+   45
+  ],
+  [
+   19,
+   50
+  ],
+  [
+   23,
+   56
+  ],
+  [
+   32,
+   58
+  ],
+  [
+   41,
+   56
+  ],
+  [
+   45,
+   50
+  ],
+  [
+   41,
+   45
+  ]
+ ],
+ "filter": "nearest"
+}

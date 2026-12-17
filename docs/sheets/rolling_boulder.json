@@ -1,0 +1,63 @@
+{
+ "name": "rolling_boulder",
+ "title": "Rolling boulder",
+ "place": "projectile",
+ "split": false,
+ "sheet": [
+  1024,
+  1024
+ ],
+ "cell": 128,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 14,
+ "loop": true,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   93
+  ],
+  [
+   74,
+   91
+  ],
+  [
+   77,
+   85
+  ],
+  [
+   74,
+   79
+  ],
+  [
+   64,
+   76
+  ],
+  [
+   54,
+   79
+  ],
+  [
+   51,
+   85
+  ],
+  [
+   54,
+   91
+  ]
+ ],
+ "filter": "nearest"
+}

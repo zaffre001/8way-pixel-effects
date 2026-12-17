@@ -27,7 +27,10 @@ Decide in your head, not in a file. Choose whatever the user left open yourself,
 
 ## 2. Write the 3D effect
 
-Write it in `effects/name.js` in the work folder. **Read `references/authoring.md` first**, then the closest one in `examples/` (`slash.js` for sweeping surfaces, `orb.js` for blobs and tails, `ice.js` for solid lit objects). Take only the structure; make shape, color and timing fresh for the request.
+Write it in `effects/name.js` in the work folder. **Read `references/authoring.md` first**, then search `examples/INDEX.md` (256 effects, one line each) for the shape or motion you need and read the one or two closest `.js` files, not the whole folder. If nothing is close, start from `slash.js` (sweeping surfaces), `orb.js` (blobs and tails) or `ice.js` (solid lit objects).
+
+- If an example already is what was asked for, copy it and change only what the request names (color, size, timing).
+- Otherwise take only the structure, and make shape, color and timing fresh for the request. A recolored example is not a new effect.
 
 ## 3. Bake
 

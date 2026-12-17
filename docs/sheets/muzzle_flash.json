@@ -1,0 +1,63 @@
+{
+ "name": "muzzle_flash",
+ "title": "Muzzle flash",
+ "place": "projectile",
+ "split": false,
+ "sheet": [
+  512,
+  512
+ ],
+ "cell": 64,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 20,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   32,
+   22
+  ],
+  [
+   17,
+   26
+  ],
+  [
+   11,
+   35
+  ],
+  [
+   17,
+   45
+  ],
+  [
+   32,
+   49
+  ],
+  [
+   47,
+   45
+  ],
+  [
+   53,
+   35
+  ],
+  [
+   47,
+   26
+  ]
+ ],
+ "filter": "nearest"
+}

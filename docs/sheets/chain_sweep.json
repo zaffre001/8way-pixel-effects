@@ -1,0 +1,63 @@
+{
+ "name": "chain_sweep",
+ "title": "Chain sweep",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  2048,
+  1024
+ ],
+ "cell": 128,
+ "columns": 16,
+ "rows": 8,
+ "frames": 16,
+ "fps": 20,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   68
+  ],
+  [
+   59,
+   70
+  ],
+  [
+   57,
+   73
+  ],
+  [
+   59,
+   77
+  ],
+  [
+   64,
+   78
+  ],
+  [
+   69,
+   77
+  ],
+  [
+   72,
+   73
+  ],
+  [
+   69,
+   70
+  ]
+ ],
+ "filter": "nearest"
+}

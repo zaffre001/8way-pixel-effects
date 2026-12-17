@@ -1,0 +1,63 @@
+{
+ "name": "flamethrower",
+ "title": "Flamethrower",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  1024,
+  1024
+ ],
+ "cell": 128,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 16,
+ "loop": true,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   47
+  ],
+  [
+   25,
+   57
+  ],
+  [
+   9,
+   82
+  ],
+  [
+   25,
+   108
+  ],
+  [
+   64,
+   118
+  ],
+  [
+   103,
+   108
+  ],
+  [
+   120,
+   82
+  ],
+  [
+   103,
+   57
+  ]
+ ],
+ "filter": "nearest"
+}

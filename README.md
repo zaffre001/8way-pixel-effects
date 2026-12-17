@@ -4,7 +4,9 @@
 
 **8-direction pixel-art effects for top-down and 3/4-view games.** An agent skill for Claude Code and OpenAI Codex: ask for an effect in plain words, get a sprite sheet.
 
-![Earth slam, thunder thrust, greatsword slash and ice spike pixel effects](docs/assets/hero.gif)
+[![Thirty-two of the bundled pixel effects playing at once](docs/assets/wall.gif)](https://zaffre001.github.io/8way-pixel-effects/gallery/)
+
+**[Browse all 256 effects](https://zaffre001.github.io/8way-pixel-effects/gallery/)**: play them in eight directions and download the sheets.
 
 ## Install
 
@@ -60,13 +62,15 @@ Baking fails with a reason if art is clipped by its cell, a cell is empty, or is
 
 ## Examples
 
+The skill comes with 256 effects in 16 groups: slashes, thrusts and shots, hits, fire, ice, lightning, water, wind, earth, plants and animals, poison, holy, shadow, arcane, explosions, and status marks. Use a sheet as it is, or ask your agent to change it. Five of them:
+
 | | |
 |---|---|
 | ![Earth slam](docs/assets/earth_slam.gif) | ![Thunder thrust](docs/assets/thunder_thrust.gif) |
 | Earth slam · made with the skill | Thunder thrust · made with the skill |
 | ![Greatsword slash](docs/assets/slash.gif) | ![Ice spikes](docs/assets/ice.gif) |
 | Greatsword slash · bundled example | Ice spikes · bundled example |
-| ![Magic orb](docs/assets/orb.gif) | Sheets and code are in [gallery](gallery) and [examples](skills/8way-pixel-effects/examples). |
+| ![Magic orb](docs/assets/orb.gif) | [All sheets](docs/sheets) and [all code](skills/8way-pixel-effects/examples) |
 
 ## Good to know
 

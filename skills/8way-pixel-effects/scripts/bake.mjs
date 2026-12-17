@@ -42,7 +42,7 @@ try {
   for (const n of names) { const r = await ev(`bake(${JSON.stringify(n)}, ${JSON.stringify(opt)})`); if (logs.length) throw new Error(logs.join('\n'));
     put('sheets', n + '.png', r.png); put('source', n + '.webp', r.source); put('review', n + '.png', r.review); if (r.front) { put('sheets', n + '_front.png', r.front); put('sheets', n + '_back.png', r.back); }
     fs.writeFileSync(path.join(work, 'sheets', n + '.json'), JSON.stringify(r.meta, null, 1) + '\n');
-    const s = r.stats, bad = [s.stray && `stray dots ${s.stray}`, s.crumbs && `crumbs ${s.crumbs}`, s.edge && `dots touching the cell edge ${s.edge} (clipped: move center or make it smaller)`, s.empty && `empty cells ${s.empty} (shorten time or let the effect end later)`].filter(Boolean); if (bad.length) code = 1;
+    const s = r.stats, where = l => ` at ${l.slice(0, 6).join(', ')}${l.length > 6 ? ` and ${l.length - 6} more` : ''} (direction, frame from 0)`, bad = [s.stray && `stray dots ${s.stray}`, s.crumbs && `crumbs ${s.crumbs}`, s.edge && `dots touching the cell edge ${s.edge}${where(s.edgeAt)}. Clipped: move center or make it smaller`, s.empty && `empty cells ${s.empty}${where(s.emptyAt)}. Shorten time or let the effect end later`].filter(Boolean); if (bad.length) code = 1;
     console.log(`${n}: ${r.meta.sheet.join('×')} (cell ${r.meta.cell}, ${r.meta.frames} frames × 8 directions) ${s.colors} colors | ${bad.length ? 'NEEDS A LOOK: ' + bad.join(', ') : 'check passed'}\n  dots per frame, east row: ${s.size.slice(2 * r.meta.frames, 3 * r.meta.frames).join(' ')}`); }
   // The preview holds every effect in sheets/. Images are embedded, so it opens as a single file.
   const uri = (t, f) => `data:image/${t};base64,` + fs.readFileSync(f).toString('base64'), fx = {};

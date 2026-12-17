@@ -1,0 +1,63 @@
+{
+ "name": "sniper_trace",
+ "title": "Sniper trace",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  1024,
+  1024
+ ],
+ "cell": 128,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 20,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   48
+  ],
+  [
+   23,
+   59
+  ],
+  [
+   6,
+   86
+  ],
+  [
+   23,
+   112
+  ],
+  [
+   64,
+   123
+  ],
+  [
+   105,
+   112
+  ],
+  [
+   123,
+   86
+  ],
+  [
+   105,
+   59
+  ]
+ ],
+ "filter": "nearest"
+}

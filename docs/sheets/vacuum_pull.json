@@ -1,0 +1,63 @@
+{
+ "name": "vacuum_pull",
+ "title": "Vacuum pull",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  2048,
+  1024
+ ],
+ "cell": 128,
+ "columns": 16,
+ "rows": 8,
+ "frames": 16,
+ "fps": 18,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   55
+  ],
+  [
+   34,
+   63
+  ],
+  [
+   22,
+   82
+  ],
+  [
+   34,
+   101
+  ],
+  [
+   64,
+   109
+  ],
+  [
+   94,
+   101
+  ],
+  [
+   106,
+   82
+  ],
+  [
+   94,
+   63
+  ]
+ ],
+ "filter": "nearest"
+}

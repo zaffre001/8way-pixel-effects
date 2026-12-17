@@ -1,0 +1,63 @@
+{
+ "name": "emp_wave",
+ "title": "EMP wave",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  1024,
+  1024
+ ],
+ "cell": 128,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 16,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   71
+  ],
+  [
+   64,
+   71
+  ],
+  [
+   64,
+   71
+  ],
+  [
+   64,
+   71
+  ],
+  [
+   64,
+   71
+  ],
+  [
+   64,
+   71
+  ],
+  [
+   64,
+   71
+  ],
+  [
+   64,
+   71
+  ]
+ ],
+ "filter": "nearest"
+}

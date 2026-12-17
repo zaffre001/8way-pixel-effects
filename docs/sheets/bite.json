@@ -1,0 +1,63 @@
+{
+ "name": "bite",
+ "title": "Bite",
+ "place": "target",
+ "split": false,
+ "sheet": [
+  512,
+  512
+ ],
+ "cell": 64,
+ "columns": 8,
+ "rows": 8,
+ "frames": 8,
+ "fps": 18,
+ "loop": false,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   32,
+   53
+  ],
+  [
+   32,
+   53
+  ],
+  [
+   32,
+   53
+  ],
+  [
+   32,
+   53
+  ],
+  [
+   32,
+   53
+  ],
+  [
+   32,
+   53
+  ],
+  [
+   32,
+   53
+  ],
+  [
+   32,
+   53
+  ]
+ ],
+ "filter": "nearest"
+}

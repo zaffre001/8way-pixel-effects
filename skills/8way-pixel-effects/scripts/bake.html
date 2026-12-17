@@ -44,8 +44,8 @@ window.bake = async (name, opt = {}) => {
   const stats = { dropped: 0, merged: 0, stuck: 0 };
   for (const g of cells) { const s = cleanCell(g, cell, opt); for (const k in s) stats[k] += s[k]; }
   if (opt.outline ?? info.outline) { const dark = labs.map(l => { colors.push(toRgb([l[0] * .38, l[1] * .45, l[2] * .45 - .02])); return colors.length - 1; }); for (const g of cells) outlineCell(g, cell, dark); }
-  const used = new Set(); let stray = 0, crumbs = 0, edge = 0, empty = 0; const size_ = [];
-  cells.forEach((g, i) => { const [a, b, c, n] = lintCell(g, cell, opt.minBlob ?? 3); stray += a; crumbs += b; edge += c; if (!n) empty++; size_[i] = n; for (const v of g) if (v >= 0) used.add(colors[v].join()); });
+  const used = new Set(); let stray = 0, crumbs = 0, edge = 0, empty = 0; const size_ = [], edgeAt = [], emptyAt = [];
+  cells.forEach((g, i) => { const [a, b, c, n] = lintCell(g, cell, opt.minBlob ?? 3); stray += a; crumbs += b; edge += c; const at = DIRS[Math.floor(i / frames)] + " " + i % frames; if (c) edgeAt.push(at); if (!n) { empty++; emptyAt.push(at); } size_[i] = n; for (const v of g) if (v >= 0) used.add(colors[v].join()); });
   const paint = keep => { const sheet = canvasOf(W, H), x = sheet.getContext('2d'), im = x.createImageData(W, H);
     cells.forEach((g, i) => { const cx = (i % frames) * cell, cy = ((i / frames) | 0) * cell;
       for (let q = 0; q < g.length; q++) { if (g[q] < 0 || !keep(i, q)) continue; const k = ((cy + ((q / cell) | 0)) * W + cx + q % cell) * 4, c = colors[g[q]]; im.data[k] = c[0]; im.data[k + 1] = c[1]; im.data[k + 2] = c[2]; im.data[k + 3] = 255; } });
@@ -59,7 +59,7 @@ window.bake = async (name, opt = {}) => {
   const mid_ = isFront.length > 0, lose = renderer.getContext().getExtension('WEBGL_lose_context'); renderer.dispose(); lose?.loseContext();
   return { png: b64(sheet), front: mid_ ? b64(paint((i, q) => isFront[i][q])) : null, back: mid_ ? b64(paint((i, q) => !isFront[i][q])) : null, review: b64(rev), source: src.toDataURL('image/webp', .88).split(',')[1],
     meta: { name, title: info.title || name, place: info.place || 'caster', split: mid_, sheet: [W, H], cell, columns: pot(frames), rows: pot(DIRS.length), frames, fps: info.fps / skip, loop: !!info.loop, directions: DIRS, dots_per_unit: dpu, pitch: PITCH, pivot: pivots, filter: 'nearest' },
-    stats: { colors: used.size, stray, crumbs, edge, empty, size: size_, ...stats } };
+    stats: { colors: used.size, stray, crumbs, edge, empty, edgeAt, emptyAt, size: size_, ...stats } };
 };
 window.ready = true;
 </script>

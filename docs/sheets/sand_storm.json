@@ -1,0 +1,63 @@
+{
+ "name": "sand_storm",
+ "title": "Sand storm",
+ "place": "caster",
+ "split": false,
+ "sheet": [
+  2048,
+  1024
+ ],
+ "cell": 128,
+ "columns": 16,
+ "rows": 8,
+ "frames": 16,
+ "fps": 16,
+ "loop": true,
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "dots_per_unit": 30,
+ "pitch": 40,
+ "pivot": [
+  [
+   64,
+   58
+  ],
+  [
+   45,
+   63
+  ],
+  [
+   37,
+   75
+  ],
+  [
+   45,
+   88
+  ],
+  [
+   64,
+   93
+  ],
+  [
+   83,
+   88
+  ],
+  [
+   91,
+   75
+  ],
+  [
+   83,
+   63
+  ]
+ ],
+ "filter": "nearest"
+}
